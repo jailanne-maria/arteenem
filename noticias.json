@@ -1,10 +1,16 @@
 {
-  "atualizadoEm": "2026-11-29T03:28:33.037Z",
+  "atualizadoEm": "2026-11-29T18:59:03.934Z",
   "fontes": [
     "MEC",
     "Agência Brasil"
   ],
   "noticias": [
+    {
+      "titulo": "Lula e Barchini participam da Corrida e Caminhada MEC 2026",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/novembro/lula-e-barchini-participam-da-corrida-e-caminhada-mec-2026",
+      "fonte": "MEC",
+      "data": "novembro/2026"
+    },
     {
       "titulo": "Brasil e Haiti discutem cooperação para formação profissional",
       "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/novembro/brasil-e-haiti-discutem-cooperacao-para-formacao-profissional",
@@ -120,34 +126,28 @@
       "data": "novembro/2026"
     },
     {
-      "titulo": "Fies remanescentes: iniciada convocação pela lista de espera",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/novembro/fies-remanescentes-iniciada-convocacao-pela-lista-de-espera",
-      "fonte": "MEC",
-      "data": "novembro/2026"
+      "titulo": "Enade: universitários de 18 áreas da graduação fazem prova nesta tarde",
+      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-11/enade-universitarios-de-18-areas-da-graduacao-fazem-prova-nesta-tarde",
+      "fonte": "Agência Brasil",
+      "data": "29/11"
+    },
+    {
+      "titulo": "Lula diz que continuará a investir em educação no quarto mandato",
+      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-11/lula-diz-que-continuara-investir-em-educacao-no-quarto-mandato",
+      "fonte": "Agência Brasil",
+      "data": "29/11"
+    },
+    {
+      "titulo": "Lula participa de corrida do MEC em Brasília",
+      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-11/lula-participa-de-corrida-do-mec-em-brasilia",
+      "fonte": "Agência Brasil",
+      "data": "29/11"
     },
     {
       "titulo": "Enade 2026: concluintes devem preencher questionário antes das provas",
       "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-11/enade-2026-concluintes-devem-preencher-questionario-antes-das-provas",
       "fonte": "Agência Brasil",
       "data": "28/11"
-    },
-    {
-      "titulo": "Enem 2026: resultado de pedidos de reaplicação já está disponível",
-      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-11/enem-2026-resultado-de-pedidos-de-reaplicacao-ja-esta-disponivel",
-      "fonte": "Agência Brasil",
-      "data": "27/11"
-    },
-    {
-      "titulo": "Em encontro com Lula, estudantes destacam programas de acesso a ensino",
-      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-11/em-encontro-com-lula-estudantes-destacam-programas-de-acesso-ensino",
-      "fonte": "Agência Brasil",
-      "data": "27/11"
-    },
-    {
-      "titulo": "Enade 2026: estudantes de 18 áreas fazem a prova neste domingo",
-      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-11/enade-2026-estudantes-de-18-areas-fazem-prova-neste-domingo",
-      "fonte": "Agência Brasil",
-      "data": "27/11"
     }
   ],
   "temasRedacao": [
