@@ -6612,3 +6612,26 @@ body.modo-jogo #aviso-orientacao {
 .tabela-relatorio td.nome { text-align: left; font-weight: 600; white-space: normal; }
 .tabela-relatorio tbody tr:nth-child(even) { background: rgba(20, 20, 43, .03); }
 .tabela-relatorio tr.sem-atividade td { opacity: .5; }
+
+/* ===== Cards do relatório clicáveis ===== */
+.relatorio-card.clicavel {
+  cursor: pointer;
+  font-family: inherit;
+  color: inherit;
+  width: 100%;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.relatorio-card.clicavel:hover {
+  transform: translateY(-2px);
+  box-shadow: 5px 5px 0 var(--black);
+}
+.relatorio-card.clicavel:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
+.relatorio-card.clicavel.ativa {
+  border-color: var(--green);
+  box-shadow: 3px 3px 0 var(--green);
+}
+.relatorio-detalhe { margin: 0 0 18px; display: flex; flex-direction: column; gap: 8px; }
+.relatorio-detalhe-titulo { margin: 2px 0 4px; }

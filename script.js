@@ -7192,12 +7192,21 @@ function renderConversaDetalhe(div) {
 }
 
 // ---------- Relatório de uso ----------
-function cardRelatorio(icone, rotulo, valor) {
-  return `<div class="relatorio-card">
+let relatorioDados = null;
+
+function cardRelatorio(icone, rotulo, valor, grupo) {
+  if (!grupo) {
+    return `<div class="relatorio-card">
+      <span class="relatorio-icone">${icone}</span>
+      <span class="relatorio-valor">${valor}</span>
+      <span class="relatorio-rotulo">${rotulo}</span>
+    </div>`;
+  }
+  return `<button type="button" class="relatorio-card clicavel" data-grupo="${grupo}" title="Ver quem faz parte">
     <span class="relatorio-icone">${icone}</span>
     <span class="relatorio-valor">${valor}</span>
     <span class="relatorio-rotulo">${rotulo}</span>
-  </div>`;
+  </button>`;
 }
 
 async function renderRelatorio(div) {
@@ -7234,24 +7243,32 @@ async function renderRelatorio(div) {
       return mb - ma;
     }).slice(0, 6);
 
+    relatorioDados = {
+      usuarios, profs, alunos, semPapel, bloqueados,
+      escolas: listaEscolas, turmas, resultados, atividades, revisoes,
+      respostas, conversas, novidades,
+      comPush: usuarios.filter((u) => Array.isArray(u.pushTokens) && u.pushTokens.length),
+    };
+
     div.innerHTML = `
       <p class="admin-resumo">📊 Resumo geral do NINA</p>
       <div class="relatorio-grid">
-        ${cardRelatorio("👥", "Usuários", usuarios.length)}
-        ${cardRelatorio("👩🏽‍🏫", "Professores", profs.length)}
-        ${cardRelatorio("🎒", "Estudantes", alunos.length)}
-        ${cardRelatorio("❓", "Sem papel", semPapel.length)}
-        ${cardRelatorio("🏫", "Escolas", listaEscolas.length)}
-        ${cardRelatorio("🏫", "Turmas", turmas.length)}
-        ${cardRelatorio("📝", "Diagnósticos", resultados.length)}
-        ${cardRelatorio("📋", "Atividades", atividades.length)}
-        ${cardRelatorio("✅", "Respostas", respostas.length)}
-        ${cardRelatorio("📖", "Revisões", revisoes.length)}
-        ${cardRelatorio("💬", "Conversas", conversas.length)}
-        ${cardRelatorio("🔔", "Novidades", novidades.length)}
-        ${cardRelatorio("📲", "Com push", comPush)}
-        ${cardRelatorio("🚫", "Bloqueados", bloqueados.length)}
+        ${cardRelatorio("👥", "Usuários", usuarios.length, "usuarios")}
+        ${cardRelatorio("👩🏽‍🏫", "Professores", profs.length, "profs")}
+        ${cardRelatorio("🎒", "Estudantes", alunos.length, "alunos")}
+        ${cardRelatorio("❓", "Sem papel", semPapel.length, "semPapel")}
+        ${cardRelatorio("🏫", "Escolas", listaEscolas.length, "escolas")}
+        ${cardRelatorio("🏫", "Turmas", turmas.length, "turmas")}
+        ${cardRelatorio("📝", "Diagnósticos", resultados.length, "resultados")}
+        ${cardRelatorio("📋", "Atividades", atividades.length, "atividades")}
+        ${cardRelatorio("✅", "Respostas", respostas.length, "respostas")}
+        ${cardRelatorio("📖", "Revisões", revisoes.length, "revisoes")}
+        ${cardRelatorio("💬", "Conversas", conversas.length, "conversas")}
+        ${cardRelatorio("🔔", "Novidades", novidades.length, "novidades")}
+        ${cardRelatorio("📲", "Com push", comPush, "comPush")}
+        ${cardRelatorio("🚫", "Bloqueados", bloqueados.length, "bloqueados")}
       </div>
+      <div id="relatorio-detalhe" class="relatorio-detalhe"></div>
 
       <h4 class="curriculo-sub">📈 Média de acertos nas atividades</h4>
       <div class="relatorio-barra"><div class="relatorio-barra-fill" style="width:${media}%"></div></div>
@@ -7279,6 +7296,122 @@ async function renderRelatorio(div) {
     div.innerHTML = `<p class="vazio">Erro ao gerar relatório: ${escaparHTML(e.message)}</p>`;
   }
 }
+
+// ---------- Detalhe dos cards do relatório ----------
+function itemRelatorio(titulo, sub, acoes) {
+  return `<div class="admin-item">
+    <div class="admin-item-info">
+      <strong>${escaparHTML(titulo || "—")}</strong>
+      ${sub ? `<span class="admin-sub">${escaparHTML(sub)}</span>` : ""}
+    </div>
+    ${acoes ? `<div class="admin-acoes">${acoes}</div>` : ""}
+  </div>`;
+}
+
+function linhaUsuarioRelatorio(u) {
+  const id = u.id || u.uid || "";
+  const papel = u.papel === "professor" ? "professor(a)" : u.papel === "estudante" ? "estudante" : "sem papel";
+  const acoes = !u.papel
+    ? `<button class="btn-ghost compacto" data-acao="papel" data-id="${id}" data-papel="estudante" type="button">→ estudante</button>
+       <button class="btn-ghost compacto" data-acao="papel" data-id="${id}" data-papel="professor" type="button">→ professor(a)</button>`
+    : "";
+  const sub = [u.email || "", papel, u.escola ? "🏫 " + u.escola : ""].filter(Boolean).join(" · ");
+  return itemRelatorio(u.nome || "Sem nome", sub, acoes);
+}
+
+function listaPessoas(lista, vazio) {
+  if (!lista || !lista.length) return `<p class="vazio">${vazio}</p>`;
+  const ordenada = lista.slice().sort((a, b) =>
+    String(a.nome || "").localeCompare(String(b.nome || ""), "pt-BR", { sensitivity: "base" }));
+  return ordenada.map(linhaUsuarioRelatorio).join("");
+}
+
+function mostrarDetalheRelatorio(grupo) {
+  const alvo = document.getElementById("relatorio-detalhe");
+  if (!alvo || !relatorioDados) return;
+  const d = relatorioDados;
+  let titulo = "";
+  let conteudo = "";
+
+  if (grupo === "usuarios") { titulo = "👥 Todos os usuários"; conteudo = listaPessoas(d.usuarios, "Nenhum usuário."); }
+  else if (grupo === "profs") { titulo = "👩🏽‍🏫 Professores"; conteudo = listaPessoas(d.profs, "Nenhum professor."); }
+  else if (grupo === "alunos") { titulo = "🎒 Estudantes"; conteudo = listaPessoas(d.alunos, "Nenhum estudante."); }
+  else if (grupo === "semPapel") {
+    titulo = "❓ Cadastros sem papel definido";
+    conteudo = listaPessoas(d.semPapel, "Ninguém sem papel — todos já escolheram um perfil.");
+  }
+  else if (grupo === "bloqueados") { titulo = "🚫 Usuários bloqueados"; conteudo = listaPessoas(d.bloqueados, "Nenhum usuário bloqueado."); }
+  else if (grupo === "comPush") { titulo = "📲 Usuários com notificação ativa"; conteudo = listaPessoas(d.comPush, "Ninguém ativou notificações."); }
+  else if (grupo === "escolas") {
+    titulo = "🏫 Professores por escola";
+    conteudo = (d.escolas || []).length
+      ? d.escolas.map(([esc, n]) => {
+        const profs = (d.profs || []).filter((u) => u.escola === esc)
+          .sort((a, b) => String(a.nome || "").localeCompare(String(b.nome || ""), "pt-BR", { sensitivity: "base" }));
+        const nomes = profs.map((u) => u.nome || u.email || "").filter(Boolean).join(", ");
+        return itemRelatorio(esc, n + " professor(es)" + (nomes ? " · " + nomes : ""));
+      }).join("")
+      : `<p class="vazio">Nenhuma escola cadastrada.</p>`;
+  }
+  else if (grupo === "turmas") {
+    titulo = "🏫 Turmas";
+    conteudo = (d.turmas || []).length
+      ? d.turmas.slice().sort((a, b) => String(a.nome || "").localeCompare(String(b.nome || ""), "pt-BR", { sensitivity: "base" }))
+        .map((t) => itemRelatorio(t.nome || "Turma", "Código " + (t.codigo || t.id || "") + (t.professorNome ? " · " + t.professorNome : ""))).join("")
+      : `<p class="vazio">Nenhuma turma.</p>`;
+  }
+  else if (grupo === "resultados") {
+    titulo = "📝 Diagnósticos feitos";
+    conteudo = (d.resultados || []).length
+      ? d.resultados.slice().sort((a, b) => String(a.nome || "").localeCompare(String(b.nome || ""), "pt-BR", { sensitivity: "base" }))
+        .map((r) => itemRelatorio(r.nome || "Estudante", "Turma " + (r.turma || "—") + " · " + (r.pct || 0) + "%")).join("")
+      : `<p class="vazio">Nenhum diagnóstico.</p>`;
+  }
+  else if (grupo === "atividades") {
+    titulo = "📋 Atividades criadas";
+    conteudo = (d.atividades || []).length
+      ? d.atividades.map((a) => itemRelatorio(a.titulo || "Atividade", (a.turmas || []).join(", "))).join("")
+      : `<p class="vazio">Nenhuma atividade.</p>`;
+  }
+  else if (grupo === "respostas") {
+    titulo = "✅ Respostas de atividades";
+    conteudo = (d.respostas || []).length
+      ? d.respostas.slice().sort((a, b) => String(a.alunoNome || "").localeCompare(String(b.alunoNome || ""), "pt-BR", { sensitivity: "base" }))
+        .map((r) => itemRelatorio(r.alunoNome || "Estudante", (r.atividadeTitulo || "Atividade") + " · " + (r.acertos || 0) + "/" + (r.total || 0))).join("")
+      : `<p class="vazio">Nenhuma resposta.</p>`;
+  }
+  else if (grupo === "revisoes") {
+    titulo = "📖 Revisões";
+    conteudo = (d.revisoes || []).length
+      ? d.revisoes.map((r) => itemRelatorio(r.titulo || "Revisão", (r.turmas || []).join(", "))).join("")
+      : `<p class="vazio">Nenhuma revisão.</p>`;
+  }
+  else if (grupo === "conversas") {
+    titulo = "💬 Conversas de suporte";
+    conteudo = (d.conversas || []).length
+      ? d.conversas.map((c) => itemRelatorio(c.nome || c.email || c.id || "Conversa", c.email || c.uid || "")).join("")
+      : `<p class="vazio">Nenhuma conversa.</p>`;
+  }
+  else if (grupo === "novidades") {
+    titulo = "🔔 Novidades publicadas";
+    conteudo = (d.novidades || []).length
+      ? d.novidades.map((n) => itemRelatorio(n.titulo || "Novidade", "")).join("")
+      : `<p class="vazio">Nenhuma novidade.</p>`;
+  }
+  else {
+    alvo.innerHTML = "";
+    return;
+  }
+
+  alvo.innerHTML = `<h4 class="curriculo-sub relatorio-detalhe-titulo">${titulo}</h4>${conteudo}`;
+}
+
+document.getElementById("admin-conteudo").addEventListener("click", (e) => {
+  const card = e.target.closest("[data-grupo]");
+  if (!card) return;
+  document.querySelectorAll(".relatorio-card.clicavel").forEach((c) => c.classList.toggle("ativa", c === card));
+  mostrarDetalheRelatorio(card.dataset.grupo);
+});
 
 function carregarConversaMsgs() {  if (conversaUnsub) { conversaUnsub(); conversaUnsub = null; }
   const div = document.getElementById("admin-conversa-msgs");
