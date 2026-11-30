@@ -254,6 +254,20 @@ function contarAtividadesDaTurma(codigo) {
   });
 }
 
+// ---------- Bingo: cartelas da turma ----------
+function listarCartelasBingoDaTurma(codigo) {
+  const cod = String(codigo || "").toUpperCase();
+  return firebase.firestore().collection("bingo_cartelas")
+    .where("codigo", "==", cod)
+    .get()
+    .then((snap) => snap.docs.map((d) => {
+      const x = d.data();
+      const ms = x.criadaEm && x.criadaEm.toMillis ? x.criadaEm.toMillis() : 0;
+      return { id: d.id, ...x, ms };
+    }))
+    .catch(() => []);
+}
+
 // ---------- Resultados e ranking ----------// Doc id: {codigoTurma}_{uid} — guarda o melhor resultado do aluno na turma
 function salvarResultado(codigo, aluno, resultado) {
   const cod = codigo.toUpperCase();

@@ -434,6 +434,8 @@ async function abrirTurmaProfessor(turma) {
   membrosDiv.innerHTML = "";
   document.getElementById("relatorio-turma").innerHTML = "<p class='vazio'>Carregando…</p>";
   document.getElementById("btn-baixar-relatorio").classList.add("escondido");
+  document.getElementById("relatorio-bingo").innerHTML = "<p class='vazio'>Carregando…</p>";
+  document.getElementById("btn-baixar-bingo").classList.add("escondido");
 
   try {
     const [membros, ranking] = await Promise.all([
@@ -456,6 +458,9 @@ async function abrirTurmaProfessor(turma) {
 
     const contagem = await contarAtividadesDaTurma(turma.codigo).catch(() => ({}));
     renderRelatorioTurma(contagem, membros);
+
+    const cartelasBingo = await listarCartelasBingoDaTurma(turma.codigo);
+    renderRelatorioBingo(cartelasBingo, membros);
 
     if (membros.length) {
       membrosDiv.innerHTML = membros
@@ -568,6 +573,111 @@ function baixarRelatorioTurma() {
 }
 
 document.getElementById("btn-baixar-relatorio").addEventListener("click", baixarRelatorioTurma);
+
+// ===== Relatório do Bingo (quem jogou e quem ganhou) =====
+let relatorioBingoAtual = [];
+
+function bingoDataCurta(ms) {
+  if (!ms) return "";
+  const d = new Date(ms);
+  if (isNaN(d.getTime())) return "";
+  return String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear();
+}
+
+function renderRelatorioBingo(cartelas, membros) {
+  const div = document.getElementById("relatorio-bingo");
+  const btn = document.getElementById("btn-baixar-bingo");
+  if (!div) return;
+  const lista = cartelas || [];
+  const porUid = {};
+  lista.forEach((c) => { if (c && c.uid) porUid[c.uid] = c; });
+
+  const linhas = (membros || []).map((m) => {
+    const c = porUid[m.uid] || null;
+    return {
+      uid: m.uid,
+      nome: (m.nome || (c && c.nome) || "").trim() || "(sem nome)",
+      cartela: !!c,
+      bingos: c ? ((c.historico || []).length || (c.bingo ? 1 : 0)) : 0,
+      padrao: c ? (((c.historico || []).slice(-1)[0] || {}).padrao || c.padrao || "") : "",
+      data: c ? bingoDataCurta(c.ms) : "",
+    };
+  });
+  lista.forEach((c) => {
+    if (c && c.uid && !linhas.some((l) => l.uid === c.uid)) {
+      linhas.push({
+        uid: c.uid,
+        nome: (c.nome || "").trim() || "(sem nome)",
+        cartela: true,
+        bingos: (c.historico || []).length || (c.bingo ? 1 : 0),
+        padrao: (((c.historico || []).slice(-1)[0] || {}).padrao || c.padrao || ""),
+        data: bingoDataCurta(c.ms),
+      });
+    }
+  });
+  linhas.sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR", { sensitivity: "base" }));
+  relatorioBingoAtual = linhas;
+
+  if (!linhas.length) {
+    div.innerHTML = "<p class='vazio'>Nenhum estudante na turma ainda.</p>";
+    if (btn) btn.classList.add("escondido");
+    return;
+  }
+
+  const jogaram = linhas.filter((l) => l.cartela).length;
+  const ganharam = linhas.filter((l) => l.bingos > 0).length;
+  const totalBingos = linhas.reduce((s, l) => s + l.bingos, 0);
+
+  div.innerHTML = `
+    <p class="relatorio-resumo"><strong>${jogaram}</strong> pegaram cartela · <strong>${ganharam}</strong> cantaram bingo · <strong>${totalBingos}</strong> bingos no total</p>
+    <div class="tabela-rolavel">
+      <table class="tabela-relatorio">
+        <thead>
+          <tr>
+            <th>Estudante</th>
+            <th>Cartela</th>
+            <th>Bingos</th>
+            <th>Padrão</th>
+            <th>Data</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${linhas.map((l) => `
+            <tr${l.cartela ? "" : ' class="sem-atividade"'}>
+              <td class="nome">${escaparHTML(l.nome)}</td>
+              <td>${l.cartela ? "✅" : "—"}</td>
+              <td>${l.bingos ? "<strong>" + l.bingos + "</strong>" : "0"}</td>
+              <td>${escaparHTML(l.padrao || "—")}</td>
+              <td>${l.data || "—"}</td>
+            </tr>`).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+  if (btn) btn.classList.remove("escondido");
+}
+
+function baixarRelatorioBingo() {
+  if (!relatorioBingoAtual.length) return;
+  const linhas = [["Estudante", "Pegou cartela", "Bingos", "Último padrão", "Data"]];
+  relatorioBingoAtual.forEach((l) => {
+    linhas.push([l.nome, l.cartela ? "sim" : "não", l.bingos, l.padrao || "", l.data || ""]);
+  });
+  const csv = linhas
+    .map((l) => l.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(";"))
+    .join("\r\n");
+  const nome = "bingo-" + ((turmaAtualProf && turmaAtualProf.codigo) || "turma") + ".csv";
+  const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = nome;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  anunciar("Relatório do bingo baixado.");
+}
+
+document.getElementById("btn-baixar-bingo").addEventListener("click", baixarRelatorioBingo);
 
 // Média da turma por área (onde a turma tem mais dificuldade)
 function renderMapaDificuldades(container, ranking) {
