@@ -1,10 +1,70 @@
 {
-  "atualizadoEm": "2026-11-30T23:54:16.980Z",
+  "atualizadoEm": "2026-12-02T08:27:35.043Z",
   "fontes": [
     "MEC",
     "Agência Brasil"
   ],
   "noticias": [
+    {
+      "titulo": "MEC e Unesco lançam curso Educação Digital Verde para docentes",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-e-unesco-lancam-curso-educacao-digital-verde-para-docentes",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "MEC promove encontro de alunos beneficiários do Pé-de-Meia",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-promove-encontro-de-alunos-beneficiarios-do-pe-de-meia",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Programa Ciclo de Saberes com Mestras e Mestres das Culturas Tradicionais: conheça o resultado do edital",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/programa-ciclo-de-saberes-com-mestras-e-mestres-das-culturas-tradicionais-conheca-o-resultado-do-edital",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Educação digital avança no Brasil com salto na conectividade escolar",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/educacao-digital-avanca-no-brasil-com-salto-na-conectividade-escolar",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Censo da Educação Superior registra permanência de 77% e recuo da evasão",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/censo-da-educacao-superior-registra-permanencia-de-77-e-recuo-da-evasao",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Professores relatam impactos positivos após lei sobre celulares",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/professores-relatam-impactos-positivos-apos-lei-sobre-celulares",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "MEC institui Rede Nacional de Centros de Formação",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-institui-rede-nacional-de-centros-de-formacao",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Conhecendo o MEC abordará Pronatec e universidades federais Indígena e do Esporte",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/conhecendo-o-mec-abordara-pronatec-e-universidades-federais-indigena-e-do-esporte",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "MEC e FNDE abrem inscrições para curso de capacitação para merendeiras",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-e-fnde-abrem-inscricoes-para-curso-de-capacitacao-para-merendeiras",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "MEC regionaliza 100% das metas do PPA em três regiões do país",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-regionaliza-100-das-metas-do-ppa-em-tres-regioes-do-pais",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
     {
       "titulo": "Uso de inteligência artificial nas escolas deve ter finalidade pedagógica e supervisão humana",
       "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/novembro/uso-de-inteligencia-artificial-nas-escolas-deve-ter-finalidade-pedagogica-e-supervisao-humana",
@@ -62,66 +122,6 @@
     {
       "titulo": "Brasil e outros países discutem estratégias para fortalecer EaD",
       "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/novembro/brasil-e-outros-paises-discutem-estrategias-para-fortalecer-ead",
-      "fonte": "MEC",
-      "data": "novembro/2026"
-    },
-    {
-      "titulo": "MEC visita iniciativa da Unirio voltada à saúde de idosos",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/novembro/mec-visita-iniciativa-da-unirio-voltada-a-saude-de-idosos",
-      "fonte": "MEC",
-      "data": "novembro/2026"
-    },
-    {
-      "titulo": "Novo PAR: MEC assina parceria com Universidade de São Paulo",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/novembro/novo-par-mec-assina-parceria-com-universidade-de-sao-paulo",
-      "fonte": "MEC",
-      "data": "novembro/2026"
-    },
-    {
-      "titulo": "Medalhistas da OBMEP embarcam para intercâmbio na China",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/novembro/medalhistas-da-obmep-embarcam-para-intercambio-na-china",
-      "fonte": "MEC",
-      "data": "novembro/2026"
-    },
-    {
-      "titulo": "Presidente e ministro participam de evento estudantil da UFF",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/novembro/presidente-e-ministro-participam-de-evento-estudantil-da-uff",
-      "fonte": "MEC",
-      "data": "novembro/2026"
-    },
-    {
-      "titulo": "Concluintes de bacharelado e de tecnologia fazem Enade neste domingo (29)",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/novembro/concluintes-de-bacharelado-e-de-tecnologia-fazem-enade-neste-domingo-29",
-      "fonte": "MEC",
-      "data": "novembro/2026"
-    },
-    {
-      "titulo": "MEC lança curso sobre o Pé-de-Meia no Avamec",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/novembro/mec-lanca-curso-sobre-o-pe-de-meia-no-avamec",
-      "fonte": "MEC",
-      "data": "novembro/2026"
-    },
-    {
-      "titulo": "MEC participa da 2° Festa Literária da Fundação Casa de Rui Barbosa",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/novembro/mec-participa-da-2deg-festa-literaria-da-fundacao-casa-de-rui-barbosa",
-      "fonte": "MEC",
-      "data": "novembro/2026"
-    },
-    {
-      "titulo": "MEC lança Portal de Evidências do Pé-de-Meia em seminário",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/novembro/mec-lanca-portal-de-evidencias-do-pe-de-meia-em-seminario",
-      "fonte": "MEC",
-      "data": "novembro/2026"
-    },
-    {
-      "titulo": "Governo Federal libera R$ 16,6 milhões para reconstrução de Tupanciretã",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/novembro/governo-federal-libera-r-16-6-milhoes-para-reconstrucao-de-tupancireta",
-      "fonte": "MEC",
-      "data": "novembro/2026"
-    },
-    {
-      "titulo": "MEC destaca potencial dos institutos federais na educação ambiental e no enfrentamento das emergências climáticas",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/novembro/mec-destaca-potencial-dos-institutos-federais-na-educacao-ambiental-e-no-enfrentamento-das-emergencias-climaticas",
       "fonte": "MEC",
       "data": "novembro/2026"
     },
