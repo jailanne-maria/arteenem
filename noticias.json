@@ -1,10 +1,76 @@
 {
-  "atualizadoEm": "2026-12-04T11:25:30.695Z",
+  "atualizadoEm": "2026-12-05T04:03:18.381Z",
   "fontes": [
     "MEC",
     "Agência Brasil"
   ],
   "noticias": [
+    {
+      "titulo": "MEC lança cinco obras e 12,5 mil vagas em dois cursos voltados a Primeira Infância",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-lanca-cinco-obras-e-12-5-mil-vagas-em-dois-cursos-voltados-a-primeira-infancia",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "MEC amplia investimentos em educação especial com novo ciclo do PDDE Equidade",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-amplia-investimentos-em-educacao-especial-com-novo-ciclo-do-pdde-equidade",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "MEC promove 3º Ciclo Formativo do Compromisso Criança Alfabetizada",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-promove-3o-ciclo-formativo-do-compromisso-crianca-alfabetizada",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "MEC certifica trabalhadores e reconhece saberes profissionais",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-certifica-trabalhadores-e-reconhece-saberes-profissionais",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Brasil e Uruguai firmam acordos inéditos de educação na fronteira",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/brasil-e-uruguai-firmam-acordos-ineditos-de-educacao-na-fronteira",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "MEC lança Cadernos Equidade dedicados à educação especial inclusiva",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-lanca-cadernos-equidade-dedicados-a-educacao-especial-inclusiva",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "TVs Públicas terão acesso à programação do Canal Educação",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/tvs-publicas-terao-acesso-a-programacao-do-canal-educacao",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Seminário discute construção do Sistema Nacional de Avaliação da EPT",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/seminario-discute-construcao-do-sistema-nacional-de-avaliacao-da-ept",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Seminário debate caminhos para prevenir violências nas escolas",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/seminario-debate-caminhos-para-prevenir-violencias-nas-escolas",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Central de Compras do MEC apresenta balanço de 2026 e abre prazo para demandas de laboratórios",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/central-de-compras-do-mec-apresenta-balanco-de-2026-e-abre-prazo-para-demandas-de-laboratorios",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "MEC abre seleção para organizações integrarem comissões nacionais",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-abre-selecao-para-organizacoes-integrarem-comissoes-nacionais",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
     {
       "titulo": "Enamed: MEC padroniza supervisão de cursos com baixo desempenho",
       "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/enamed-mec-padroniza-supervisao-de-cursos-com-baixo-desempenho",
@@ -56,72 +122,6 @@
     {
       "titulo": "Guia prático orienta entes na escolha de ônibus do Caminho da Escola",
       "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/guia-pratico-orienta-entes-na-escolha-de-onibus-do-caminho-da-escola",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Conheça as ações do MEC para garantir educação inclusiva",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/conheca-as-acoes-do-mec-para-garantir-educacao-inclusiva",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Ministro da Educação recebe jovens beneficiários do Pé-de-Meia",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/ministro-da-educacao-recebe-jovens-beneficiarios-do-pe-de-meia",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Leitura na era digital é destaque em programação especial do PNLD no Rio de Janeiro",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/leitura-na-era-digital-e-destaque-em-programacao-especial-do-pnld-no-rio-de-janeiro",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Renedic é lançada no Rio de Janeiro com primeiro encontro presencial da rede",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/renedic-e-lancada-no-rio-de-janeiro-com-primeiro-encontro-presencial-da-rede",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Selo de Alfabetização: MEC divulga resultado e abre prazo para recursos",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/selo-de-alfabetizacao-mec-divulga-resultado-e-abre-prazo-para-recursos",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC lança Acampamídia, curso de educação digital e midiática cocriado com estudantes dos anos finais",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-lanca-acampamidia-curso-de-educacao-digital-e-midiatica-cocriado-com-estudantes-dos-anos-finais",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Futuro em Construção mostra a importância da educação pública para transformar realidades",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/futuro-em-construcao-mostra-a-importancia-da-educacao-publica-para-transformar-realidades",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC e FNDE debatem futuro dos materiais didáticos na era digital",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-e-fnde-debatem-futuro-dos-materiais-didaticos-na-era-digital",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC orienta redes sobre recursos do Fundeb na Educação Integral",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-orienta-redes-sobre-recursos-do-fundeb-na-educacao-integral",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC promove II Seminário de Políticas Públicas para a Primeira Infância",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-promove-ii-seminario-de-politicas-publicas-para-a-primeira-infancia",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC reúne gestores para fortalecer a comunicação pública",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-reune-gestores-para-fortalecer-a-comunicacao-publica",
       "fonte": "MEC",
       "data": "dezembro/2026"
     },
