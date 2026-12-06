@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-06T03:40:51.763Z",
+  "atualizadoEm": "2026-12-06T19:01:36.952Z",
   "fontes": [
     "MEC",
     "Agência Brasil"
@@ -126,6 +126,12 @@
       "data": "dezembro/2026"
     },
     {
+      "titulo": "Estudantes usam tecnologia para enfrentar problemas locais",
+      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/estudantes-usam-tecnologia-para-enfrentar-problemas-locais",
+      "fonte": "Agência Brasil",
+      "data": "06/12"
+    },
+    {
       "titulo": "Políticas integradas são fundamentais para formar gestores escolares",
       "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/politicas-integradas-sao-fundamentais-para-formar-gestores-escolares",
       "fonte": "Agência Brasil",
@@ -142,12 +148,6 @@
       "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/professores-fazem-ato-em-brasilia-contra-reducao-de-disciplinas",
       "fonte": "Agência Brasil",
       "data": "04/12"
-    },
-    {
-      "titulo": "Selo Alfabetização abre prazo para recurso contra nota preliminar",
-      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/selo-alfabetizacao-abre-prazo-para-recurso-contra-nota-preliminar",
-      "fonte": "Agência Brasil",
-      "data": "03/12"
     }
   ],
   "temasRedacao": [
