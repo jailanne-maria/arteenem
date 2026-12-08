@@ -1,10 +1,52 @@
 {
-  "atualizadoEm": "2026-12-08T00:18:20.624Z",
+  "atualizadoEm": "2026-12-08T22:11:51.175Z",
   "fontes": [
     "MEC",
     "Agência Brasil"
   ],
   "noticias": [
+    {
+      "titulo": "PDDE Equidade: 2 mil escolas já aderiram ao ciclo extraordinário de Educação Especial",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/pdde-equidade-2-mil-escolas-ja-aderiram-ao-ciclo-extraordinario-de-educacao-especial",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "ITA convoca 200 candidatos para a etapa final do Vestibular 2027",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/ita-convoca-200-candidatos-para-a-etapa-final-do-vestibular-2027",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Quatro em cada cinco redes de ensino foram habilitadas para receber o VAAR/Fundeb",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/quatro-em-cada-cinco-redes-de-ensino-foram-habilitadas-para-receber-o-vaar-fundeb",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Estudo do BID aponta impactos positivos do Pé-de-Meia Licenciaturas",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/estudo-do-bid-aponta-impactos-positivos-do-pe-de-meia-licenciaturas",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Pé-de-Meia Licenciaturas: cresce 40% matrículas de estudantes de alto desempenho",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/pe-de-meia-licenciaturas-cresce-40-matriculas-de-estudantes-de-alto-desempenho",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Pé-de-Meia Licenciaturas tem impacto maior no Nordeste e nos alunos do CadÚnico",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/pe-de-meia-licenciaturas-tem-impacto-maior-no-nordeste-e-nos-alunos-do-cadunico",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Pé-de-Meia Licenciaturas amplia ingresso de jovens em áreas com carência de professores",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/pe-de-meia-licenciaturas-amplia-ingresso-de-jovens-em-areas-com-carencia-de-professores",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
     {
       "titulo": "Enem 2026: locais de prova da reaplicação são divulgados",
       "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/enem-2026-locais-de-prova-da-reaplicacao-sao-divulgados",
@@ -80,48 +122,6 @@
     {
       "titulo": "Brasil e Uruguai firmam acordos inéditos de educação na fronteira",
       "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/brasil-e-uruguai-firmam-acordos-ineditos-de-educacao-na-fronteira",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC lança Cadernos Equidade dedicados à educação especial inclusiva",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-lanca-cadernos-equidade-dedicados-a-educacao-especial-inclusiva",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "TVs Públicas terão acesso à programação do Canal Educação",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/tvs-publicas-terao-acesso-a-programacao-do-canal-educacao",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Seminário discute construção do Sistema Nacional de Avaliação da EPT",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/seminario-discute-construcao-do-sistema-nacional-de-avaliacao-da-ept",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Seminário debate caminhos para prevenir violências nas escolas",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/seminario-debate-caminhos-para-prevenir-violencias-nas-escolas",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Central de Compras do MEC apresenta balanço de 2026 e abre prazo para demandas de laboratórios",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/central-de-compras-do-mec-apresenta-balanco-de-2026-e-abre-prazo-para-demandas-de-laboratorios",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC abre seleção para organizações integrarem comissões nacionais",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-abre-selecao-para-organizacoes-integrarem-comissoes-nacionais",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Enamed: MEC padroniza supervisão de cursos com baixo desempenho",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/enamed-mec-padroniza-supervisao-de-cursos-com-baixo-desempenho",
       "fonte": "MEC",
       "data": "dezembro/2026"
     },
