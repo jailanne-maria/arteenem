@@ -1,10 +1,58 @@
 {
-  "atualizadoEm": "2026-12-07T03:59:12.660Z",
+  "atualizadoEm": "2026-12-08T00:18:20.624Z",
   "fontes": [
     "MEC",
     "Agência Brasil"
   ],
   "noticias": [
+    {
+      "titulo": "Enem 2026: locais de prova da reaplicação são divulgados",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/enem-2026-locais-de-prova-da-reaplicacao-sao-divulgados",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "MEC lança Portal de Evidências do Programa Pé-de-Meia",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-lanca-portal-de-evidencias-do-programa-pe-de-meia",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "MEC promove ciclo de webinários sobre ações da Rede Federal",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-promove-ciclo-de-webinarios-sobre-acoes-da-rede-federal",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "MEC realiza contato com redes de ensino sobre utilização da PND",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-realiza-contato-com-redes-de-ensino-sobre-utilizacao-da-pnd",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Universidades federais firmam parcerias em missões à China",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/universidades-federais-firmam-parcerias-em-missoes-a-china",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "MEC é premiado em duas categorias no Fórum de Transformação Digital",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-e-premiado-em-duas-categorias-no-forum-de-transformacao-digital",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Estudos analisam relação entre tempo integral e alfabetização",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/estudos-analisam-relacao-entre-tempo-integral-e-alfabetizacao",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Partiu IF: dois anos ampliando oportunidades e transformando vidas",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/partiu-if-dois-anos-ampliando-oportunidades-e-transformando-vidas",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
     {
       "titulo": "MEC lança cinco obras e 12,5 mil vagas em dois cursos voltados a Primeira Infância",
       "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-lanca-cinco-obras-e-12-5-mil-vagas-em-dois-cursos-voltados-a-primeira-infancia",
@@ -74,54 +122,6 @@
     {
       "titulo": "Enamed: MEC padroniza supervisão de cursos com baixo desempenho",
       "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/enamed-mec-padroniza-supervisao-de-cursos-com-baixo-desempenho",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "PodMEC destaca o alcance do Programa Nacional de Alimentação Escolar",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/podmec-destaca-o-alcance-do-programa-nacional-de-alimentacao-escolar",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC anuncia chamada pública para credenciar novas Unidades Embrapii nos institutos federais",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-anuncia-chamada-publica-para-credenciar-novas-unidades-embrapii-nos-institutos-federais",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC e Capes divulgam resultado final da seleção para o Obeduc-EI",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-e-capes-divulgam-resultado-final-da-selecao-para-o-obeduc-ei",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "HU Brasil e Anvisa firmam parceria institucional durante a Jornada 2026",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/hu-brasil-e-anvisa-firmam-parceria-institucional-durante-a-jornada-2026",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC lança Mapa de Experiências Inspiradoras atualizado e Painel da Rede de Trocas",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-lanca-mapa-de-experiencias-inspiradoras-atualizado-e-painel-da-rede-de-trocas",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Formato semipresencial registra mais de 51 mil matrículas em 2025",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/formato-semipresencial-registra-mais-de-51-mil-matriculas-em-2025",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Comunicação pública como estratégia de gestão encerra Encontro Nacional",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/comunicacao-publica-como-estrategia-de-gestao-encerra-encontro-nacional",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Guia prático orienta entes na escolha de ônibus do Caminho da Escola",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/guia-pratico-orienta-entes-na-escolha-de-onibus-do-caminho-da-escola",
       "fonte": "MEC",
       "data": "dezembro/2026"
     },
