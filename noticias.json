@@ -1,10 +1,28 @@
 {
-  "atualizadoEm": "2026-12-08T22:11:51.175Z",
+  "atualizadoEm": "2026-12-09T07:27:29.059Z",
   "fontes": [
     "MEC",
     "Agência Brasil"
   ],
   "noticias": [
+    {
+      "titulo": "MEC destina 13,5 mil vagas às universidades federais para ampliar cursos e fortalecer instituições",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-destina-13-5-mil-vagas-as-universidades-federais-para-ampliar-cursos-e-fortalecer-instituicoes",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "MEC sedia Reunião de ministros da Educação da OTCA",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-sedia-reuniao-de-ministros-da-educacao-da-otca",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "MEC atualiza regras para oferta de cursos de especialização na pós-graduação",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-atualiza-regras-para-oferta-de-cursos-de-especializacao-na-pos-graduacao",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
     {
       "titulo": "PDDE Equidade: 2 mil escolas já aderiram ao ciclo extraordinário de Educação Especial",
       "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/pdde-equidade-2-mil-escolas-ja-aderiram-ao-ciclo-extraordinario-de-educacao-especial",
@@ -104,24 +122,6 @@
     {
       "titulo": "MEC amplia investimentos em educação especial com novo ciclo do PDDE Equidade",
       "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-amplia-investimentos-em-educacao-especial-com-novo-ciclo-do-pdde-equidade",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC promove 3º Ciclo Formativo do Compromisso Criança Alfabetizada",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-promove-3o-ciclo-formativo-do-compromisso-crianca-alfabetizada",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC certifica trabalhadores e reconhece saberes profissionais",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-certifica-trabalhadores-e-reconhece-saberes-profissionais",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Brasil e Uruguai firmam acordos inéditos de educação na fronteira",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/brasil-e-uruguai-firmam-acordos-ineditos-de-educacao-na-fronteira",
       "fonte": "MEC",
       "data": "dezembro/2026"
     },
