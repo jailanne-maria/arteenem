@@ -2007,6 +2007,24 @@ document.getElementById("btn-voltar-apoiador").addEventListener("click", () => {
   mostrarTela("tela-perfil");
 });
 
+// Exclusão da própria conta (exigência das lojas e direito da LGPD)
+const btnExcluirConta = document.getElementById("btn-excluir-conta");
+if (btnExcluirConta) {
+  btnExcluirConta.addEventListener("click", async () => {
+    const ok1 = confirm("Excluir sua conta do NINA?\n\nIsso apaga seu perfil, suas respostas e seus vínculos com as turmas. Não dá para desfazer.");
+    if (!ok1) return;
+    const ok2 = confirm("Tem certeza? Esta ação é definitiva.");
+    if (!ok2) return;
+    try {
+      await excluirMinhaConta();
+      mostrarToast("Conta excluída. Obrigada por ter passado por aqui.", "ok");
+      setTimeout(() => location.reload(), 900);
+    } catch (e) {
+      mostrarToast("Não foi possível excluir: " + ((e && e.message) || "erro"), "erro");
+    }
+  });
+}
+
 // Mostra as atividades feitas (visível para o aluno e para o professor que abrir o perfil)
 async function carregarAtividadesPerfil(uid) {
   const bloco = document.getElementById("perfil-atividades");

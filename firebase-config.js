@@ -219,6 +219,36 @@ function listarAtividadesDasTurmas(codigos) {
     });
 }
 
+// ---------- Exclusão da própria conta (Play/Apple exigem) ----------
+// Apaga o perfil, as participações em turmas e as cartelas de bingo, e encerra a conta.
+function excluirMinhaConta() {
+  const auth = firebase.auth();
+  const user = auth.currentUser;
+  if (!user) return Promise.reject(new Error("Sem sessão."));
+  const db = firebase.firestore();
+  const uid = user.uid;
+  const tarefas = [];
+
+  tarefas.push(db.collection("usuarios").doc(uid).delete().catch(() => {}));
+
+  tarefas.push(db.collection("turmas").get().then((snap) => Promise.all(
+    snap.docs.map((d) => d.ref.collection("membros").doc(uid).delete().catch(() => {}))
+  )).catch(() => {}));
+
+  tarefas.push(db.collection("bingo_cartelas").where("uid", "==", uid).get()
+    .then((snap) => Promise.all(snap.docs.map((d) => d.ref.delete().catch(() => {}))))
+    .catch(() => {}));
+
+  return Promise.all(tarefas).then(() => user.delete()).catch((e) => {
+    if (e && e.code === "auth/requires-recent-login") {
+      const err = new Error("Por segurança, entre de novo com o Google e repita a exclusão.");
+      err.code = e.code;
+      throw err;
+    }
+    throw e;
+  });
+}
+
 // ---------- Relatório final da turma (atividades por estudante) ----------
 // Soma, por estudante: diagnósticos, atividades (quiz), tarefas (revisões) e escritas
 function contarAtividadesDaTurma(codigo) {
