@@ -1,10 +1,40 @@
 {
-  "atualizadoEm": "2026-12-09T07:27:29.059Z",
+  "atualizadoEm": "2026-12-10T01:16:04.966Z",
   "fontes": [
     "MEC",
     "Agência Brasil"
   ],
   "noticias": [
+    {
+      "titulo": "MEC participa da posse dos novos membros do CNE",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-participa-da-posse-dos-novos-membros-do-cne",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "MEC participa de balanço dos 300 dias do Pacto Brasil de Enfrentamento ao Feminicídio",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-participa-de-balanco-dos-300-dias-do-pacto-brasil-de-enfrentamento-ao-feminicidio",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "MEC lança mobilização da Semana da Convivência Escolar 2027",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-lanca-mobilizacao-da-semana-da-convivencia-escolar-2027",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "MEC divulga lista de candidaturas habilitadas para colegiados do PET",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-divulga-lista-de-candidaturas-habilitadas-para-colegiados-do-pet",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "MEC promove webinário sobre avaliação do desenvolvimento integral",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-promove-webinario-sobre-avaliacao-do-desenvolvimento-integral",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
     {
       "titulo": "MEC destina 13,5 mil vagas às universidades federais para ampliar cursos e fortalecer instituições",
       "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-destina-13-5-mil-vagas-as-universidades-federais-para-ampliar-cursos-e-fortalecer-instituicoes",
@@ -96,34 +126,16 @@
       "data": "dezembro/2026"
     },
     {
-      "titulo": "MEC é premiado em duas categorias no Fórum de Transformação Digital",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-e-premiado-em-duas-categorias-no-forum-de-transformacao-digital",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
+      "titulo": "MEC anuncia mais 13,5 mil vagas para professor e técnico de federais",
+      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/mec-anuncia-mais-135-mil-vagas-para-professor-e-tecnico-de-federais",
+      "fonte": "Agência Brasil",
+      "data": "09/12"
     },
     {
-      "titulo": "Estudos analisam relação entre tempo integral e alfabetização",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/estudos-analisam-relacao-entre-tempo-integral-e-alfabetizacao",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Partiu IF: dois anos ampliando oportunidades e transformando vidas",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/partiu-if-dois-anos-ampliando-oportunidades-e-transformando-vidas",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC lança cinco obras e 12,5 mil vagas em dois cursos voltados a Primeira Infância",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-lanca-cinco-obras-e-12-5-mil-vagas-em-dois-cursos-voltados-a-primeira-infancia",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC amplia investimentos em educação especial com novo ciclo do PDDE Equidade",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-amplia-investimentos-em-educacao-especial-com-novo-ciclo-do-pdde-equidade",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
+      "titulo": "Conflitos políticos em universidades quase triplicam em ano eleitoral",
+      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/conflitos-politicos-em-universidades-quase-triplicam-em-ano-eleitoral",
+      "fonte": "Agência Brasil",
+      "data": "09/12"
     },
     {
       "titulo": "Estudantes usam tecnologia para enfrentar problemas locais",
@@ -136,18 +148,6 @@
       "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/politicas-integradas-sao-fundamentais-para-formar-gestores-escolares",
       "fonte": "Agência Brasil",
       "data": "05/12"
-    },
-    {
-      "titulo": "Enamed 2026: resultados individuais serão divulgados nesta sexta",
-      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/enamed-2026-resultados-individuais-serao-divulgados-nesta-sexta",
-      "fonte": "Agência Brasil",
-      "data": "04/12"
-    },
-    {
-      "titulo": "Professores fazem ato em Brasília contra redução de disciplinas",
-      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/professores-fazem-ato-em-brasilia-contra-reducao-de-disciplinas",
-      "fonte": "Agência Brasil",
-      "data": "04/12"
     }
   ],
   "temasRedacao": [
