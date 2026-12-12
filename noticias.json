@@ -1,10 +1,70 @@
 {
-  "atualizadoEm": "2026-12-11T04:07:22.751Z",
+  "atualizadoEm": "2026-12-12T03:56:23.725Z",
   "fontes": [
     "MEC",
     "Agência Brasil"
   ],
   "noticias": [
+    {
+      "titulo": "MEC apresenta Devolutivas de Equidade Racial Edição 2026/2027",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-apresenta-devolutivas-de-equidade-racial-edicao-2026-2027",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Dia do Plano Nacional de Educação marca primeiro ano do novo ciclo",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/dia-do-plano-nacional-de-educacao-marca-primeiro-ano-do-novo-ciclo",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "MEC divulga 926 redes contempladas com o Selo Petronilha em 2026",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-divulga-926-redes-contempladas-com-o-selo-petronilha-em-2026",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Parceria assinada durante Conselhão prevê ampliar a educação digital no país",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/parceria-assinada-durante-conselhao-preve-ampliar-a-educacao-digital-no-pais",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Pós-graduação e quem faz ciência no Brasil são temas do PodMEC",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/pos-graduacao-e-quem-faz-ciencia-no-brasil-sao-temas-do-podmec",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "MEC lança episódio sobre derivados da jabuticaba de Sabará (MG)",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-lanca-episodio-sobre-derivados-da-jabuticaba-de-sabara-mg",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Metade dos pós-graduandos é da primeira geração da família com diploma",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/metade-dos-pos-graduandos-e-da-primeira-geracao-da-familia-com-diploma",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Websérie Pergunta de Mãe defende a escola em tempo integral",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/webserie-pergunta-de-mae-defende-a-escola-em-tempo-integral",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Inscrições para seleção 2027 da Ilum Escola de Ciência terminam em 15/12",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/inscricoes-para-selecao-2027-da-ilum-escola-de-ciencia-terminam-em-15-12",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Universidades Transformadoras reúne 256 novos cursos em federais",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/universidades-transformadoras-reune-256-novos-cursos-em-federais",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
     {
       "titulo": "MEC lança Programa Escolas Interculturais e de Fronteira",
       "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-lanca-programa-escolas-interculturais-e-de-fronteira",
@@ -66,88 +126,28 @@
       "data": "dezembro/2026"
     },
     {
-      "titulo": "MEC participa de balanço dos 300 dias do Pacto Brasil de Enfrentamento ao Feminicídio",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-participa-de-balanco-dos-300-dias-do-pacto-brasil-de-enfrentamento-ao-feminicidio",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
+      "titulo": "Presença de negros na pós-graduação chega a 35%; brancos são maioria",
+      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/presenca-de-negros-na-pos-graduacao-chega-35-brancos-sao-maioria",
+      "fonte": "Agência Brasil",
+      "data": "11/12"
     },
     {
-      "titulo": "MEC lança mobilização da Semana da Convivência Escolar 2027",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-lanca-mobilizacao-da-semana-da-convivencia-escolar-2027",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
+      "titulo": "Pós-graduação brasileira quase triplica em pouco mais de duas décadas",
+      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/pos-graduacao-brasileira-quase-triplica-em-pouco-mais-de-duas-decadas",
+      "fonte": "Agência Brasil",
+      "data": "11/12"
     },
     {
-      "titulo": "MEC divulga lista de candidaturas habilitadas para colegiados do PET",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-divulga-lista-de-candidaturas-habilitadas-para-colegiados-do-pet",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC promove webinário sobre avaliação do desenvolvimento integral",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-promove-webinario-sobre-avaliacao-do-desenvolvimento-integral",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC destina 13,5 mil vagas às universidades federais para ampliar cursos e fortalecer instituições",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-destina-13-5-mil-vagas-as-universidades-federais-para-ampliar-cursos-e-fortalecer-instituicoes",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC sedia Reunião de ministros da Educação da OTCA",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-sedia-reuniao-de-ministros-da-educacao-da-otca",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC atualiza regras para oferta de cursos de especialização na pós-graduação",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-atualiza-regras-para-oferta-de-cursos-de-especializacao-na-pos-graduacao",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "PDDE Equidade: 2 mil escolas já aderiram ao ciclo extraordinário de Educação Especial",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/pdde-equidade-2-mil-escolas-ja-aderiram-ao-ciclo-extraordinario-de-educacao-especial",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "ITA convoca 200 candidatos para a etapa final do Vestibular 2027",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/ita-convoca-200-candidatos-para-a-etapa-final-do-vestibular-2027",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Quatro em cada cinco redes de ensino foram habilitadas para receber o VAAR/Fundeb",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/quatro-em-cada-cinco-redes-de-ensino-foram-habilitadas-para-receber-o-vaar-fundeb",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
+      "titulo": "Censo: 54% dos alunos na pós-graduação são mulheres",
+      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/censo-54-dos-alunos-na-pos-graduacao-sao-mulheres",
+      "fonte": "Agência Brasil",
+      "data": "11/12"
     },
     {
       "titulo": "Enade: 81% dos alunos de EAD e tecnológicos são 1º da família no curso",
       "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/enade-81-dos-alunos-de-ead-e-tecnologicos-sao-1o-da-familia-no-curso",
       "fonte": "Agência Brasil",
       "data": "10/12"
-    },
-    {
-      "titulo": "MEC Livros libera retrospectiva para usuário rever leituras do ano",
-      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/mec-livros-libera-retrospectiva-para-usuario-rever-leituras-do-ano",
-      "fonte": "Agência Brasil",
-      "data": "10/12"
-    },
-    {
-      "titulo": "MEC anuncia mais 13,5 mil vagas para professor e técnico de federais",
-      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/mec-anuncia-mais-135-mil-vagas-para-professor-e-tecnico-de-federais",
-      "fonte": "Agência Brasil",
-      "data": "09/12"
-    },
-    {
-      "titulo": "Conflitos políticos em universidades quase triplicam em ano eleitoral",
-      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/conflitos-politicos-em-universidades-quase-triplicam-em-ano-eleitoral",
-      "fonte": "Agência Brasil",
-      "data": "09/12"
     }
   ],
   "temasRedacao": [
