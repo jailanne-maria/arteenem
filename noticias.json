@@ -1,129 +1,27 @@
 {
-  "atualizadoEm": "2026-12-16T04:56:06.380Z",
+  "atualizadoEm": "2026-12-16T20:08:13.508Z",
   "fontes": [
     "MEC",
     "Agência Brasil"
   ],
   "noticias": [
     {
-      "titulo": "Ministro destaca papel estratégico da educação em reunião do FNE",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/ministro-destaca-papel-estrategico-da-educacao-em-reuniao-do-fne",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
+      "titulo": "Bolsistas do ProUni e cotistas lideram desempenho no Enamed 2026",
+      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/bolsistas-do-prouni-e-cotistas-lideram-desempenho-no-enamed-2026",
+      "fonte": "Agência Brasil",
+      "data": "16/12"
     },
     {
-      "titulo": "Olímpiadas: MEC premia 40 professores por práticas pedagógicas",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/olimpiadas-mec-premia-40-professores-por-praticas-pedagogicas",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
+      "titulo": "Um em cada 6 cursos de medicina tem conceito insatisfatório",
+      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/enamed-1-em-cada-6-cursos-de-medicina-tem-conceito-insatisfatorio",
+      "fonte": "Agência Brasil",
+      "data": "16/12"
     },
     {
-      "titulo": "HU Brasil: 15 anos de valorização do ensino, da pesquisa e do SUS",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/hu-brasil-15-anos-de-valorizacao-do-ensino-da-pesquisa-e-do-sus",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "SEB lança coletânea sobre políticas educacionais",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/seb-lanca-coletanea-sobre-politicas-educacionais",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Enem 2026: adultização precoce é tema da redação da reaplicação",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/enem-2026-adultizacao-precoce-e-tema-da-redacao-da-reaplicacao",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC divulga resultado final da PND 2026",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-divulga-resultado-final-da-pnd-2026",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC lança Painel de Editais de Seleção de Professores para participantes da PND",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-lanca-painel-de-editais-de-selecao-de-professores-para-participantes-da-pnd",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC seleciona entidades e coletivos de Hip-Hop para integrar comitê nacional",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-seleciona-entidades-e-coletivos-de-hip-hop-para-integrar-comite-nacional",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Enem 2026: Reaplicação de provas ocorre nesta terça (15) e quarta (16)",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/enem-2026-reaplicacao-de-provas-ocorre-nesta-terca-15-e-quarta-16",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC promove ciclo de webinários sobre gestão financeira e equidade",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-promove-ciclo-de-webinarios-sobre-gestao-financeira-e-equidade",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Encceja 2026: resultados individuais saem na próxima segunda (21)",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/encceja-2026-resultados-individuais-saem-na-proxima-segunda-21",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC premia vencedores da 3ª Olimpíada de Professores de Matemática",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-premia-vencedores-da-3a-olimpiada-de-professores-de-matematica",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC oficializa posse de reitores de três institutos federais",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-oficializa-posse-de-reitores-de-tres-institutos-federais",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Consulta pública sobre o PET é prorrogada até 22 de dezembro",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/consulta-publica-sobre-o-pet-e-prorrogada-ate-22-de-dezembro",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC prorroga inscrições para organizações da sociedade civil integrarem comissões nacionais",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-prorroga-inscricoes-para-organizacoes-da-sociedade-civil-integrarem-comissoes-nacionais",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Seminário debate experiências brasileiras na primeira infância",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/seminario-debate-experiencias-brasileiras-na-primeira-infancia",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC lança módulo para planejamento da expansão da educação em tempo integral",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-lanca-modulo-para-planejamento-da-expansao-da-educacao-em-tempo-integral",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Conhecendo o MEC discute PDM Licenciaturas, Toda Matemática e Parfor",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/conhecendo-o-mec-discute-pdm-licenciaturas-toda-matematica-e-parfor",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Comitê do CNCA analisa avanços de 2026 e discute prioridades de 2027",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/comite-do-cnca-analisa-avancos-de-2026-e-discute-prioridades-de-2027",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Autoavaliação vai orientar escolas de tempo integral em 2027",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/autoavaliacao-vai-orientar-escolas-de-tempo-integral-em-2027",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
+      "titulo": "Enamed: 49 cursos de medicina ficam com nota máxima no exame",
+      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/enamed-49-cursos-de-medicina-ficam-com-nota-maxima-no-exame",
+      "fonte": "Agência Brasil",
+      "data": "16/12"
     },
     {
       "titulo": "Resultado individual de exame para docentes será publicado nesta terça",
@@ -148,6 +46,84 @@
       "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/bolsas-de-mestrado-e-doutorado-cresceram-quatro-vezes-desde-2002",
       "fonte": "Agência Brasil",
       "data": "14/12"
+    },
+    {
+      "titulo": "Enade: prazo para preencher questionário do coordenador termina hoje",
+      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/enade-prazo-para-preencher-questionario-do-coordenador-termina-hoje",
+      "fonte": "Agência Brasil",
+      "data": "14/12"
+    },
+    {
+      "titulo": "Doutor Cria quer ser professor e ajudar mais pessoas “das quebradas”",
+      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/doutor-cria-quer-ser-professor-e-ajudar-mais-pessoas-das-quebradas",
+      "fonte": "Agência Brasil",
+      "data": "14/12"
+    },
+    {
+      "titulo": "Presença de negros na pós-graduação chega a 35%; brancos são maioria",
+      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/presenca-de-negros-na-pos-graduacao-chega-35-brancos-sao-maioria",
+      "fonte": "Agência Brasil",
+      "data": "11/12"
+    },
+    {
+      "titulo": "Venda exclusiva para o prêmio de R$ 1 bi da Mega da Virada começa hoje",
+      "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/venda-exclusiva-para-o-premio-de-r-1-bi-da-mega-da-virada-comeca-hoje",
+      "fonte": "Agência Brasil",
+      "data": "16/12"
+    },
+    {
+      "titulo": "Mulher preta é a que mais faz trabalho doméstico não remunerado",
+      "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/mulher-preta-e-a-que-mais-faz-trabalho-domestico-nao-remunerado",
+      "fonte": "Agência Brasil",
+      "data": "16/12"
+    },
+    {
+      "titulo": "Incêndio em marina atinge dez barcos e deixa ferido em Caraguatatuba",
+      "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/incendio-em-marina-atinge-dez-barcos-e-deixa-ferido-em-caraguatatuba",
+      "fonte": "Agência Brasil",
+      "data": "16/12"
+    },
+    {
+      "titulo": "Incêndio em prédios no centro de São Paulo durou cerca de 44 horas",
+      "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/incendio-em-predios-no-centro-de-sao-paulo-durou-cerca-de-44-horas",
+      "fonte": "Agência Brasil",
+      "data": "16/12"
+    },
+    {
+      "titulo": "MP e Polícia Civil combatem tráfico de animais silvestres no Rio",
+      "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/mp-e-policia-civil-combatem-trafico-de-animais-silvestres-no-rio",
+      "fonte": "Agência Brasil",
+      "data": "16/12"
+    },
+    {
+      "titulo": "Metrô inicia venda de passaportes para o réveillon em Copacabana",
+      "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/metro-inicia-venda-de-passaportes-para-o-reveillon-em-copacabana",
+      "fonte": "Agência Brasil",
+      "data": "16/12"
+    },
+    {
+      "titulo": "Aposta de Campo Grande leva R$ 15 milhões na Mega-Sena, veja números",
+      "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/aposta-de-campo-grande-leva-r-15-milhoes-na-mega-sena-veja-numeros",
+      "fonte": "Agência Brasil",
+      "data": "16/12"
+    },
+    {
+      "titulo": "São Paulo fará intervenção em duas linhas de trem da Via Mobilidade",
+      "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/sao-paulo-fara-intervencao-em-duas-linhas-de-trem-da-mobilidade",
+      "fonte": "Agência Brasil",
+      "data": "15/12"
+    },
+    {
+      "titulo": "Site da Latam fica instável; empresa diz que voos seguem normais",
+      "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/latam-pede-que-passageiros-cheguem-mais-cedo-apos-falha-em-site-e-app",
+      "fonte": "Agência Brasil",
+      "data": "15/12"
+    },
+    {
+      "titulo": "Bombeiros seguem combatendo incêndio em prédio no centro de SP",
+      "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/bombeiros-seguem-combatendo-incendio-em-predio-no-centro-de-sp",
+      "fonte": "Agência Brasil",
+      "data": "15/12"
     }
   ],
   "temasRedacao": [
