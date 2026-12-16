@@ -1,10 +1,76 @@
 {
-  "atualizadoEm": "2026-12-15T08:16:15.455Z",
+  "atualizadoEm": "2026-12-16T04:56:06.380Z",
   "fontes": [
     "MEC",
     "Agência Brasil"
   ],
   "noticias": [
+    {
+      "titulo": "Ministro destaca papel estratégico da educação em reunião do FNE",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/ministro-destaca-papel-estrategico-da-educacao-em-reuniao-do-fne",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Olímpiadas: MEC premia 40 professores por práticas pedagógicas",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/olimpiadas-mec-premia-40-professores-por-praticas-pedagogicas",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "HU Brasil: 15 anos de valorização do ensino, da pesquisa e do SUS",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/hu-brasil-15-anos-de-valorizacao-do-ensino-da-pesquisa-e-do-sus",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "SEB lança coletânea sobre políticas educacionais",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/seb-lanca-coletanea-sobre-politicas-educacionais",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Enem 2026: adultização precoce é tema da redação da reaplicação",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/enem-2026-adultizacao-precoce-e-tema-da-redacao-da-reaplicacao",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "MEC divulga resultado final da PND 2026",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-divulga-resultado-final-da-pnd-2026",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "MEC lança Painel de Editais de Seleção de Professores para participantes da PND",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-lanca-painel-de-editais-de-selecao-de-professores-para-participantes-da-pnd",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "MEC seleciona entidades e coletivos de Hip-Hop para integrar comitê nacional",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-seleciona-entidades-e-coletivos-de-hip-hop-para-integrar-comite-nacional",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Enem 2026: Reaplicação de provas ocorre nesta terça (15) e quarta (16)",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/enem-2026-reaplicacao-de-provas-ocorre-nesta-terca-15-e-quarta-16",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "MEC promove ciclo de webinários sobre gestão financeira e equidade",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-promove-ciclo-de-webinarios-sobre-gestao-financeira-e-equidade",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Encceja 2026: resultados individuais saem na próxima segunda (21)",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/encceja-2026-resultados-individuais-saem-na-proxima-segunda-21",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
     {
       "titulo": "MEC premia vencedores da 3ª Olimpíada de Professores de Matemática",
       "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-premia-vencedores-da-3a-olimpiada-de-professores-de-matematica",
@@ -60,70 +126,16 @@
       "data": "dezembro/2026"
     },
     {
-      "titulo": "MEC apresenta Devolutivas de Equidade Racial Edição 2026/2027",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-apresenta-devolutivas-de-equidade-racial-edicao-2026-2027",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
+      "titulo": "Resultado individual de exame para docentes será publicado nesta terça",
+      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/resultado-individual-de-exame-para-docentes-sera-publicado-nesta-terca",
+      "fonte": "Agência Brasil",
+      "data": "15/12"
     },
     {
-      "titulo": "Dia do Plano Nacional de Educação marca primeiro ano do novo ciclo",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/dia-do-plano-nacional-de-educacao-marca-primeiro-ano-do-novo-ciclo",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC divulga 926 redes contempladas com o Selo Petronilha em 2026",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-divulga-926-redes-contempladas-com-o-selo-petronilha-em-2026",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Parceria assinada durante Conselhão prevê ampliar a educação digital no país",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/parceria-assinada-durante-conselhao-preve-ampliar-a-educacao-digital-no-pais",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Pós-graduação e quem faz ciência no Brasil são temas do PodMEC",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/pos-graduacao-e-quem-faz-ciencia-no-brasil-sao-temas-do-podmec",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC lança episódio sobre derivados da jabuticaba de Sabará (MG)",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-lanca-episodio-sobre-derivados-da-jabuticaba-de-sabara-mg",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Metade dos pós-graduandos é da primeira geração da família com diploma",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/metade-dos-pos-graduandos-e-da-primeira-geracao-da-familia-com-diploma",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Websérie Pergunta de Mãe defende a escola em tempo integral",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/webserie-pergunta-de-mae-defende-a-escola-em-tempo-integral",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Inscrições para seleção 2027 da Ilum Escola de Ciência terminam em 15/12",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/inscricoes-para-selecao-2027-da-ilum-escola-de-ciencia-terminam-em-15-12",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Universidades Transformadoras reúne 256 novos cursos em federais",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/universidades-transformadoras-reune-256-novos-cursos-em-federais",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC lança Programa Escolas Interculturais e de Fronteira",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-lanca-programa-escolas-interculturais-e-de-fronteira",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
+      "titulo": "Inep reaplica Enem a partir de hoje para quem perdeu provas regulares",
+      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/inep-reaplica-enem-partir-de-hoje-para-quem-perdeu-provas-regulares",
+      "fonte": "Agência Brasil",
+      "data": "15/12"
     },
     {
       "titulo": "Enem 2026: saiba como consultar local de reaplicação de provas",
@@ -134,18 +146,6 @@
     {
       "titulo": "Bolsas de mestrado e doutorado cresceram quatro vezes desde 2002",
       "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/bolsas-de-mestrado-e-doutorado-cresceram-quatro-vezes-desde-2002",
-      "fonte": "Agência Brasil",
-      "data": "14/12"
-    },
-    {
-      "titulo": "Enade: prazo para preencher questionário do coordenador termina hoje",
-      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/enade-prazo-para-preencher-questionario-do-coordenador-termina-hoje",
-      "fonte": "Agência Brasil",
-      "data": "14/12"
-    },
-    {
-      "titulo": "Doutor Cria quer ser professor e ajudar mais pessoas “das quebradas”",
-      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/doutor-cria-quer-ser-professor-e-ajudar-mais-pessoas-das-quebradas",
       "fonte": "Agência Brasil",
       "data": "14/12"
     }
