@@ -1,10 +1,28 @@
 {
-  "atualizadoEm": "2026-12-17T02:59:27.195Z",
+  "atualizadoEm": "2026-12-17T17:03:11.445Z",
   "fontes": [
     "MEC",
     "Agência Brasil"
   ],
   "noticias": [
+    {
+      "titulo": "Brasil e Nova Zelândia se reúnem para fortalecer educação indígena",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/brasil-e-nova-zelandia-se-reunem-para-fortalecer-educacao-indigena",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Universidades federais lideram em medicina com conceito 4 ou 5",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/universidades-federais-lideram-em-medicina-com-conceito-4-ou-5",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "MEC Livros supera 1,5 milhão de usuários cadastrados",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-livros-supera-1-5-milhao-de-usuarios-cadastrados",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
     {
       "titulo": "Prounistas e cotistas têm desempenho acima da média no Enamed",
       "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/prounistas-e-cotistas-tem-desempenho-acima-da-media-no-enamed",
@@ -104,24 +122,6 @@
     {
       "titulo": "MEC promove ciclo de webinários sobre gestão financeira e equidade",
       "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-promove-ciclo-de-webinarios-sobre-gestao-financeira-e-equidade",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Encceja 2026: resultados individuais saem na próxima segunda (21)",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/encceja-2026-resultados-individuais-saem-na-proxima-segunda-21",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC premia vencedores da 3ª Olimpíada de Professores de Matemática",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-premia-vencedores-da-3a-olimpiada-de-professores-de-matematica",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC oficializa posse de reitores de três institutos federais",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-oficializa-posse-de-reitores-de-tres-institutos-federais",
       "fonte": "MEC",
       "data": "dezembro/2026"
     },
