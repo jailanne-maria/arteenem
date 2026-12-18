@@ -1,10 +1,46 @@
 {
-  "atualizadoEm": "2026-12-17T17:03:11.445Z",
+  "atualizadoEm": "2026-12-18T01:55:27.225Z",
   "fontes": [
     "MEC",
     "Agência Brasil"
   ],
   "noticias": [
+    {
+      "titulo": "Brasil alcança maior patamar histórico de matrículas em tempo integral",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/brasil-alcanca-maior-patamar-historico-de-matriculas-em-tempo-integral",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "MEC institui programa para fortalecer educação étnico-racial nas universidades federais",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-institui-programa-para-fortalecer-educacao-etnico-racial-nas-universidades-federais",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Seminário em Angicos (RN) debate Educação Popular como política de Estado",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/seminario-em-angicos-rn-debate-educacao-popular-como-politica-de-estado",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "MEC Livros é tema de debate no novo episódio do PodMEC",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-livros-e-tema-de-debate-no-novo-episodio-do-podmec",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "MEC lança caderno de diretrizes para escolas em tempo integral",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-lanca-caderno-de-diretrizes-para-escolas-em-tempo-integral",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "MEC capacita profissionais para inclusão e acessibilidade na EPT",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-capacita-profissionais-para-inclusao-e-acessibilidade-na-ept",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
     {
       "titulo": "Brasil e Nova Zelândia se reúnem para fortalecer educação indígena",
       "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/brasil-e-nova-zelandia-se-reunem-para-fortalecer-educacao-indigena",
@@ -86,42 +122,6 @@
     {
       "titulo": "SEB lança coletânea sobre políticas educacionais",
       "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/seb-lanca-coletanea-sobre-politicas-educacionais",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Enem 2026: adultização precoce é tema da redação da reaplicação",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/enem-2026-adultizacao-precoce-e-tema-da-redacao-da-reaplicacao",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC divulga resultado final da PND 2026",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-divulga-resultado-final-da-pnd-2026",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC lança Painel de Editais de Seleção de Professores para participantes da PND",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-lanca-painel-de-editais-de-selecao-de-professores-para-participantes-da-pnd",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC seleciona entidades e coletivos de Hip-Hop para integrar comitê nacional",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-seleciona-entidades-e-coletivos-de-hip-hop-para-integrar-comite-nacional",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Enem 2026: Reaplicação de provas ocorre nesta terça (15) e quarta (16)",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/enem-2026-reaplicacao-de-provas-ocorre-nesta-terca-15-e-quarta-16",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC promove ciclo de webinários sobre gestão financeira e equidade",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-promove-ciclo-de-webinarios-sobre-gestao-financeira-e-equidade",
       "fonte": "MEC",
       "data": "dezembro/2026"
     },
