@@ -1,130 +1,10 @@
 {
-  "atualizadoEm": "2026-12-20T15:56:21.501Z",
+  "atualizadoEm": "2026-12-21T01:48:00.748Z",
   "fontes": [
     "MEC",
     "Agência Brasil"
   ],
   "noticias": [
-    {
-      "titulo": "LDB completa 30 anos como base da educação brasileira",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/ldb-completa-30-anos-como-base-da-educacao-brasileira",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Enare divulga resultado preliminar da nota final",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/enare-divulga-resultado-preliminar-da-nota-final",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Parcelas do Pé-de-Meia começam a ser pagas na segunda (21)",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/parcelas-do-pe-de-meia-comecam-a-ser-pagas-na-segunda-21",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC entrega Medalha Paulo Freire a 20 redes municipais de ensino",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-entrega-medalha-paulo-freire-a-20-redes-municipais-de-ensino",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Retrato da Educação Infantil 2026 tem adesão de todos os municípios",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/retrato-da-educacao-infantil-2026-tem-adesao-de-todos-os-municipios",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Conjur do MEC conquista Selo Ouro Consultivo em 2026",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/conjur-do-mec-conquista-selo-ouro-consultivo-em-2026",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "FNDE antecipa pagamento da parcela de dezembro da complementação da União ao Fundeb",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/fnde-antecipa-pagamento-da-parcela-de-dezembro-da-complementacao-da-uniao-ao-fundeb",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Futuro em Construção revela ciência e inclusão na EPT",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/futuro-em-construcao-revela-ciencia-e-inclusao-na-ept",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Seminário nacional avalia três anos do Escola das Adolescências",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/seminario-nacional-avalia-tres-anos-do-escola-das-adolescencias",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Sisu 2027: inscrições serão abertas de 19 a 23 de janeiro",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/sisu-2027-inscricoes-serao-abertas-de-19-a-23-de-janeiro",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Brasil alcança maior patamar histórico de matrículas em tempo integral",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/brasil-alcanca-maior-patamar-historico-de-matriculas-em-tempo-integral",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC institui programa para fortalecer educação étnico-racial nas universidades federais",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-institui-programa-para-fortalecer-educacao-etnico-racial-nas-universidades-federais",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Seminário em Angicos (RN) debate Educação Popular como política de Estado",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/seminario-em-angicos-rn-debate-educacao-popular-como-politica-de-estado",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC Livros é tema de debate no novo episódio do PodMEC",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-livros-e-tema-de-debate-no-novo-episodio-do-podmec",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC lança caderno de diretrizes para escolas em tempo integral",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-lanca-caderno-de-diretrizes-para-escolas-em-tempo-integral",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC capacita profissionais para inclusão e acessibilidade na EPT",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-capacita-profissionais-para-inclusao-e-acessibilidade-na-ept",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Brasil e Nova Zelândia se reúnem para fortalecer educação indígena",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/brasil-e-nova-zelandia-se-reunem-para-fortalecer-educacao-indigena",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Universidades federais lideram em medicina com conceito 4 ou 5",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/universidades-federais-lideram-em-medicina-com-conceito-4-ou-5",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC Livros supera 1,5 milhão de usuários cadastrados",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-livros-supera-1-5-milhao-de-usuarios-cadastrados",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Prounistas e cotistas têm desempenho acima da média no Enamed",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/prounistas-e-cotistas-tem-desempenho-acima-da-media-no-enamed",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
     {
       "titulo": "Uso do termo “tia” cresce apesar de lei que reconhece professores",
       "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/uso-do-termo-tia-cresce-apesar-de-lei-que-reconhece-professores",
@@ -148,6 +28,102 @@
       "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/bolsistas-do-prouni-e-cotistas-lideram-desempenho-no-enamed-2026",
       "fonte": "Agência Brasil",
       "data": "16/12"
+    },
+    {
+      "titulo": "Um em cada 6 cursos de medicina tem conceito insatisfatório",
+      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/enamed-1-em-cada-6-cursos-de-medicina-tem-conceito-insatisfatorio",
+      "fonte": "Agência Brasil",
+      "data": "16/12"
+    },
+    {
+      "titulo": "Enamed: 49 cursos de medicina ficam com nota máxima no exame",
+      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/enamed-49-cursos-de-medicina-ficam-com-nota-maxima-no-exame",
+      "fonte": "Agência Brasil",
+      "data": "16/12"
+    },
+    {
+      "titulo": "Resultado individual de exame para docentes será publicado nesta terça",
+      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/resultado-individual-de-exame-para-docentes-sera-publicado-nesta-terca",
+      "fonte": "Agência Brasil",
+      "data": "15/12"
+    },
+    {
+      "titulo": "Inep reaplica Enem a partir de hoje para quem perdeu provas regulares",
+      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/inep-reaplica-enem-partir-de-hoje-para-quem-perdeu-provas-regulares",
+      "fonte": "Agência Brasil",
+      "data": "15/12"
+    },
+    {
+      "titulo": "Enem 2026: saiba como consultar local de reaplicação de provas",
+      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/enem-2026-saiba-o-local-de-reaplicacao-das-provas-nesta-semana",
+      "fonte": "Agência Brasil",
+      "data": "14/12"
+    },
+    {
+      "titulo": "Bolsas de mestrado e doutorado cresceram quatro vezes desde 2002",
+      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/bolsas-de-mestrado-e-doutorado-cresceram-quatro-vezes-desde-2002",
+      "fonte": "Agência Brasil",
+      "data": "14/12"
+    },
+    {
+      "titulo": "Avião monomotor com propaganda cai no mar e piloto se salva no Rio",
+      "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/aviao-monomotor-com-propaganda-cai-no-mar-e-piloto-se-salva-no-rio",
+      "fonte": "Agência Brasil",
+      "data": "19/12"
+    },
+    {
+      "titulo": "Brasil adere à Carta Internacional de Dados Abertos",
+      "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/brasil-adere-carta-internacional-de-dados-abertos",
+      "fonte": "Agência Brasil",
+      "data": "19/12"
+    },
+    {
+      "titulo": "Inmet emite alerta laranja para tempestades em quatro estados",
+      "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/inmet-emite-alerta-laranja-para-tempestades-em-quatro-estados",
+      "fonte": "Agência Brasil",
+      "data": "19/12"
+    },
+    {
+      "titulo": "Finep lança edital de R$ 50 milhões para cooperativas de reciclagem",
+      "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/finep-lanca-edital-de-r-50-milhoes-para-cooperativas-de-reciclagem",
+      "fonte": "Agência Brasil",
+      "data": "19/12"
+    },
+    {
+      "titulo": "Receita Federal apreende R$ 6 milhões em mochilas falsificadas no Rio",
+      "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/receita-federal-apreende-r-6-milhoes-em-mochilas-falsificadas-no-rio",
+      "fonte": "Agência Brasil",
+      "data": "19/12"
+    },
+    {
+      "titulo": "Nova plataforma vai facilitar o reaproveitamento de bens públicos",
+      "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/nova-plataforma-vai-facilitar-o-reaproveitamento-de-bens-publicos",
+      "fonte": "Agência Brasil",
+      "data": "18/12"
+    },
+    {
+      "titulo": "Procon-RJ encontra irregularidades na venda de bacalhau",
+      "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/procon-rj-encontra-irregularidades-na-venda-de-bacalhau",
+      "fonte": "Agência Brasil",
+      "data": "18/12"
+    },
+    {
+      "titulo": "Pai e dois filhos morrem em desabamento de casa em São Paulo",
+      "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/pai-e-dois-filhos-morrem-em-desabamento-de-casa-em-sao-paulo",
+      "fonte": "Agência Brasil",
+      "data": "18/12"
+    },
+    {
+      "titulo": "Crea-RJ fiscaliza preparativos do réveillon na Praia de Copacabana",
+      "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/crea-rj-fiscaliza-preparativos-do-reveillon-na-praia-de-copacabana",
+      "fonte": "Agência Brasil",
+      "data": "18/12"
+    },
+    {
+      "titulo": "Finep premia pesquisadores das empresas e da academia",
+      "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/finep-premia-pesquisadores-das-empresas-e-da-academia",
+      "fonte": "Agência Brasil",
+      "data": "17/12"
     }
   ],
   "temasRedacao": [
