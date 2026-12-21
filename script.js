@@ -6059,7 +6059,7 @@ const ESTANTES = [
     cor: "#fbd000",
     unidade: "livro",
     itens: [
-      { titulo: "Ctrl ★ 4rt3: a IA mais poderosa do mundo é a Inteligência Ancestral", autor: "Jailanne Maria", genero: "Livro-caderno de processo · PDF", url: "livro/CtrlArt-livro-completo.pdf" },
+      { titulo: "Ctrl ★ 4rt3 - a IA mais poderosa do mundo é a Inteligência Ancestral", autor: "Jailanne Maria", genero: "Livro-caderno de processo · PDF", url: "livro/CtrlArt-livro-completo.pdf" },
     ],
   },
   {
