@@ -6696,3 +6696,10 @@ body.modo-jogo #aviso-orientacao {
 }
 .arquivo-lista { display: flex; flex-direction: column; gap: 10px; }
 .arquivo-ano { cursor: pointer; }
+
+
+/* Ajuda da chave da IA */
+.ajuda-chave { margin: 6px 0 12px; background: var(--branco-card); border: 2px dashed var(--black); border-radius: 10px; padding: 8px 12px; text-align: left; }
+.ajuda-chave summary { cursor: pointer; font-weight: 700; }
+.ajuda-chave ol { margin: 8px 0 4px; padding-left: 22px; }
+.ajuda-chave li { margin-bottom: 4px; }
