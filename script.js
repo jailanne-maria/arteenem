@@ -1,3 +1,23 @@
+// ===== Armazenamento à prova de Safari (modo privado / cookies bloqueados) =====
+function _armazSeguro(nome) {
+  try {
+    const s = window[nome];
+    const k = "__nina_teste__";
+    s.setItem(k, "1"); s.removeItem(k);
+    return s;
+  } catch (e) {
+    const mem = {};
+    return {
+      getItem: (k) => (Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null),
+      setItem: (k, v) => { mem[k] = String(v); },
+      removeItem: (k) => { delete mem[k]; },
+      clear: () => { Object.keys(mem).forEach((k) => delete mem[k]); },
+    };
+  }
+}
+const LS = _armazSeguro("localStorage");
+const SS = _armazSeguro("sessionStorage");
+
 // ArteENEM — autenticação, turmas, ranking e diagnóstico
 
 const LETRAS = ["A", "B", "C", "D", "E"];
@@ -114,16 +134,16 @@ const btnAcreanes = document.getElementById("btn-acreanes");
     esconder(document.getElementById("menu-extra"));
     mostrarTela("tela-login");
     try {
-      const erroSalvo = sessionStorage.getItem("nina_login_erro");
-      const pendente = sessionStorage.getItem("nina_login_pendente");
+      const erroSalvo = SS.getItem("nina_login_erro");
+      const pendente = SS.getItem("nina_login_pendente");
       const caixa = document.getElementById("login-erro");
       if (caixa && (erroSalvo || pendente)) {
         caixa.textContent = erroSalvo
           ? "Não foi possível concluir o login com o Google. [" + erroSalvo + "] Verifique se o domínio está autorizado no Firebase Authentication."
           : "O Google devolveu a página sem sessão. Feche as outras abas do Google, tente de novo e permita janelas pop-up para este site.";
         caixa.classList.remove("escondido");
-        sessionStorage.removeItem("nina_login_erro");
-        sessionStorage.removeItem("nina_login_pendente");
+        SS.removeItem("nina_login_erro");
+        SS.removeItem("nina_login_pendente");
       }
     } catch (e) {}
     return;
@@ -254,6 +274,7 @@ document.getElementById("btn-google").addEventListener("click", async () => {
       "auth/cancelled-popup-request": "Outra tentativa de login estava aberta. Feche e tente de novo.",
       "auth/network-request-failed": "Falha de conexão. Verifique a internet e tente novamente.",
       "auth/operation-not-allowed": "O login com Google não está ativado no console do Firebase.",
+      "auth/operation-not-supported-in-this-environment": "O navegador está bloqueando o armazenamento do site (comum no Safari em Modo Privado ou com 'Bloquear todos os cookies'). Desative essa opção em Ajustes > Safari > Avançado, feche a aba anônima e abra o site de novo.",
       "auth/web-storage-unsupported": "O navegador está bloqueando armazenamento local (modo anônimo ou cookies bloqueados).",
       "auth/internal-error": "Erro interno do Firebase. Tente novamente em alguns segundos.",
     }[code];
@@ -749,7 +770,7 @@ function renderAnoLetivoProf() {
   sel.innerHTML = anos.map((a) => `<option value="${a}" ${a === anoLetivoProf ? "selected" : ""}>Ano letivo ${a}</option>`).join("");
   sel.onchange = () => {
     anoLetivoProf = Number(sel.value);
-    try { localStorage.setItem("nina_ano_letivo", String(anoLetivoProf)); } catch (e) {}
+    try { LS.setItem("nina_ano_letivo", String(anoLetivoProf)); } catch (e) {}
     carregarTurmasProfessor();
   };
 }
@@ -846,7 +867,7 @@ async function abrirInicioEstudante() {
 
 // ===== Turmas por ano (ano letivo / arquivo) =====
 const ANO_ATUAL = new Date().getFullYear();
-let anoLetivoProf = Number(localStorage.getItem("nina_ano_letivo")) || ANO_ATUAL;
+let anoLetivoProf = Number(LS.getItem("nina_ano_letivo")) || ANO_ATUAL;
 function anoTurma(t) {
   if (t && t.ano) return Number(t.ano);
   const ms = t && t.criadoEm && t.criadoEm.toMillis ? t.criadoEm.toMillis() : 0;
@@ -1174,7 +1195,7 @@ async function finalizar() {
     pct: pctGeral,
     areas: ordenadas.map((o) => ({ area: o.k, pct: Math.round(o.pct) })),
   };
-  try { localStorage.setItem(CHAVE_RESULTADO, JSON.stringify(resultado)); } catch {}
+  try { LS.setItem(CHAVE_RESULTADO, JSON.stringify(resultado)); } catch {}
 
   // Salva no ranking da turma (se o estudante tiver turma)
   const blocoRank = document.getElementById("resultado-ranking");
@@ -1269,7 +1290,7 @@ function renderPlano(container, plano) {
 // TEMA CLARO / ESCURO
 // ============================================================
 function temaAtual() {
-  try { return localStorage.getItem("nina_tema") || "claro"; } catch { return "claro"; }
+  try { return LS.getItem("nina_tema") || "claro"; } catch { return "claro"; }
 }
 
 function aplicarTema(tema) {
@@ -1280,7 +1301,7 @@ function aplicarTema(tema) {
     btn.textContent = escuro ? "☀️" : "🌙";
     btn.title = escuro ? "Mudar para o modo claro" : "Mudar para o modo escuro";
   }
-  try { localStorage.setItem("nina_tema", tema); } catch {}
+  try { LS.setItem("nina_tema", tema); } catch {}
 }
 
 document.getElementById("btn-tema").addEventListener("click", () => {
@@ -1297,7 +1318,7 @@ const ACESSO_PADRAO = { texto: 100, movimento: "normal", controles: "m", som: 60
 
 function acessoAtual() {
   try {
-    return Object.assign({}, ACESSO_PADRAO, JSON.parse(localStorage.getItem("nina_acesso") || "{}"));
+    return Object.assign({}, ACESSO_PADRAO, JSON.parse(LS.getItem("nina_acesso") || "{}"));
   } catch {
     return Object.assign({}, ACESSO_PADRAO);
   }
@@ -1308,7 +1329,7 @@ function aplicarAcesso(mudanca) {
   document.documentElement.style.fontSize = cfg.texto + "%";
   document.documentElement.setAttribute("data-movimento", cfg.movimento);
   document.documentElement.setAttribute("data-controles", cfg.controles);
-  try { localStorage.setItem("nina_acesso", JSON.stringify(cfg)); } catch {}
+  try { LS.setItem("nina_acesso", JSON.stringify(cfg)); } catch {}
   if (typeof PLATAFORMA !== "undefined") {
     if (PLATAFORMA.definirVolume) PLATAFORMA.definirVolume(cfg.som);
     if (PLATAFORMA.definirAssistencia) PLATAFORMA.definirAssistencia(cfg.assistencia);
@@ -1502,7 +1523,7 @@ function renderPerfilObjetivo(mostrar) {
   if (!mostrar || !cursoEscolhido) { esconder(div); return; }
 
   let salvo = null;
-  try { salvo = JSON.parse(localStorage.getItem(CHAVE_RESULTADO)); } catch {}
+  try { salvo = JSON.parse(LS.getItem(CHAVE_RESULTADO)); } catch {}
   const areasMapa = {};
   if (salvo && salvo.areas) salvo.areas.forEach((a) => { areasMapa[a.area] = a.pct; });
   const plano = Object.keys(areasMapa).length ? gerarPlanoObjetivo(areasMapa, cursoEscolhido) : null;
@@ -1646,7 +1667,7 @@ function renderPlanoObjetivo() {
   if (!div) return;
 
   let salvo = null;
-  try { salvo = JSON.parse(localStorage.getItem(CHAVE_RESULTADO)); } catch {}
+  try { salvo = JSON.parse(LS.getItem(CHAVE_RESULTADO)); } catch {}
 
   if (!cursoEscolhido) {
     if (sub) sub.textContent = "";
@@ -1798,7 +1819,7 @@ function renderRanking(container, ranking, uidAtual) {  if (!ranking.length) {
 // ---------- Resultado anterior ----------
 function renderAnterior() {
   let salvo;
-  try { salvo = JSON.parse(localStorage.getItem(CHAVE_RESULTADO)); } catch {}
+  try { salvo = JSON.parse(LS.getItem(CHAVE_RESULTADO)); } catch {}
   if (!salvo) return;
   const div = document.getElementById("resultado-anterior");
   const data = new Date(salvo.data).toLocaleDateString("pt-BR");
@@ -3244,14 +3265,14 @@ document.getElementById("lista-perguntas").addEventListener("click", async (e) =
 function mostrarAvisoECA() {
   // Mostra uma vez por sessão de navegação
   let jaViu = false;
-  try { jaViu = sessionStorage.getItem("eca_aviso_visto") === "1"; } catch {}
+  try { jaViu = SS.getItem("eca_aviso_visto") === "1"; } catch {}
   if (!jaViu) {
     exibir(document.getElementById("modal-eca"));
   }
 }
 
 function fecharAvisoECA() {
-  try { sessionStorage.setItem("eca_aviso_visto", "1"); } catch {}
+  try { SS.setItem("eca_aviso_visto", "1"); } catch {}
   esconder(document.getElementById("modal-eca"));
 }
 
@@ -3407,18 +3428,18 @@ const CHAVE_JOGO_STATS = "nina_jogo_stats";
 function registrarJogo(disc, acertou) {
   if (!disc) return;
   let stats = {};
-  try { stats = JSON.parse(localStorage.getItem(CHAVE_JOGO_STATS)) || {}; } catch {}
+  try { stats = JSON.parse(LS.getItem(CHAVE_JOGO_STATS)) || {}; } catch {}
   if (!stats[disc.id]) stats[disc.id] = { total: 0, acertos: 0 };
   stats[disc.id].total++;
   if (acertou) stats[disc.id].acertos++;
-  try { localStorage.setItem(CHAVE_JOGO_STATS, JSON.stringify(stats)); } catch {}
+  try { LS.setItem(CHAVE_JOGO_STATS, JSON.stringify(stats)); } catch {}
 }
 
 function renderEstatisticasJogo() {
   const div = document.getElementById("jogo-estatisticas");
   if (!div) return;
   let stats = {};
-  try { stats = JSON.parse(localStorage.getItem(CHAVE_JOGO_STATS)) || {}; } catch {}
+  try { stats = JSON.parse(LS.getItem(CHAVE_JOGO_STATS)) || {}; } catch {}
   const entradas = Object.entries(stats)
     .filter(([, s]) => s.total > 0)
     .sort((a, b) => b[1].acertos / b[1].total - a[1].acertos / a[1].total);
@@ -3497,7 +3518,7 @@ function minhasFigurinhas() {
 // Pesos: áreas em que o aluno tem MAIS DIFICULDADE saem mais na roleta
 function pesosRoleta() {
   let resultado = null;
-  try { resultado = JSON.parse(localStorage.getItem(CHAVE_RESULTADO)); } catch {}
+  try { resultado = JSON.parse(LS.getItem(CHAVE_RESULTADO)); } catch {}
 
   if (resultado && Array.isArray(resultado.areas) && resultado.areas.length) {
     const mapa = {};
@@ -3520,7 +3541,7 @@ function pesosRoleta() {
 // Pesos das disciplinas: áreas em que o aluno tem mais dificuldade têm mais chance
 function pesosDisciplinas() {
   let resultado = null;
-  try { resultado = JSON.parse(localStorage.getItem(CHAVE_RESULTADO)); } catch {}
+  try { resultado = JSON.parse(LS.getItem(CHAVE_RESULTADO)); } catch {}
   const pesoArea = {};
   ORDEM_ROLETA.forEach((a) => (pesoArea[a] = 3));
   if (resultado && Array.isArray(resultado.areas) && resultado.areas.length) {
@@ -4476,7 +4497,7 @@ if (window.pdfjsLib) {
 }
 
 function abrirRevisao() {
-  document.getElementById("revisao-chave").value = localStorage.getItem(CHAVE_IA) || "";
+  document.getElementById("revisao-chave").value = LS.getItem(CHAVE_IA) || "";
   esconder(document.getElementById("revisao-aviso"));
   esconder(document.getElementById("revisao-resultado"));
   mostrarTela("tela-revisao");
@@ -4527,7 +4548,7 @@ document.getElementById("btn-gerar-revisao").addEventListener("click", async () 
     exibir(aviso);
     return;
   }
-  localStorage.setItem(CHAVE_IA, chave);
+  LS.setItem(CHAVE_IA, chave);
   btn.disabled = true;
   btn.textContent = "⏳ Processando...";
 
@@ -5256,12 +5277,12 @@ document.getElementById("btn-criar-atividade").addEventListener("click", async (
       perguntas = banco.slice(0, qtd).map(prepararQuestao);
     } else {
       // Modo IA: gera a partir do material enviado
-      const chave = document.getElementById("ativ-chave").value.trim() || localStorage.getItem(CHAVE_IA) || "";
+      const chave = document.getElementById("ativ-chave").value.trim() || LS.getItem(CHAVE_IA) || "";
       const arquivos = Array.from(document.getElementById("ativ-arquivo").files || []);
       const qtd = Math.max(1, Math.min(15, parseInt(document.getElementById("ativ-qtd-ia").value, 10) || 5));
       if (!chave) throw new Error("Cole a chave da IA (Gemini).");
       if (!arquivos.length) throw new Error("Envie um ou mais arquivos do material.");
-      localStorage.setItem(CHAVE_IA, chave);
+      LS.setItem(CHAVE_IA, chave);
 
       aviso.className = "aviso ok";
       aviso.textContent = "📖 Lendo o material...";
@@ -7067,7 +7088,7 @@ const PROMPTS_ESTUDO = {
 function abrirEstudo() {
   mostrarTela("tela-estudo");
   const ch = document.getElementById("estudo-chave");
-  if (ch && !ch.value) ch.value = localStorage.getItem(CHAVE_IA) || "";
+  if (ch && !ch.value) ch.value = LS.getItem(CHAVE_IA) || "";
   const av = document.getElementById("estudo-aviso");
   if (av) esconder(av);
 }
@@ -7110,7 +7131,7 @@ document.querySelectorAll("#tela-estudo [data-modo]").forEach((b) => {
     const arq = inp && inp.files && inp.files[0];
     if (!chave) { aviso.className = "aviso erro"; aviso.textContent = "Cole a chave da IA (Gemini)."; exibir(aviso); return; }
     if (!arq) { aviso.className = "aviso erro"; aviso.textContent = "Selecione um arquivo (PDF, Word ou texto)."; exibir(aviso); return; }
-    localStorage.setItem(CHAVE_IA, chave);
+    LS.setItem(CHAVE_IA, chave);
     aviso.className = "aviso ok"; aviso.textContent = "📖 Lendo o arquivo..."; exibir(aviso);
     res.innerHTML = "";
     b.disabled = true;

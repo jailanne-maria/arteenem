@@ -1,3 +1,23 @@
+// ===== Armazenamento à prova de Safari (modo privado / cookies bloqueados) =====
+function _armazSeguro(nome) {
+  try {
+    const s = window[nome];
+    const k = "__nina_teste__";
+    s.setItem(k, "1"); s.removeItem(k);
+    return s;
+  } catch (e) {
+    const mem = {};
+    return {
+      getItem: (k) => (Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null),
+      setItem: (k, v) => { mem[k] = String(v); },
+      removeItem: (k) => { delete mem[k]; },
+      clear: () => { Object.keys(mem).forEach((k) => delete mem[k]); },
+    };
+  }
+}
+const LSF = _armazSeguro("localStorage");
+const SSF = _armazSeguro("sessionStorage");
+
 /* ===== Firebase do ArteENEM =====
    Chaves públicas do app web — seguras para expor no front-end.
    A proteção dos dados é feita pelas regras do Firestore. */
@@ -42,7 +62,7 @@ function loginGoogle() {
   return auth.signInWithPopup(provider).catch((e) => {
     const code = (e && e.code) || "";
     if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
-      try { sessionStorage.setItem("nina_login_pendente", "1"); } catch (err) {}
+      try { SSF.setItem("nina_login_pendente", "1"); } catch (err) {}
       return auth.signInWithRedirect(provider);
     }
     throw e;
@@ -54,13 +74,13 @@ function processarRedirect() {
   fb();
   return firebase.auth().getRedirectResult()
     .then((r) => {
-      try { sessionStorage.removeItem("nina_login_pendente"); } catch (e) {}
+      try { SSF.removeItem("nina_login_pendente"); } catch (e) {}
       return r;
     })
     .catch((e) => {
       try {
-        sessionStorage.setItem("nina_login_erro", (e && e.code) || (e && e.message) || "erro");
-        sessionStorage.removeItem("nina_login_pendente");
+        SSF.setItem("nina_login_erro", (e && e.code) || (e && e.message) || "erro");
+        SSF.removeItem("nina_login_pendente");
       } catch (err) {}
       return null;
     });
