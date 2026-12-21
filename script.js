@@ -6918,7 +6918,7 @@ function renderGlossario() {
   const itens = GLOSSARIO.filter((g) => {
     if (letraGlossario && letraDoTermo(g) !== letraGlossario) return false;
     if (!t) return true;
-    return (g.termo + " " + (g.en || "") + " " + (g.es || "") + " " + (g.fr || "") + " " + g.def).toLowerCase().includes(t);
+    return (g.termo + " " + (g.en || "") + " " + g.def).toLowerCase().includes(t);
   });
 
   if (!itens.length) {
@@ -6931,9 +6931,7 @@ function renderGlossario() {
       <summary>
         <span class="glossario-letra">${letraDoTermo(g)}</span>
         <span class="glossario-termo">${escaparHTML(g.termo)}</span>
-        ${g.en ? `<span class="glossario-en">🇬🇧 ${escaparHTML(g.en)}</span>` : ""}
-        ${g.es ? `<span class="glossario-en">🇪🇸 ${escaparHTML(g.es)}</span>` : ""}
-        ${g.fr ? `<span class="glossario-en">🇫🇷 ${escaparHTML(g.fr)}</span>` : ""}
+        ${g.en ? `<span class="glossario-en">${escaparHTML(g.en)}</span>` : ""}
       </summary>
       <p>${escaparHTML(g.def)}</p>
     </details>
@@ -7111,7 +7109,7 @@ async function buscarDicionario() {
   if (!w) { res.innerHTML = `<p class="vazio">Digite uma palavra para buscar.</p>`; return; }
   res.innerHTML = `<p class="vazio">Buscando "${escaparHTML(w)}"...</p>`;
   try {
-    const url = "https://pt.wiktionary.org/w/api.php?action=query&prop=extracts&explaintext=1&redirects=1&format=json&origin=*&titles=" + encodeURIComponent(w);
+    const url = "https://pt.wiktionary.org/w/api.php?action=query&prop=extracts|langlinks&explaintext=1&lllimit=500&redirects=1&format=json&origin=*&titles=" + encodeURIComponent(w);
     const r = await fetch(url);
     const j = await r.json();
     const pages = j && j.query && j.query.pages ? Object.values(j.query.pages) : [];
@@ -7122,6 +7120,27 @@ async function buscarDicionario() {
     }
     const txt = String(p.extract).split("\n").slice(0, 14).join("\n");
     res.innerHTML = `<div class="dic-card"><h3>${escaparHTML(p.title)}</h3><p>${escaparHTML(txt).replace(/\n/g, "<br>")}</p></div>` + linksDicionario(w);
+    // traducao do termo para espanhol e frances (MyMemory, API livre)
+    try {
+      const tr = (destino) => fetch("https://api.mymemory.translated.net/get?q=" + encodeURIComponent(p.title) + "&langpair=pt|" + destino)
+        .then((r) => r.json()).then((json) => (json && json.responseData && json.responseData.translatedText) || "")
+        .catch(() => "");
+      const [es, fr] = await Promise.all([tr("es"), tr("fr")]);
+      const limpa = (t) => (t && !/MYMEMORY WARNING/i.test(t)) ? t : "";
+      const partes = [];
+      if (limpa(es)) partes.push(`🇪🇸 ${escaparHTML(limpa(es))}`);
+      if (limpa(fr)) partes.push(`🇫🇷 ${escaparHTML(limpa(fr))}`);
+      if (partes.length) {
+        const card = res.querySelector(".dic-card");
+        if (card) {
+          const h = card.querySelector("h3");
+          const linha = document.createElement("p");
+          linha.className = "dic-traducoes";
+          linha.innerHTML = "Em outros idiomas: " + partes.join(" · ");
+          h.insertAdjacentElement("afterend", linha);
+        }
+      }
+    } catch (e) {}
   } catch (e) {
     res.innerHTML = `<p class="vazio">Sem conexão para consultar o dicionário agora.</p>` + linksDicionario(w);
   }
