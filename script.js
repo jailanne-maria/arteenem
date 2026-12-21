@@ -6274,6 +6274,7 @@ const ESTANTES = [
     cor: "#d81b60",
     unidade: "obra",
     itens: [
+      { titulo: "Crônicas de Yangchen — ficha de leitura", autor: "Material NINA", genero: "Ficha de leitura · plano de aula", url: "gibi/leitura-yangchen.html" },
       { titulo: "Nhô Quim", autor: "Angelo Agostini", ano: 1869, genero: "Primeira HQ brasileira", wiki: "Nhô Quim" },
       { titulo: "O Tico-Tico", autor: "Revista (1905)", ano: 1905, genero: "Revista infantil", wiki: "O Tico-Tico" },
       { titulo: "Little Nemo in Slumberland", autor: "Winsor McCay", ano: 1905, genero: "Quadrinhos", wiki: "Little Nemo in Slumberland" },
