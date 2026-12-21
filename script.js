@@ -7038,10 +7038,68 @@ function linksDicionario(palavra) {
     <a href="https://www.dicionariodoaurelio.com/?s=${p}" target="_blank" rel="noopener">Aurélio</a></p>`;
 }
 
+let letraDic = "";
+
+function renderDicLetras() {
+  const div = document.getElementById("dic-letras");
+  if (!div) return;
+  const letras = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+  div.innerHTML = letras.map((l) =>
+    `<button type="button" class="letra-btn ${letraDic === l ? "ativa" : ""}" data-letra-dic="${l}">${l}</button>`
+  ).join("");
+}
+
+async function carregarPalavrasDic(letra) {
+  const div = document.getElementById("dic-lista");
+  if (!div) return;
+  div.innerHTML = `<p class="vazio">Carregando palavras com ${letra}…</p>`;
+  try {
+    const url = "https://pt.wiktionary.org/w/api.php?action=query&list=allpages&apprefix=" +
+      encodeURIComponent(letra) + "&aplimit=100&apnamespace=0&format=json&origin=*";
+    const r = await fetch(url);
+    const json = await r.json();
+    const paginas = (json && json.query && json.query.allpages) || [];
+    if (!paginas.length) {
+      div.innerHTML = `<p class="vazio">Nenhuma palavra encontrada com a letra ${letra}.</p>`;
+      return;
+    }
+    div.innerHTML = `<p class="texto-ajuda">Palavras com ${letra} (${paginas.length}) — toque em uma para ver o significado:</p>
+      <div class="dic-palavras">${paginas.map((p) =>
+        `<button type="button" class="dic-palavra" data-palavra="${escaparHTML(p.title)}">${escaparHTML(p.title)}</button>`
+      ).join("")}</div>`;
+  } catch (e) {
+    div.innerHTML = `<p class="vazio">Sem conexão para carregar as palavras agora.</p>`;
+  }
+}
+
 function abrirDicionario() {
   mostrarTela("tela-dicionario");
+  renderDicLetras();
+  if (letraDic) carregarPalavrasDic(letraDic);
   const inp = document.getElementById("dic-busca");
   if (inp) inp.focus();
+}
+
+const dicLetrasDiv = document.getElementById("dic-letras");
+if (dicLetrasDiv) {
+  dicLetrasDiv.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-letra-dic]");
+    if (!b) return;
+    letraDic = b.dataset.letraDic;
+    renderDicLetras();
+    carregarPalavrasDic(letraDic);
+  });
+}
+const dicListaDiv = document.getElementById("dic-lista");
+if (dicListaDiv) {
+  dicListaDiv.addEventListener("click", (e) => {
+    const b = e.target.closest(".dic-palavra");
+    if (!b) return;
+    const inp = document.getElementById("dic-busca");
+    if (inp) inp.value = b.dataset.palavra || b.textContent;
+    buscarDicionario();
+    document.getElementById("dic-resultado").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
 }
 
 async function buscarDicionario() {

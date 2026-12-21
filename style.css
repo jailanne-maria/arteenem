@@ -6703,3 +6703,13 @@ body.modo-jogo #aviso-orientacao {
 .ajuda-chave summary { cursor: pointer; font-weight: 700; }
 .ajuda-chave ol { margin: 8px 0 4px; padding-left: 22px; }
 .ajuda-chave li { margin-bottom: 4px; }
+
+
+/* Dicionário por letra */
+.dic-lista { margin-bottom: 12px; }
+.dic-palavras { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.dic-palavra {
+  font-family: var(--texto); font-size: 1rem; padding: 6px 10px; border-radius: 8px;
+  border: 2px solid var(--black); background: var(--branco-card); color: var(--black); cursor: pointer;
+}
+.dic-palavra:hover { background: var(--green); color: #fff; }
