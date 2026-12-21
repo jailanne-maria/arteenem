@@ -70,6 +70,7 @@ aoMudarUsuario(async (user) => {
   const btnAtividades = document.getElementById("btn-atividades");
   const btnSimulado = document.getElementById("btn-simulado");
   const btnBiblioteca = document.getElementById("btn-biblioteca");
+const btnAcreanes = document.getElementById("btn-acreanes");
   const btnChat = document.getElementById("btn-chat");
   const btnChatTurma = document.getElementById("btn-chat-turma");
   const btnSuporte = document.getElementById("btn-suporte");
@@ -96,6 +97,7 @@ aoMudarUsuario(async (user) => {
     esconder(btnAtividades);
     esconder(btnSimulado);
     esconder(btnBiblioteca);
+  if (btnAcreanes) esconder(btnAcreanes);
     esconder(btnChat);
     esconder(btnChatTurma);
     esconder(btnSuporte);
@@ -173,6 +175,7 @@ aoMudarUsuario(async (user) => {
   exibir(btnAtividades);
   exibir(btnSimulado);
   exibir(btnBiblioteca);
+  if (btnAcreanes) exibir(btnAcreanes);
   exibir(btnInicio);
   exibir(btnMenu);
 
@@ -2651,6 +2654,7 @@ function iniciarPlataforma(sessao) {
     sessao: sessao || null,
     controles: {
       pulo: document.getElementById("pad-pulo"),
+      baixo: document.getElementById("pad-baixo"),
     },
     callbacks: {
       aoPerguntar: (i) => abrirPerguntaPlataforma(i),
@@ -6091,8 +6095,6 @@ function abrirBiblioteca() {
   const busca = document.getElementById("biblioteca-busca");
   if (busca) busca.value = "";
   renderEstantes("");
-  renderAcreanesLetras();
-  renderAcreanes();
   mostrarTela("tela-biblioteca");
   if (typeof renderMascote === "function") renderMascote("mascote-biblioteca", "biblioteca");
 }
@@ -6163,6 +6165,16 @@ function abrirLivro(b) {
 }
 
 document.getElementById("btn-biblioteca").addEventListener("click", abrirBiblioteca);
+const btnAcreanesMenu = document.getElementById("btn-acreanes");
+if (btnAcreanesMenu) btnAcreanesMenu.addEventListener("click", abrirAcreanes);
+const btnAcreanesBiblioteca = document.getElementById("btn-biblioteca-acreanes");
+if (btnAcreanesBiblioteca) btnAcreanesBiblioteca.addEventListener("click", abrirAcreanes);
+const buscaAcreanes = document.getElementById("acreanes-busca");
+if (buscaAcreanes) buscaAcreanes.addEventListener("input", (e) => { termoAcreanes = e.target.value; renderAcreanes(); });
+document.getElementById("btn-voltar-acreanes").addEventListener("click", () => {
+  if (usuario && usuario.papel === "professor") abrirPainelProfessor();
+  else abrirInicioEstudante();
+});
 document.getElementById("btn-voltar-biblioteca").addEventListener("click", () => {
   esconder(document.getElementById("leitor"));
   document.getElementById("leitor-frame").src = "";
@@ -6701,9 +6713,37 @@ function renderAcreanesLetras() {
   });
 }
 
+let termoAcreanes = "";
+
+function abrirAcreanes() {
+  mostrarTela("tela-acreanes");
+  renderAcreanesLetras();
+  renderAcreanes();
+  const b = document.getElementById("acreanes-busca");
+  if (b) b.focus();
+}
+
 function renderAcreanes() {
   const div = document.getElementById("acreanes-lista");
   if (!div || typeof ACREANES === "undefined") return;
+
+  const t = (termoAcreanes || "").trim().toLowerCase();
+  if (t) {
+    const achou = ACREANES.filter((a) =>
+      (a.p + " " + (a.d || "") + " " + (a.c || "")).toLowerCase().includes(t)
+    );
+    div.innerHTML = achou.length
+      ? `<p class="vazio">${achou.length} palavra(s) para "${escaparHTML(termoAcreanes)}":</p>` + achou.map((a) => `
+        <details class="glossario-card">
+          <summary>
+            <span class="glossario-letra">${letraDoTermo({ termo: a.p })}</span>
+            <span class="glossario-termo">${escaparHTML(a.p)}</span>
+          </summary>
+          <p>${escaparHTML(a.d)}</p>
+        </details>`).join("")
+      : `<p class="vazio">Nenhuma palavra acreanesa encontrada para "${escaparHTML(termoAcreanes)}".</p>`;
+    return;
+  }
 
   if (!letraAcreanes) {
     div.innerHTML = `<p class="vazio">👆 Escolha uma letra acima para ver as palavras acreanesas.</p>`;

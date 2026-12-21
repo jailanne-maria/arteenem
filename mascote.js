@@ -69,23 +69,48 @@ function renderMascote(idContainer, chave, textoForcado) {
   const div = document.getElementById(idContainer);
   if (!div) return;
   const texto = textoForcado || falaDoMascote(chave);
-  // O atalho aparece para todo mundo: estudante/professor falam com a professora;
-  // quem administra abre direto as conversas dos estudantes (admin não fala consigo mesmo)
   const admin = typeof podeAdministrar === "function" && podeAdministrar();
-  const rotulo = admin ? "💬 Conversas dos estudantes" : "💬 Falar com a professora";
+  const rotuloAdm = admin ? "💬 Conversas" : "🛠️ Falar com adm";
   div.innerHTML = `
     <img class="mascote-img" src="${MASCOTE_IMG}" alt="${MASCOTE_NOME}, o mascote do NINA" loading="lazy">
     <div class="mascote-balao">
       <span class="mascote-nome">${MASCOTE_NOME}</span>
-      <p>${escaparHTML(texto)}</p>
-      <button class="mascote-acao" type="button">${rotulo}</button>
+      <p class="mascote-texto">${escaparHTML(texto)}</p>
+      <div class="mascote-acoes">
+        <button class="mascote-acao mascote-palavra" type="button">📖 Palavra do dia</button>
+        <button class="mascote-acao mascote-prof" type="button">🎓 Falar com prof</button>
+        <button class="mascote-acao mascote-adm" type="button">${rotuloAdm}</button>
+      </div>
       <button class="mascote-fechar" type="button" aria-label="Fechar">✖</button>
     </div>`;
   const fechar = div.querySelector(".mascote-fechar");
   if (fechar) fechar.addEventListener("click", () => esconder(div));
-  const falar = div.querySelector(".mascote-acao");
-  if (falar) {
-    falar.addEventListener("click", () => {
+
+  const fala = div.querySelector(".mascote-texto");
+  const palavra = div.querySelector(".mascote-palavra");
+  if (palavra) {
+    palavra.addEventListener("click", () => {
+      let t = "", d = "";
+      if (typeof GLOSSARIO !== "undefined" && GLOSSARIO.length) {
+        const g = GLOSSARIO[Math.floor(Math.random() * GLOSSARIO.length)];
+        t = g.termo; d = g.def;
+      } else if (typeof ACREANES !== "undefined" && ACREANES.length) {
+        const a = ACREANES[Math.floor(Math.random() * ACREANES.length)];
+        t = a.p; d = a.d;
+      }
+      if (fala) fala.textContent = t ? ("📖 Palavra do dia: " + t + " — " + d) : "Ainda não há palavras cadastradas.";
+    });
+  }
+  const prof = div.querySelector(".mascote-prof");
+  if (prof) {
+    prof.addEventListener("click", () => {
+      if (typeof abrirChatTurma === "function") abrirChatTurma();
+      else if (typeof mostrarToast === "function") mostrarToast("Entre em uma turma para falar com o professor.", "erro");
+    });
+  }
+  const adm = div.querySelector(".mascote-adm");
+  if (adm) {
+    adm.addEventListener("click", () => {
       if (typeof abrirSuporte === "function") abrirSuporte();
     });
   }

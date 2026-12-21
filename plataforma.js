@@ -18,7 +18,7 @@ const PLATAFORMA = (() => {
 
   let cv, ctx, mapa, largTiles;
   let jog, cam, inimigos, cogumelos, particulas, bandeira, pedestais = [];
-  let vidas = 3, pontos = 0, cogumelosPegos = 0, grande = false, invuln = 0;
+  let vidas = 3, pontos = 0, cogumelosPegos = 0, grande = false, invuln = 0, agachado = false;
   let rodando = false, pausado = false, raf = null, ultimo = 0, flash = 0;
   let fase = null, emojiJog = "🧑🏽", cbs = {};
   let respondidas = {}, perguntaPendente = null, acertos = 0, perguntaDoBloco = {};
@@ -28,11 +28,11 @@ const PLATAFORMA = (() => {
   let pausaManual = false, gamepadAtivo = null, gamepadNome = "";
   let volumeSom = 0.6, assistencia = false, pontesAtivas = false, quedas = 0, luzesPegas = 0;
   let luzes = [];
-  const pad = { esq: false, dir: false, pulo: false, pausaAntes: false };
+  const pad = { esq: false, dir: false, pulo: false, baixo: false, pausaAntes: false };
   let quebrados = new Set(), inimigosMortos = new Set();
   let cogumeloEm = new Set();
   const teclas = {};
-  const input = { esq: false, dir: false, pulo: false };
+  const input = { esq: false, dir: false, pulo: false, baixo: false };
   const controlesLigados = [];
 
   // ---------- utilidades ----------
@@ -331,6 +331,7 @@ const PLATAFORMA = (() => {
     bandeira = { x: TILE_BANDEIRA * TILE, y: 0 };
     jog.x = 2 * TILE; jog.y = 10 * TILE; jog.vx = 0; jog.vy = 0; jog.noChao = false;
     if (jog.h !== 28) { jog.h = 28; }
+    agachado = false;
     cam.x = 0;
   }
 
@@ -398,6 +399,17 @@ const PLATAFORMA = (() => {
     lerGamepad();
     const alvoEsq = input.esq || pad.esq || teclas["ArrowLeft"] || teclas["a"] || teclas["A"];
     const alvoDir = input.dir || pad.dir || teclas["ArrowRight"] || teclas["d"] || teclas["D"];
+
+    // agachar (forma grande): passa por vãos de um bloco de altura
+    const querBaixo = input.baixo || pad.baixo || teclas["ArrowDown"] || teclas["s"] || teclas["S"];
+    if (grande && !agachado && querBaixo && j.noChao) {
+      j.y += (j.h - 28); j.h = 28; agachado = true; j.vx = 0;
+    } else if (agachado && (!querBaixo || !grande)) {
+      if (grande) {
+        const yEmpe = j.y - 12;
+        if (!colide(j.x, yEmpe, j.w, 40)) { j.y = yEmpe; j.h = 40; agachado = false; }
+      } else { j.h = 28; agachado = false; }
+    }
 
     if (alvoEsq && !alvoDir) j.vx -= ACC;
     else if (alvoDir && !alvoEsq) j.vx += ACC;
@@ -493,7 +505,7 @@ const PLATAFORMA = (() => {
         vidas = Math.min(MAX_CORACOES, vidas + 1);
         atualizarHudExterno();
         somCogumelo();
-        if (!grande) { grande = true; j.y -= 12; j.h = 40; }
+        if (!grande) { grande = true; j.y -= 12; j.h = 40; agachado = false; }
       }
     }
     cogumelos = cogumelos.filter((c) => !c.pego && c.y < ALTURA * TILE + 80);
@@ -878,6 +890,7 @@ const PLATAFORMA = (() => {
     marcar(c.esq, "esq");
     marcar(c.dir, "dir");
     marcar(c.pulo, "pulo");
+    marcar(c.baixo, "baixo");
   }
 
   // ---------- joystick de toque: andar para os lados ----------
@@ -1022,7 +1035,7 @@ const PLATAFORMA = (() => {
     }
     if (!gp) {
       gamepadAtivo = null;
-      pad.esq = pad.dir = pad.pulo = false;
+      pad.esq = pad.dir = pad.pulo = pad.baixo = false;
       return;
     }
     gamepadAtivo = gp.index;
@@ -1042,6 +1055,7 @@ const PLATAFORMA = (() => {
     pad.dir = eixoX > 0.25 || apertado(15);
     // qualquer botão de ação pula (cruz, bola, quadrado, triângulo / A, B, X, Y) ou direcional para cima
     pad.pulo = apertado(0) || apertado(1) || apertado(2) || apertado(3) || apertado(12);
+    pad.baixo = (ax[1] || 0) > 0.5 || apertado(13);
 
     // Start / Options pausa
     const start = apertado(9);
@@ -1061,7 +1075,7 @@ const PLATAFORMA = (() => {
   function desligarControles() {
     controlesLigados.forEach((el) => { if (el._limpar) el._limpar(); });
     controlesLigados.length = 0;
-    input.esq = input.dir = input.pulo = false;
+    input.esq = input.dir = input.pulo = input.baixo = false;
     resetarJoystick();
   }
 

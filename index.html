@@ -63,7 +63,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="NINA">
   <meta name="mobile-web-app-capable" content="yes">
-  <link rel="stylesheet" href="style.css?v=143">
+  <link rel="stylesheet" href="style.css?v=144">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
@@ -86,6 +86,7 @@
         <button id="btn-menu" class="btn-ghost escondido">☰ Menu</button>
         <div id="menu-extra" class="menu-extra escondido">
           <button id="btn-biblioteca" class="btn-ghost escondido">📚 Biblioteca</button>
+        <button id="btn-acreanes" class="btn-ghost escondido">🌿 Dicionário Acreanês</button>
           <button id="btn-simulado" class="btn-ghost escondido">📝 Simulado</button>
           <button id="btn-atividades" class="btn-ghost escondido">📋 Atividades</button>
           <button id="btn-sintese" class="btn-ghost escondido">⏱️ Síntese</button>
@@ -125,7 +126,7 @@
           Entrar com Google
         </button>
         <p class="dica">Use a conta Google da escola ou pessoal.</p>
-        <p class="login-versao">versão 143</p>
+        <p class="login-versao">versão 144</p>
         <div class="login-selos">
           <span class="selo-idade" title="Autoavaliação de conteúdo feita pelo projeto">12</span>
           <span class="selo-txt">Classificação indicativa (autoavaliação) · sem anúncios · sem cobrança</span>
@@ -801,9 +802,10 @@
               <div class="joystick-knob" id="joystick-knob"></div>
             </div>
           </div>
+          <button id="pad-baixo" class="pad pad-baixo" type="button" aria-label="Abaixar">⤓</button>
           <button id="pad-pulo" class="pad pad-pulo" type="button" aria-label="Pular">⤒ Pular</button>
         </div>
-        <p class="plataforma-dica">No computador use as setas ← → e espaço (ou ↑) para pular. Quebre os tijolos 🧱, pegue o cogumelo 🍄 (ganha vida e fica maior) e bata nos blocos <strong>?</strong> para responder sobre as notícias.</p>
+        <p class="plataforma-dica">No computador use as setas ← → e espaço (ou ↑) para pular; na forma grande, a seta ↓ (ou S) agacha para passar por vãos baixos. Quebre os tijolos 🧱, pegue o cogumelo 🍄 (ganha vida e fica maior) e bata nos blocos <strong>?</strong> para responder sobre as notícias.</p>
         <p class="plataforma-dica">🎮 <strong>Também funciona com controle</strong> (PlayStation, Xbox ou genérico): o <strong>analógico esquerdo</strong> ou o direcional anda, <strong>qualquer botão de ação</strong> pula e <strong>Start / Options</strong> (ou Esc/P no teclado) pausa. Ligue o controle e aperte um botão para o jogo reconhecer.</p>
         <p class="texto-ajuda">Precisa de leitor de tela, tem dificuldade de coordenação ou prefere ler com calma? Volte e escolha <strong>♿ Jogar sem o jogo</strong>.</p>
 
@@ -1322,16 +1324,7 @@
 
       <input id="biblioteca-busca" class="biblioteca-busca" type="text" placeholder="🔎 Buscar por título, autor ou tema...">
 
-      <div class="acreanes-bloco">
-        <h3 class="secao-titulo">🌿 Dicionário Acreanês</h3>
-        <p class="texto-ajuda">
-          Do livro <strong>"Vamos falar o Acreanês"</strong>, de Pedro Ranzi (Edufac/UFAC).
-          Escolha uma letra para ver as palavras:
-        </p>
-        <div id="acreanes-letras" class="glossario-letras"></div>
-        <p class="aviso-contexto">📚 Este é um <strong>dicionário regional</strong> do livro “Vamos falar o Acreanês”, de Pedro Ranzi (Edufac/UFAC). Para uso escolar, foram <strong>retirados os verbetes com teor sexual, vulgar ou ofensivo</strong> e os que tratam de <strong>álcool e drogas</strong>.</p>
-        <div id="acreanes-lista" class="glossario-lista"></div>
-      </div>
+      <button id="btn-biblioteca-acreanes" class="btn-secundario" type="button">🌿 Dicionário Acreanês</button>
 
       <p class="aviso-contexto">🔗 Os livros e artigos abaixo abrem em <strong>sites externos</strong> (Wikipédia, acervos de domínio público, revistas da UFAC). O NINA não controla o conteúdo dessas páginas — em caso de dúvida, fale com a professora.</p>
 
@@ -1345,6 +1338,22 @@
         <iframe id="leitor-frame" class="leitor-frame" title="Leitor do livro"></iframe>
         <a id="leitor-link" class="btn-secundario" target="_blank" rel="noopener">Abrir em nova aba ↗</a>
       </div>
+    </section>
+
+    <!-- ===== DICIONÁRIO ACREANÊS ===== -->
+    <section id="tela-acreanes" class="tela">
+      <button id="btn-voltar-acreanes" class="btn-ghost voltar">← Voltar</button>
+
+      <div class="hero">
+        <h1>🌿 Dicionário <span class="destaque">Acreanês</span></h1>
+        <p>Do livro <strong>"Vamos falar o Acreanês"</strong>, de Pedro Ranzi (Edufac/UFAC). Escolha uma letra para ver as palavras.</p>
+      </div>
+
+      <input id="acreanes-busca" class="biblioteca-busca" type="text" placeholder="🔎 Buscar palavra acreanesa...">
+
+      <div id="acreanes-letras" class="glossario-letras"></div>
+      <p class="aviso-contexto">📚 Este é um <strong>dicionário regional</strong> do livro “Vamos falar o Acreanês”, de Pedro Ranzi (Edufac/UFAC). Para uso escolar, foram <strong>retirados os verbetes com teor sexual, vulgar ou ofensivo</strong> e os que tratam de <strong>álcool e drogas</strong>.</p>
+      <div id="acreanes-lista" class="glossario-lista"></div>
     </section>
 
     <!-- ===== MURAL (ORKUT) ===== -->
@@ -1886,23 +1895,23 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
 
-  <script src="questoes.js?v=143"></script>
-  <script src="questoes-arte.js?v=143"></script>
-  <script src="plano.js?v=143"></script>
-  <script src="explorar.js?v=143"></script>
-  <script src="figurinhas.js?v=143"></script>
-  <script src="curriculo.js?v=143"></script>
-  <script src="cursos.js?v=143"></script>
-  <script src="mascote.js?v=143"></script>
-  <script src="glossario.js?v=143"></script>
-  <script src="glossario-acreanes.js?v=143"></script>
-  <script src="encenacao.js?v=143"></script>
-    <script src="plataforma.js?v=143"></script>
-  <script src="firebase-config.js?v=143"></script>
-<script src="bingo-conceitos.js?v=143"></script>
-<script src="bingo.js?v=143"></script>
-<script src="teatro-oprimido.js?v=143"></script>
-<script src="desafios-escrita.js?v=143"></script>
-  <script src="script.js?v=143"></script>
+  <script src="questoes.js?v=144"></script>
+  <script src="questoes-arte.js?v=144"></script>
+  <script src="plano.js?v=144"></script>
+  <script src="explorar.js?v=144"></script>
+  <script src="figurinhas.js?v=144"></script>
+  <script src="curriculo.js?v=144"></script>
+  <script src="cursos.js?v=144"></script>
+  <script src="mascote.js?v=144"></script>
+  <script src="glossario.js?v=144"></script>
+  <script src="glossario-acreanes.js?v=144"></script>
+  <script src="encenacao.js?v=144"></script>
+    <script src="plataforma.js?v=144"></script>
+  <script src="firebase-config.js?v=144"></script>
+<script src="bingo-conceitos.js?v=144"></script>
+<script src="bingo.js?v=144"></script>
+<script src="teatro-oprimido.js?v=144"></script>
+<script src="desafios-escrita.js?v=144"></script>
+  <script src="script.js?v=144"></script>
 </body>
 </html>
