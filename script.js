@@ -6052,6 +6052,17 @@ function mostrarResultadoSimulado(temRedacao) {
 // ============================================================
 const ESTANTES = [
   {
+    id: "livro-ctrlart",
+    cat: "Arte",
+    nome: "📘 Livro Ctrl ★ 4rt3",
+    desc: "O livro-caderno de processo completo (capa + miolo), em PDF, para ler aqui mesmo.",
+    cor: "#fbd000",
+    unidade: "livro",
+    itens: [
+      { titulo: "Ctrl ★ 4rt3: a IA mais poderosa do mundo é a Inteligência Ancestral", autor: "Jailanne Maria", genero: "Livro-caderno de processo · PDF", url: "livro/CtrlArt-livro-completo.pdf" },
+    ],
+  },
+  {
     id: "regional-artigos",
     cat: "Regional",
     nome: "🌳 Regional — Artigos em destaque",
