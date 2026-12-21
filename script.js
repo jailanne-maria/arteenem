@@ -1971,6 +1971,7 @@ function podeTrocarPapel() {
   if (!usuario) return false;
   if (ehAdmin()) return true;
   if (usuario.papel === "professor") return true;
+  if (usuario.papel === "independente") return true;
   // quem já foi professor (tem área/disciplina salva) pode voltar
   if (usuario.area || usuario.disciplina) return true;
   return false;
