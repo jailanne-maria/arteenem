@@ -102,11 +102,12 @@ function gerarCodigo() {
   return codigo;
 }
 
-function criarTurma(nome, professor) {
+function criarTurma(nome, professor, ano) {
   const codigo = gerarCodigo();
   const turma = {
     nome,
     codigo,
+    ano: Number(ano) || new Date().getFullYear(),
     professorId: professor.uid,
     professorNome: professor.nome,
     criadoEm: firebase.firestore.FieldValue.serverTimestamp(),

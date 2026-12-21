@@ -100,6 +100,8 @@ const btnAcreanes = document.getElementById("btn-acreanes");
   if (btnAcreanes) esconder(btnAcreanes);
   const btnDic0 = document.getElementById("btn-dicionario");
   if (btnDic0) esconder(btnDic0);
+  const btnArq0 = document.getElementById("btn-arquivo");
+  if (btnArq0) esconder(btnArq0);
   const btnEst0 = document.getElementById("btn-estudo");
   if (btnEst0) esconder(btnEst0);
     esconder(btnChat);
@@ -182,6 +184,8 @@ const btnAcreanes = document.getElementById("btn-acreanes");
   if (btnAcreanes) exibir(btnAcreanes);
   const btnDic = document.getElementById("btn-dicionario");
   if (btnDic) exibir(btnDic);
+  const btnArq = document.getElementById("btn-arquivo");
+  if (btnArq) exibir(btnArq);
   const btnEst = document.getElementById("btn-estudo");
   if (btnEst) { if (usuario.papel === "independente") exibir(btnEst); else esconder(btnEst); }
   exibir(btnInicio);
@@ -305,9 +309,12 @@ async function carregarTurmasProfessor() {
   const lista = document.getElementById("lista-turmas-prof");
   lista.innerHTML = "<p class='vazio'>Carregando…</p>";
   try {
-    let turmas = await listarTurmasDoProfessor(usuario.uid);
+    renderAnoLetivoProf();
+    const todas = await listarTurmasDoProfessor(usuario.uid);
+    const turmas = todas.filter((t) => anoTurma(t) === anoLetivoProf);
     if (!turmas.length) {
-      lista.innerHTML = "<p class='vazio'>Você ainda não criou turmas. Crie a primeira acima!</p>";
+      const outros = todas.length ? " As de anos anteriores estão em <strong>Menu > 🗄️ Arquivo</strong>." : "";
+      lista.innerHTML = `<p class='vazio'>Nenhuma turma em ${anoLetivoProf}. Crie a primeira acima!${outros}</p>`;
       return;
     }
     // Ordena conforme a ordem salva pelo professor
@@ -419,7 +426,7 @@ document.getElementById("btn-criar-turma").addEventListener("click", async () =>
     return;
   }
   try {
-    const turma = await criarTurma(nome, usuario);
+    const turma = await criarTurma(nome, usuario, anoLetivoProf);
     aviso.className = "aviso ok";
     aviso.innerHTML = `✅ Turma <strong>${turma.nome}</strong> criada! Código: <strong>${turma.codigo}</strong> — compartilhe com os estudantes.`;
     exibir(aviso);
@@ -732,6 +739,98 @@ document.getElementById("btn-voltar-prof").addEventListener("click", () => {
   abrirPainelProfessor();
 });
 
+
+// ===== Ano letivo do docente (seletor) e arquivo por ano =====
+function renderAnoLetivoProf() {
+  const sel = document.getElementById("sel-ano-letivo");
+  if (!sel) return;
+  const anos = [];
+  for (let a = ANO_ATUAL + 2; a >= ANO_ATUAL - 4; a--) anos.push(a);
+  sel.innerHTML = anos.map((a) => `<option value="${a}" ${a === anoLetivoProf ? "selected" : ""}>Ano letivo ${a}</option>`).join("");
+  sel.onchange = () => {
+    anoLetivoProf = Number(sel.value);
+    try { localStorage.setItem("nina_ano_letivo", String(anoLetivoProf)); } catch (e) {}
+    carregarTurmasProfessor();
+  };
+}
+
+let anoArquivoAberto = null;
+let turmasArquivoCache = [];
+
+async function abrirArquivo() {
+  mostrarTela("tela-arquivo");
+  const tit = document.getElementById("arquivo-titulo");
+  const div = document.getElementById("arquivo-lista");
+  div.innerHTML = "<p class='vazio'>Carregando…</p>";
+  anoArquivoAberto = null;
+  try {
+    let turmas = [];
+    if (usuario.papel === "professor") turmas = await listarTurmasDoProfessor(usuario.uid);
+    else turmas = minhasTurmas || [];
+    turmasArquivoCache = turmas;
+    const anos = [...new Set(turmas.map(anoTurma))].sort((a, b) => b - a);
+    if (!anos.length) { div.innerHTML = "<p class='vazio'>Nenhuma turma ainda.</p>"; return; }
+    if (tit) tit.textContent = "🗄️ Arquivo de turmas";
+    div.innerHTML = anos.map((a) => {
+      const n = turmas.filter((t) => anoTurma(t) === a).length;
+      return `<button type="button" class="arquivo-ano turma-card" data-ano="${a}">
+        <span class="turma-nome">📁 ${a}</span>
+        <span class="turma-meta">${n} turma${n === 1 ? "" : "s"}</span>
+      </button>`;
+    }).join("");
+  } catch (e) {
+    div.innerHTML = `<p class="vazio">Erro ao carregar: ${escaparHTML(e.message || "")}</p>`;
+  }
+}
+
+async function abrirAnoArquivo(ano) {
+  const tit = document.getElementById("arquivo-titulo");
+  const div = document.getElementById("arquivo-lista");
+  anoArquivoAberto = ano;
+  const turmas = turmasArquivoCache.filter((t) => anoTurma(t) === ano);
+  if (tit) tit.textContent = "🗄️ Arquivo · " + ano;
+  if (!turmas.length) { div.innerHTML = "<p class='vazio'>Nenhuma turma neste ano.</p>"; return; }
+  if (usuario.papel === "professor") {
+    div.innerHTML = "";
+    for (const t of turmas) {
+      const membros = await listarMembros(t.codigo).catch(() => []);
+      const card = document.createElement("div");
+      card.className = "turma-card";
+      card.style.cursor = "pointer";
+      card.innerHTML = `<div class="turma-card-corpo">
+          <span class="turma-nome">${escaparHTML(t.nome || "Turma")}</span>
+          <span class="turma-meta">${membros.length} estudante(s) · ${ano}</span>
+          <span class="turma-cod">${escaparHTML(t.codigo || "")}</span>
+        </div>`;
+      card.addEventListener("click", () => abrirTurmaProfessor(t));
+      div.appendChild(card);
+    }
+    div.insertAdjacentHTML("afterbegin", `<button type="button" class="btn-ghost compacto arquivo-voltar-anos">← Todos os anos</button><p class="texto-ajuda">Turmas de ${ano}: clique para abrir o relatório, o ranking e o relatório final.</p>`);
+  } else {
+    div.innerHTML = `<button type="button" class="btn-ghost compacto arquivo-voltar-anos">← Todos os anos</button>
+      <p class="texto-ajuda">Suas turmas de ${ano}. Elas ficam guardadas aqui para consulta.</p>` +
+      turmas.map((t) => `<div class="turma-aluno">
+          <div class="turma-aluno-dados"><strong>${escaparHTML(t.nome)}</strong><br><span class="turma-cod">${escaparHTML(t.codigo)}</span></div>
+          <div class="turma-aluno-acoes"><button class="btn-secundario compacto btn-usar-turma-arq" data-cod="${escaparHTML(t.codigo)}">Usar esta</button></div>
+        </div>`).join("");
+    div.querySelectorAll(".btn-usar-turma-arq").forEach((b) =>
+      b.addEventListener("click", () => selecionarTurma(b.dataset.cod)));
+  }
+}
+
+document.getElementById("arquivo-lista").addEventListener("click", (e) => {
+  const ano = e.target.closest(".arquivo-ano");
+  if (ano) { abrirAnoArquivo(Number(ano.dataset.ano)); return; }
+  if (e.target.closest(".arquivo-voltar-anos")) abrirArquivo();
+});
+const btnArquivoMenu = document.getElementById("btn-arquivo");
+if (btnArquivoMenu) btnArquivoMenu.addEventListener("click", abrirArquivo);
+document.getElementById("btn-voltar-arquivo").addEventListener("click", () => {
+  if (usuario && usuario.papel === "professor") abrirPainelProfessor();
+  else if (usuario && usuario.papel === "independente") abrirEstudo();
+  else abrirInicioEstudante();
+});
+
 // ============================================================
 // ESTUDANTE
 // ============================================================
@@ -743,6 +842,15 @@ async function abrirInicioEstudante() {
   await carregarTurmasEstudante();
   mostrarTela("tela-inicio");
   if (typeof renderMascote === "function") renderMascote("mascote-inicio", "inicio");
+}
+
+// ===== Turmas por ano (ano letivo / arquivo) =====
+const ANO_ATUAL = new Date().getFullYear();
+let anoLetivoProf = Number(localStorage.getItem("nina_ano_letivo")) || ANO_ATUAL;
+function anoTurma(t) {
+  if (t && t.ano) return Number(t.ano);
+  const ms = t && t.criadoEm && t.criadoEm.toMillis ? t.criadoEm.toMillis() : 0;
+  return ms ? new Date(ms).getFullYear() : ANO_ATUAL;
 }
 
 // Códigos das turmas do estudante (para buscar revisões/atividades de todas)
@@ -790,7 +898,19 @@ function renderTurmasAluno() {
     return;
   }
 
-  info.innerHTML = minhasTurmas.map((t) => {
+  info.innerHTML = "";
+  const doAno = minhasTurmas.filter((t) => anoTurma(t) === ANO_ATUAL);
+  const antigas = minhasTurmas.length - doAno.length;
+  if (!doAno.length && minhasTurmas.length) {
+    info.innerHTML = `<p class='vazio'>Você não está em turmas de ${ANO_ATUAL}. As turmas de anos anteriores estão em <strong>Menu > 🗄️ Arquivo</strong>.</p>`;
+    exibir(blocoInfo);
+    exibir(blocoEntrar);
+    return;
+  }
+  if (antigas > 0) {
+    info.innerHTML = `<p class="texto-ajuda">Turmas de anos anteriores (${antigas}) em <strong>Menu > 🗄️ Arquivo</strong>.</p>`;
+  }
+  info.innerHTML += doAno.map((t) => {
     const ativa = t.codigo === usuario.turmaAtual;
     return `
       <div class="turma-aluno ${ativa ? "ativa" : ""}">

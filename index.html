@@ -63,7 +63,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="NINA">
   <meta name="mobile-web-app-capable" content="yes">
-  <link rel="stylesheet" href="style.css?v=146">
+  <link rel="stylesheet" href="style.css?v=147">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
@@ -102,6 +102,7 @@
           <button id="btn-escrita" class="btn-ghost">✍️ Desafios de Escrita</button>
           <button id="btn-explorar" class="btn-ghost escondido">🎮 Explorar</button>
           <button id="btn-eca" class="btn-ghost escondido">📜 ECA</button>
+          <button id="btn-arquivo" class="btn-ghost escondido">🗄️ Arquivo</button>
           <button id="btn-perfil" class="btn-ghost escondido">👤 Perfil</button>
           <button id="btn-mural" class="btn-ghost escondido">💬 Mural</button>
           <button id="btn-chat" class="btn-ghost escondido">💬 Chat da escola</button>
@@ -128,7 +129,7 @@
           Entrar com Google
         </button>
         <p class="dica">Use a conta Google da escola ou pessoal.</p>
-        <p class="login-versao">versão 146</p>
+        <p class="login-versao">versão 147</p>
         <div class="login-selos">
           <span class="selo-idade" title="Autoavaliação de conteúdo feita pelo projeto">12</span>
           <span class="selo-txt">Classificação indicativa (autoavaliação) · sem anúncios · sem cobrança</span>
@@ -217,7 +218,7 @@
       </div>
 
       <div class="secao-cabeca">
-        <h3 class="secao-titulo">Minhas turmas</h3>
+        <h3 class="secao-titulo">Minhas turmas <select id="sel-ano-letivo" class="sel-ano" title="Ano letivo"></select></h3>
         <button id="btn-organizar" class="btn-ghost">↕️ Organizar</button>
       </div>
       <div id="lista-turmas-prof" class="turmas-lista"></div>
@@ -1401,6 +1402,16 @@
       </div>
     </section>
 
+    <!-- ===== ARQUIVO DE TURMAS (POR ANO) ===== -->
+    <section id="tela-arquivo" class="tela">
+      <button id="btn-voltar-arquivo" class="btn-ghost voltar">← Voltar</button>
+      <div class="hero">
+        <h1 id="arquivo-titulo">🗄️ Arquivo de turmas</h1>
+        <p>Turmas de anos anteriores, guardadas por ano. As turmas do ano letivo atual ficam na aba Início.</p>
+      </div>
+      <div id="arquivo-lista" class="arquivo-lista"></div>
+    </section>
+
     <!-- ===== MURAL (ORKUT) ===== -->
     <section id="tela-mural" class="tela">
       <button id="btn-voltar-mural" class="btn-ghost voltar">← Voltar</button>
@@ -1940,23 +1951,23 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
 
-  <script src="questoes.js?v=146"></script>
-  <script src="questoes-arte.js?v=146"></script>
-  <script src="plano.js?v=146"></script>
-  <script src="explorar.js?v=146"></script>
-  <script src="figurinhas.js?v=146"></script>
-  <script src="curriculo.js?v=146"></script>
-  <script src="cursos.js?v=146"></script>
-  <script src="mascote.js?v=146"></script>
-  <script src="glossario.js?v=146"></script>
-  <script src="glossario-acreanes.js?v=146"></script>
-  <script src="encenacao.js?v=146"></script>
-    <script src="plataforma.js?v=146"></script>
-  <script src="firebase-config.js?v=146"></script>
-<script src="bingo-conceitos.js?v=146"></script>
-<script src="bingo.js?v=146"></script>
-<script src="teatro-oprimido.js?v=146"></script>
-<script src="desafios-escrita.js?v=146"></script>
-  <script src="script.js?v=146"></script>
+  <script src="questoes.js?v=147"></script>
+  <script src="questoes-arte.js?v=147"></script>
+  <script src="plano.js?v=147"></script>
+  <script src="explorar.js?v=147"></script>
+  <script src="figurinhas.js?v=147"></script>
+  <script src="curriculo.js?v=147"></script>
+  <script src="cursos.js?v=147"></script>
+  <script src="mascote.js?v=147"></script>
+  <script src="glossario.js?v=147"></script>
+  <script src="glossario-acreanes.js?v=147"></script>
+  <script src="encenacao.js?v=147"></script>
+    <script src="plataforma.js?v=147"></script>
+  <script src="firebase-config.js?v=147"></script>
+<script src="bingo-conceitos.js?v=147"></script>
+<script src="bingo.js?v=147"></script>
+<script src="teatro-oprimido.js?v=147"></script>
+<script src="desafios-escrita.js?v=147"></script>
+  <script src="script.js?v=147"></script>
 </body>
 </html>
