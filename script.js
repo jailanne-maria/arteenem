@@ -98,6 +98,10 @@ const btnAcreanes = document.getElementById("btn-acreanes");
     esconder(btnSimulado);
     esconder(btnBiblioteca);
   if (btnAcreanes) esconder(btnAcreanes);
+  const btnDic0 = document.getElementById("btn-dicionario");
+  if (btnDic0) esconder(btnDic0);
+  const btnEst0 = document.getElementById("btn-estudo");
+  if (btnEst0) esconder(btnEst0);
     esconder(btnChat);
     esconder(btnChatTurma);
     esconder(btnSuporte);
@@ -176,6 +180,10 @@ const btnAcreanes = document.getElementById("btn-acreanes");
   exibir(btnSimulado);
   exibir(btnBiblioteca);
   if (btnAcreanes) exibir(btnAcreanes);
+  const btnDic = document.getElementById("btn-dicionario");
+  if (btnDic) exibir(btnDic);
+  const btnEst = document.getElementById("btn-estudo");
+  if (btnEst) { if (usuario.papel === "independente") exibir(btnEst); else esconder(btnEst); }
   exibir(btnInicio);
   exibir(btnMenu);
 
@@ -208,6 +216,8 @@ const btnAcreanes = document.getElementById("btn-acreanes");
   } else if (usuario.papel === "professor") {
     if (!usuario.area || !usuario.disciplina) abrirEscolhaArea();
     else abrirPainelProfessor();
+  } else if (usuario.papel === "independente") {
+    abrirEstudo();
   } else {
     abrirInicioEstudante();
   }
@@ -259,6 +269,7 @@ document.querySelectorAll(".papel-card").forEach((card) => {
     usuario.papel = papel;
     await salvarUsuario(usuario.uid, { papel }).catch(() => {});
     if (papel === "professor") abrirEscolhaArea();
+    else if (papel === "independente") abrirEstudo();
     else abrirInicioEstudante();
   });
 });
@@ -1838,7 +1849,9 @@ let perfilEhMeu = false;
 
 function preencherPerfil(p) {
   document.getElementById("perfil-nome").textContent = p.nome || "Usuário";
-  let papel = p.papel === "professor" ? "👩🏽‍🏫 Professor(a)" : "🎒 Estudante";
+  let papel = p.papel === "professor" ? "🧑🏽‍🏫 Docente"
+    : p.papel === "independente" ? "🔬 Independente / cientista"
+    : "🎒 Estudante do ensino médio";
   if (p.papel === "professor" && p.disciplina) papel += ` · ${p.disciplina}`;
   document.getElementById("perfil-papel").textContent = papel;
 
@@ -1968,8 +1981,10 @@ function atualizarBotaoPapel() {
   const btn = document.getElementById("btn-trocar-papel");
   if (!btn || !usuario) return;
   btn.textContent = usuario.papel === "professor"
-    ? "🎒 Trocar para conta de estudante"
-    : "👩🏽‍🏫 Trocar para conta de professor(a)";
+    ? "🎒 Trocar para estudante do ensino médio"
+    : usuario.papel === "independente"
+      ? "🧑🏽‍🏫 Trocar para docente"
+      : "🔬 Trocar para independente / cientista";
 }
 
 // Alterna entre professor e estudante mantendo os dados do perfil
@@ -1982,10 +1997,12 @@ async function trocarPapel() {
     mostrarToast("Sua conta é de estudante. Fale com a professora para mais informações.", "erro");
     return;
   }
-  const novo = usuario.papel === "professor" ? "estudante" : "professor";
+  const novo = usuario.papel === "professor" ? "estudante" : usuario.papel === "estudante" ? "independente" : "professor";
   const msg = novo === "estudante"
-    ? "Trocar para conta de estudante?\n\nSuas turmas continuam salvas. Para aparecer no ranking, entre numa turma com o código do professor."
-    : "Trocar para conta de professor(a)?\n\nVocê poderá criar turmas e acompanhar os estudantes.";
+    ? "Trocar para estudante do ensino médio?\n\nSuas turmas continuam salvas. Para aparecer no ranking, entre numa turma com o código do docente."
+    : novo === "independente"
+      ? "Trocar para Independente / cientista?\n\nVocê terá o Estúdio de estudo (resumo, mapa mental, mapa conceitual e estudo dirigido)."
+      : "Trocar para docente?\n\nVocê poderá criar turmas e acompanhar o percurso da turma.";
   if (!confirm(msg)) return;
   usuario.papel = novo;
   await salvarUsuario(usuario.uid, { papel: novo }).catch(() => {});
@@ -1993,10 +2010,13 @@ async function trocarPapel() {
   if (novo === "professor") {
     if (!usuario.area || !usuario.disciplina) abrirEscolhaArea();
     else abrirPainelProfessor();
-    mostrarToast("Agora você está como professor(a).");
+    mostrarToast("Agora você está como docente.");
+  } else if (novo === "independente") {
+    abrirEstudo();
+    mostrarToast("Agora você está como independente / cientista.");
   } else {
     abrirInicioEstudante();
-    mostrarToast("Agora você está como estudante. Entre numa turma com o código do professor para ver o ranking.");
+    mostrarToast("Agora você está como estudante do ensino médio. Entre numa turma com o código do docente para ver o ranking.");
   }
 }
 
@@ -5912,6 +5932,7 @@ function mostrarResultadoSimulado(temRedacao) {
 const ESTANTES = [
   {
     id: "regional-artigos",
+    cat: "Regional",
     nome: "🌳 Regional — Artigos em destaque",
     desc: "Artigos escolhidos das revistas da UFAC: teatro acreano, arte indígena, racismo ambiental e educação antirracista.",
     cor: "#2e7d32",
@@ -5941,6 +5962,7 @@ const ESTANTES = [
   },
   {
     id: "regional-revistas",
+    cat: "Regional",
     nome: "📚 Revistas da UFAC",
     desc: "Todas as revistas científicas da universidade — acesso livre e gratuito, para pesquisar por conta própria.",
     cor: "#00838f",
@@ -5962,6 +5984,7 @@ const ESTANTES = [
   },
   {
     id: "classicos",
+    cat: "Clássicos",
     nome: "📜 Clássicos",
     desc: "Literatura brasileira e portuguesa em domínio público — do Romantismo ao Realismo.",
     cor: "#8b5e3c",
@@ -6008,6 +6031,7 @@ const ESTANTES = [
   },
   {
     id: "modernos",
+    cat: "Clássicos",
     nome: "✨ Modernos e Contemporâneos",
     desc: "Obras do século XX já em domínio público — Pré-Modernismo, Modernismo e Regionalismo.",
     cor: "#6b3fd4",
@@ -6026,6 +6050,7 @@ const ESTANTES = [
   },
   {
     id: "artigos",
+    cat: "Arte",
     nome: "📰 Artigos e textos",
     desc: "Textos sobre arte, história, cultura e educação para aprofundar os estudos e as aulas.",
     cor: "#1b7ea6",
@@ -6088,12 +6113,79 @@ const ESTANTES = [
       { titulo: "Bienal de São Paulo", autor: "Wikipédia", genero: "Museus", wiki: "Bienal de São Paulo" },
     ],
   },
+  {
+    id: "gibi",
+    cat: "Gibi",
+    nome: "🖍️ Gibi e quadrinhos",
+    desc: "História dos quadrinhos e obras em domínio público — para ler, pesquisar e criar suas próprias histórias.",
+    cor: "#d81b60",
+    unidade: "obra",
+    itens: [
+      { titulo: "Nhô Quim", autor: "Angelo Agostini", ano: 1869, genero: "Primeira HQ brasileira", wiki: "Nhô Quim" },
+      { titulo: "O Tico-Tico", autor: "Revista (1905)", ano: 1905, genero: "Revista infantil", wiki: "O Tico-Tico" },
+      { titulo: "Little Nemo in Slumberland", autor: "Winsor McCay", ano: 1905, genero: "Quadrinhos", wiki: "Little Nemo in Slumberland" },
+      { titulo: "Krazy Kat", autor: "George Herriman", ano: 1913, genero: "Tiras de jornal", wiki: "Krazy Kat" },
+      { titulo: "The Yellow Kid", autor: "Richard Outcault", ano: 1895, genero: "Tiras de jornal", wiki: "The Yellow Kid" },
+      { titulo: "História em quadrinhos", autor: "Wikipédia", genero: "Estudo", wiki: "História em quadrinhos" },
+      { titulo: "Arte sequencial", autor: "Wikipédia", genero: "Estudo", wiki: "Arte sequencial" },
+      { titulo: "Mangá", autor: "Wikipédia", genero: "Estudo", wiki: "Mangá" },
+      { titulo: "Fanzine", autor: "Wikipédia", genero: "Publicação independente", wiki: "Fanzine" },
+      { titulo: "Graphic novel", autor: "Wikipédia", genero: "Estudo", wiki: "Graphic novel" },
+      { titulo: "Turma da Mônica", autor: "Mauricio de Sousa", genero: "Quadrinhos brasileiros", wiki: "Turma da Mônica" },
+      { titulo: "Comic strip", autor: "Wikipédia", genero: "Estudo", wiki: "Tira de banda desenhada" },
+    ],
+  },
+  {
+    id: "tecnologia",
+    cat: "Tecnologia",
+    nome: "💻 Tecnologia",
+    desc: "Inteligência artificial, computação, cultura digital e segurança — para entender a tecnologia que molda a escola e o mundo.",
+    cor: "#0b5394",
+    unidade: "texto",
+    itens: [
+      { titulo: "Inteligência artificial", autor: "Wikipédia", genero: "IA", wiki: "Inteligência artificial" },
+      { titulo: "Aprendizado de máquina", autor: "Wikipédia", genero: "IA", wiki: "Aprendizado de máquina" },
+      { titulo: "Inteligência artificial generativa", autor: "Wikipédia", genero: "IA", wiki: "Inteligência artificial generativa" },
+      { titulo: "ChatGPT", autor: "Wikipédia", genero: "IA", wiki: "ChatGPT" },
+      { titulo: "Pensamento computacional", autor: "Wikipédia", genero: "Educação", wiki: "Pensamento computacional" },
+      { titulo: "Cultura digital", autor: "Wikipédia", genero: "Educação", wiki: "Cultura digital" },
+      { titulo: "Algoritmo", autor: "Wikipédia", genero: "Computação", wiki: "Algoritmo" },
+      { titulo: "Segurança da informação", autor: "Wikipédia", genero: "Segurança", wiki: "Segurança da informação" },
+      { titulo: "Software livre", autor: "Wikipédia", genero: "Cultura livre", wiki: "Software livre" },
+      { titulo: "Licença MIT", autor: "Wikipédia", genero: "Cultura livre", wiki: "Licença MIT" },
+      { titulo: "Creative Commons", autor: "Wikipédia", genero: "Cultura livre", wiki: "Creative Commons" },
+      { titulo: "Computação em nuvem", autor: "Wikipédia", genero: "Computação", wiki: "Computação em nuvem" },
+      { titulo: "Internet das coisas", autor: "Wikipédia", genero: "Computação", wiki: "Internet das coisas" },
+      { titulo: "Realidade virtual", autor: "Wikipédia", genero: "Tecnologias imersivas", wiki: "Realidade virtual" },
+      { titulo: "Robótica", autor: "Wikipédia", genero: "Computação", wiki: "Robótica" },
+      { titulo: "Jogo eletrônico", autor: "Wikipédia", genero: "Jogos", wiki: "Jogo eletrônico" },
+      { titulo: "Design de jogos", autor: "Wikipédia", genero: "Jogos", wiki: "Design de jogos" },
+      { titulo: "Acessibilidade web", autor: "Wikipédia", genero: "Acessibilidade", wiki: "Acessibilidade web" },
+      { titulo: "Lei Geral de Proteção de Dados Pessoais", autor: "Wikipédia", genero: "Privacidade", wiki: "Lei Geral de Proteção de Dados Pessoais" },
+      { titulo: "Racismo algorítmico", autor: "Wikipédia", genero: "Ética e IA", wiki: "Racismo algorítmico" },
+      { titulo: "Revolução Digital", autor: "Wikipédia", genero: "História da tecnologia", wiki: "Revolução Digital" },
+      { titulo: "Arte digital", autor: "Wikipédia", genero: "Arte e tecnologia", wiki: "Arte digital" },
+    ],
+  },
 ];
+
+let catBiblioteca = "Todos";
+const CATS_BIBLIOTECA = ["Todos", "Arte", "Gibi", "Clássicos", "Tecnologia", "Regional"];
+
+function renderCatsBiblioteca() {
+  const div = document.getElementById("biblioteca-cats");
+  if (!div) return;
+  div.innerHTML = CATS_BIBLIOTECA.map((c) =>
+    `<button type="button" class="biblio-cat ${catBiblioteca === c ? "ativa" : ""}" data-cat="${c}">${c}</button>`
+  ).join("");
+}
 
 function abrirBiblioteca() {
   esconder(document.getElementById("leitor"));
   const busca = document.getElementById("biblioteca-busca");
   if (busca) busca.value = "";
+  catBiblioteca = "Todos";
+  renderCatsBiblioteca();
   renderEstantes("");
   mostrarTela("tela-biblioteca");
   if (typeof renderMascote === "function") renderMascote("mascote-biblioteca", "biblioteca");
@@ -6105,6 +6197,7 @@ function renderEstantes(termo) {
   const t = (termo || "").trim().toLowerCase();
 
   const filtradas = ESTANTES.map((e, ei) => {
+    if (catBiblioteca !== "Todos" && (e.cat || "") !== catBiblioteca) return { e, ei, itens: [] };
     const itens = e.itens
       .map((b, i) => ({ b, i }))
       .filter(({ b }) => !t || (b.titulo + " " + b.autor + " " + (b.genero || "")).toLowerCase().includes(t));
@@ -6146,6 +6239,16 @@ function renderEstantes(termo) {
 }
 
 document.getElementById("biblioteca-busca").addEventListener("input", (e) => renderEstantes(e.target.value));
+const catsBiblio = document.getElementById("biblioteca-cats");
+if (catsBiblio) {
+  catsBiblio.addEventListener("click", (e) => {
+    const b = e.target.closest(".biblio-cat");
+    if (!b) return;
+    catBiblioteca = b.dataset.cat;
+    renderCatsBiblioteca();
+    renderEstantes(document.getElementById("biblioteca-busca").value);
+  });
+}
 
 function abrirLivro(b) {
   let url;
@@ -6767,6 +6870,134 @@ function renderAcreanes() {
     </details>
   `).join("");
 }
+
+
+// ============================================================
+// DICIONÁRIO DE PORTUGUÊS (busca online no Wikcionário + links)
+// ============================================================
+function linksDicionario(palavra) {
+  const p = encodeURIComponent(palavra.trim());
+  return `<p class="dic-links">Consultar também:
+    <a href="https://aulete.com.br/${p}" target="_blank" rel="noopener">Aulete</a> ·
+    <a href="https://www.dicio.com.br/${p}/" target="_blank" rel="noopener">Dicio</a> ·
+    <a href="https://www.dicionariodoaurelio.com/?s=${p}" target="_blank" rel="noopener">Aurélio</a></p>`;
+}
+
+function abrirDicionario() {
+  mostrarTela("tela-dicionario");
+  const inp = document.getElementById("dic-busca");
+  if (inp) inp.focus();
+}
+
+async function buscarDicionario() {
+  const inp = document.getElementById("dic-busca");
+  const res = document.getElementById("dic-resultado");
+  const w = (inp && inp.value || "").trim();
+  if (!w) { res.innerHTML = `<p class="vazio">Digite uma palavra para buscar.</p>`; return; }
+  res.innerHTML = `<p class="vazio">Buscando "${escaparHTML(w)}"...</p>`;
+  try {
+    const url = "https://pt.wiktionary.org/w/api.php?action=query&prop=extracts&explaintext=1&redirects=1&format=json&origin=*&titles=" + encodeURIComponent(w);
+    const r = await fetch(url);
+    const j = await r.json();
+    const pages = j && j.query && j.query.pages ? Object.values(j.query.pages) : [];
+    const p = pages[0];
+    if (!p || p.missing !== undefined || !p.extract) {
+      res.innerHTML = `<p class="vazio">Não encontramos "${escaparHTML(w)}" no dicionário livre. Confira a grafia ou consulte nos links.</p>` + linksDicionario(w);
+      return;
+    }
+    const txt = String(p.extract).split("\n").slice(0, 14).join("\n");
+    res.innerHTML = `<div class="dic-card"><h3>${escaparHTML(p.title)}</h3><p>${escaparHTML(txt).replace(/\n/g, "<br>")}</p></div>` + linksDicionario(w);
+  } catch (e) {
+    res.innerHTML = `<p class="vazio">Sem conexão para consultar o dicionário agora.</p>` + linksDicionario(w);
+  }
+}
+
+document.getElementById("btn-dicionario").addEventListener("click", abrirDicionario);
+document.getElementById("btn-voltar-dicionario").addEventListener("click", () => {
+  if (usuario && usuario.papel === "professor") abrirPainelProfessor();
+  else if (usuario && usuario.papel === "independente") abrirEstudo();
+  else abrirInicioEstudante();
+});
+document.getElementById("btn-dic-buscar").addEventListener("click", buscarDicionario);
+document.getElementById("dic-busca").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); buscarDicionario(); } });
+
+// ============================================================
+// ESTÚDIO DE ESTUDO (INDEPENDENTE / CIENTISTA)
+// ============================================================
+const PROMPTS_ESTUDO = {
+  resumo: "Você é um assistente de estudos para concursos e universidade. Com base no texto do material abaixo, produza um resumo estruturado em tópicos claros e objetivos. Não invente informações que não estejam no texto. Responda APENAS com JSON válido no formato: {\"titulo\": \"...\", \"itens\": [\"tópico 1\", \"tópico 2\"]}.",
+  mapaMental: "Você é um assistente de estudos. Com base no material abaixo, crie um mapa mental em texto hierárquico: um tema central, ramos principais e subtemas. Responda APENAS com JSON válido no formato: {\"titulo\": \"...\", \"ramos\": [{\"tema\": \"...\", \"subtemas\": [\"...\"]}]}.",
+  mapaConceitual: "Você é um assistente de estudos. Com base no material abaixo, crie um mapa conceitual listando conceitos e relações (conceito de origem, verbo de ligação, conceito de destino). Responda APENAS com JSON válido no formato: {\"titulo\": \"...\", \"relacoes\": [{\"de\": \"...\", \"verbo\": \"...\", \"para\": \"...\"}]}.",
+  estudoDirigido: "Você é um assistente de estudos. Com base no material abaixo, monte um ESTUDO DIRIGIDO com objetivos de aprendizagem, etapas com perguntas investigativas, sugestões de fontes para pesquisa e critérios de verificação. NÃO apresente respostas prontas: o estudante deve investigar e construir a resposta. Responda APENAS com JSON válido no formato: {\"titulo\": \"...\", \"objetivos\": [\"...\"], \"blocos\": [{\"etapa\": \"...\", \"perguntas\": [\"...\"], \"fontes\": [\"...\"]}], \"criterios\": [\"...\"]}."
+};
+
+function abrirEstudo() {
+  mostrarTela("tela-estudo");
+  const ch = document.getElementById("estudo-chave");
+  if (ch && !ch.value) ch.value = localStorage.getItem(CHAVE_IA) || "";
+  const av = document.getElementById("estudo-aviso");
+  if (av) esconder(av);
+}
+
+function renderEstudo(modo, dados) {
+  const res = document.getElementById("estudo-resultado");
+  if (!res) return;
+  if (!dados || typeof dados !== "object") { res.innerHTML = `<p class="vazio">Não consegui interpretar a resposta. Tente de novo.</p>`; return; }
+  const tit = dados.titulo ? `<h3>${escaparHTML(dados.titulo)}</h3>` : "";
+  let corpo = "";
+  if (modo === "resumo") {
+    const itens = Array.isArray(dados.itens) ? dados.itens : [];
+    corpo = `<ul>${itens.map((i) => `<li>${escaparHTML(String(i))}</li>`).join("")}</ul>`;
+  } else if (modo === "mapaMental") {
+    const ramos = Array.isArray(dados.ramos) ? dados.ramos : [];
+    corpo = ramos.map((r) => `<div class="estudo-bloco"><strong>${escaparHTML(String(r.tema || ""))}</strong><ul>${(r.subtemas || []).map((s) => `<li>${escaparHTML(String(s))}</li>`).join("")}</ul></div>`).join("");
+  } else if (modo === "mapaConceitual") {
+    const rel = Array.isArray(dados.relacoes) ? dados.relacoes : [];
+    corpo = `<ul>${rel.map((r) => `<li><strong>${escaparHTML(String(r.de || ""))}</strong> — ${escaparHTML(String(r.verbo || ""))} → <strong>${escaparHTML(String(r.para || ""))}</strong></li>`).join("")}</ul>`;
+  } else if (modo === "estudoDirigido") {
+    corpo = `<div class="estudo-bloco"><strong>Objetivos</strong><ul>${(dados.objetivos || []).map((o) => `<li>${escaparHTML(String(o))}</li>`).join("")}</ul></div>` +
+      (dados.blocos || []).map((b) => `<div class="estudo-bloco"><strong>${escaparHTML(String(b.etapa || "Etapa"))}</strong><ul>${(b.perguntas || []).map((q) => `<li>${escaparHTML(String(q))}</li>`).join("")}</ul>${(b.fontes || []).length ? `<p class="admin-sub">Fontes para investigar: ${(b.fontes || []).map((f) => escaparHTML(String(f))).join(" · ")}</p>` : ""}</div>`).join("") +
+      ((dados.criterios || []).length ? `<div class="estudo-bloco"><strong>Critérios de verificação</strong><ul>${dados.criterios.map((c) => `<li>${escaparHTML(String(c))}</li>`).join("")}</ul></div>` : "");
+  }
+  res.innerHTML = `${tit}${corpo}`;
+}
+
+document.getElementById("btn-estudo") && document.getElementById("btn-estudo").addEventListener("click", abrirEstudo);
+document.getElementById("btn-voltar-estudo").addEventListener("click", () => {
+  if (usuario && usuario.papel === "professor") abrirPainelProfessor();
+  else if (usuario && usuario.papel === "independente") mostrarTela("tela-estudo");
+  else abrirInicioEstudante();
+});
+document.querySelectorAll("#tela-estudo [data-modo]").forEach((b) => {
+  b.addEventListener("click", async () => {
+    const aviso = document.getElementById("estudo-aviso");
+    const res = document.getElementById("estudo-resultado");
+    const chave = (document.getElementById("estudo-chave").value || "").trim();
+    const inp = document.getElementById("estudo-arquivo");
+    const arq = inp && inp.files && inp.files[0];
+    if (!chave) { aviso.className = "aviso erro"; aviso.textContent = "Cole a chave da IA (Gemini)."; exibir(aviso); return; }
+    if (!arq) { aviso.className = "aviso erro"; aviso.textContent = "Selecione um arquivo (PDF, Word ou texto)."; exibir(aviso); return; }
+    localStorage.setItem(CHAVE_IA, chave);
+    aviso.className = "aviso ok"; aviso.textContent = "📖 Lendo o arquivo..."; exibir(aviso);
+    res.innerHTML = "";
+    b.disabled = true;
+    try {
+      let texto = await extrairTextoArquivo(arq);
+      texto = (texto || "").trim().slice(0, 14000);
+      if (texto.length < 50) throw new Error("Não consegui ler texto suficiente do arquivo.");
+      aviso.textContent = "⏳ Gerando... pode levar alguns segundos.";
+      const prompt = PROMPTS_ESTUDO[b.dataset.modo] + "\n\nMATERIAL:\n" + texto;
+      const dados = await chamarGemini(chave, prompt, 6000);
+      renderEstudo(b.dataset.modo, dados);
+      aviso.textContent = "✅ Pronto.";
+    } catch (e) {
+      aviso.className = "aviso erro";
+      aviso.textContent = "Não foi possível gerar: " + ((e && e.message) || "erro");
+    } finally {
+      b.disabled = false;
+    }
+  });
+});
 
 // ============================================================
 // FALAR COM A PROFESSORA (mensagens diretas)

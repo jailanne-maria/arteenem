@@ -63,7 +63,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="NINA">
   <meta name="mobile-web-app-capable" content="yes">
-  <link rel="stylesheet" href="style.css?v=144">
+  <link rel="stylesheet" href="style.css?v=145">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
@@ -87,6 +87,8 @@
         <div id="menu-extra" class="menu-extra escondido">
           <button id="btn-biblioteca" class="btn-ghost escondido">📚 Biblioteca</button>
         <button id="btn-acreanes" class="btn-ghost escondido">🌿 Dicionário Acreanês</button>
+        <button id="btn-dicionario" class="btn-ghost escondido">📖 Dicionário</button>
+        <button id="btn-estudo" class="btn-ghost escondido">🔬 Estúdio de estudo</button>
           <button id="btn-simulado" class="btn-ghost escondido">📝 Simulado</button>
           <button id="btn-atividades" class="btn-ghost escondido">📋 Atividades</button>
           <button id="btn-sintese" class="btn-ghost escondido">⏱️ Síntese</button>
@@ -126,7 +128,7 @@
           Entrar com Google
         </button>
         <p class="dica">Use a conta Google da escola ou pessoal.</p>
-        <p class="login-versao">versão 144</p>
+        <p class="login-versao">versão 145</p>
         <div class="login-selos">
           <span class="selo-idade" title="Autoavaliação de conteúdo feita pelo projeto">12</span>
           <span class="selo-txt">Classificação indicativa (autoavaliação) · sem anúncios · sem cobrança</span>
@@ -145,14 +147,19 @@
       </div>
       <div class="papeis">
         <button class="papel-card" data-papel="professor">
-          <span class="papel-icone">👩🏽‍🏫</span>
-          <span class="papel-nome">Sou Professor(a)</span>
-          <span class="papel-desc">Criar turmas e acompanhar o ranking dos estudantes.</span>
+          <span class="papel-icone">🧑🏽‍🏫</span>
+          <span class="papel-nome">Docente</span>
+          <span class="papel-desc">Criar turmas, acompanhar o percurso da turma e mediar atividades.</span>
         </button>
         <button class="papel-card" data-papel="estudante">
           <span class="papel-icone">🎒</span>
-          <span class="papel-nome">Sou Estudante</span>
-          <span class="papel-desc">Entrar numa turma, fazer o diagnóstico e ver sua posição.</span>
+          <span class="papel-nome">Estudante do ensino médio</span>
+          <span class="papel-desc">Entrar numa turma, fazer o diagnóstico e acompanhar o próprio percurso.</span>
+        </button>
+        <button class="papel-card" data-papel="independente">
+          <span class="papel-icone">🔬</span>
+          <span class="papel-nome">Independente / cientista</span>
+          <span class="papel-desc">Para concursos e universidade: subir arquivos, gerar resumos, mapas e estudo dirigido.</span>
         </button>
       </div>
     </section>
@@ -1328,6 +1335,7 @@
 
       <p class="aviso-contexto">🔗 Os livros e artigos abaixo abrem em <strong>sites externos</strong> (Wikipédia, acervos de domínio público, revistas da UFAC). O NINA não controla o conteúdo dessas páginas — em caso de dúvida, fale com a professora.</p>
 
+      <div id="biblioteca-cats" class="biblioteca-cats"></div>
       <div id="biblioteca-lista" class="biblioteca-lista"></div>
 
       <div id="leitor" class="leitor escondido">
@@ -1354,6 +1362,43 @@
       <div id="acreanes-letras" class="glossario-letras"></div>
       <p class="aviso-contexto">📚 Este é um <strong>dicionário regional</strong> do livro “Vamos falar o Acreanês”, de Pedro Ranzi (Edufac/UFAC). Para uso escolar, foram <strong>retirados os verbetes com teor sexual, vulgar ou ofensivo</strong> e os que tratam de <strong>álcool e drogas</strong>.</p>
       <div id="acreanes-lista" class="glossario-lista"></div>
+    </section>
+
+    <!-- ===== DICIONÁRIO DE PORTUGUÊS ===== -->
+    <section id="tela-dicionario" class="tela">
+      <button id="btn-voltar-dicionario" class="btn-ghost voltar">← Voltar</button>
+      <div class="hero">
+        <h1>📖 Dicionário de <span class="destaque">português</span></h1>
+        <p>Busque o significado de uma palavra. A consulta usa o dicionário livre Wikcionário e traz links para o Aurélio, Aulete e Dicio.</p>
+      </div>
+      <div class="dic-busca-linha">
+        <input id="dic-busca" class="biblioteca-busca" type="text" placeholder="🔎 Digite uma palavra..." autocomplete="off">
+        <button id="btn-dic-buscar" class="btn-principal compacto" type="button">Buscar</button>
+      </div>
+      <div id="dic-resultado" class="dic-resultado"></div>
+    </section>
+
+    <!-- ===== ESTÚDIO DE ESTUDO (INDEPENDENTE / CIENTISTA) ===== -->
+    <section id="tela-estudo" class="tela">
+      <button id="btn-voltar-estudo" class="btn-ghost voltar">← Voltar</button>
+      <div class="hero">
+        <h1>🔬 Estúdio de <span class="destaque">estudo</span></h1>
+        <p>Para concursos, universidade e pesquisa: suba um arquivo e gere resumo, mapa mental, mapa conceitual ou estudo dirigido. O estudo dirigido não entrega respostas prontas — indica caminhos, perguntas e fontes.</p>
+      </div>
+      <div class="painel-bloco">
+        <label class="perfil-rotulo" for="estudo-chave">🔑 Chave da IA (Gemini)</label>
+        <input id="estudo-chave" class="biblioteca-busca" type="password" placeholder="Cole sua chave em aistudio.google.com/apikey">
+        <label class="perfil-rotulo" for="estudo-arquivo">📎 Arquivo (PDF, Word .docx ou texto .txt)</label>
+        <input id="estudo-arquivo" type="file" accept=".pdf,.docx,.txt,.md">
+        <p id="estudo-aviso" class="aviso escondido"></p>
+        <div class="estudo-acoes">
+          <button class="btn-principal compacto" type="button" data-modo="resumo">📝 Resumo</button>
+          <button class="btn-secundario" type="button" data-modo="mapaMental">🧠 Mapa mental</button>
+          <button class="btn-secundario" type="button" data-modo="mapaConceitual">🕸️ Mapa conceitual</button>
+          <button class="btn-secundario" type="button" data-modo="estudoDirigido">🧭 Estudo dirigido</button>
+        </div>
+        <div id="estudo-resultado" class="estudo-resultado"></div>
+      </div>
     </section>
 
     <!-- ===== MURAL (ORKUT) ===== -->
@@ -1895,23 +1940,23 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
 
-  <script src="questoes.js?v=144"></script>
-  <script src="questoes-arte.js?v=144"></script>
-  <script src="plano.js?v=144"></script>
-  <script src="explorar.js?v=144"></script>
-  <script src="figurinhas.js?v=144"></script>
-  <script src="curriculo.js?v=144"></script>
-  <script src="cursos.js?v=144"></script>
-  <script src="mascote.js?v=144"></script>
-  <script src="glossario.js?v=144"></script>
-  <script src="glossario-acreanes.js?v=144"></script>
-  <script src="encenacao.js?v=144"></script>
-    <script src="plataforma.js?v=144"></script>
-  <script src="firebase-config.js?v=144"></script>
-<script src="bingo-conceitos.js?v=144"></script>
-<script src="bingo.js?v=144"></script>
-<script src="teatro-oprimido.js?v=144"></script>
-<script src="desafios-escrita.js?v=144"></script>
-  <script src="script.js?v=144"></script>
+  <script src="questoes.js?v=145"></script>
+  <script src="questoes-arte.js?v=145"></script>
+  <script src="plano.js?v=145"></script>
+  <script src="explorar.js?v=145"></script>
+  <script src="figurinhas.js?v=145"></script>
+  <script src="curriculo.js?v=145"></script>
+  <script src="cursos.js?v=145"></script>
+  <script src="mascote.js?v=145"></script>
+  <script src="glossario.js?v=145"></script>
+  <script src="glossario-acreanes.js?v=145"></script>
+  <script src="encenacao.js?v=145"></script>
+    <script src="plataforma.js?v=145"></script>
+  <script src="firebase-config.js?v=145"></script>
+<script src="bingo-conceitos.js?v=145"></script>
+<script src="bingo.js?v=145"></script>
+<script src="teatro-oprimido.js?v=145"></script>
+<script src="desafios-escrita.js?v=145"></script>
+  <script src="script.js?v=145"></script>
 </body>
 </html>

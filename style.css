@@ -6662,3 +6662,28 @@ body.modo-jogo #aviso-orientacao {
   margin-top: 6px;
 }
 .mascote-acoes .mascote-acao { margin: 0; }
+
+/* Categorias da Biblioteca */
+.biblioteca-cats { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+.biblio-cat {
+  font-family: var(--pixel); font-size: .55rem; letter-spacing: .5px;
+  padding: 9px 12px; border-radius: 999px;
+  background: var(--branco-card); color: var(--on-surface);
+  border: 3px solid var(--black); box-shadow: 2px 2px 0 var(--black); cursor: pointer;
+}
+.biblio-cat.ativa { background: var(--green); color: #fff; }
+
+/* Dicionário */
+.dic-busca-linha { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }
+.dic-busca-linha .biblioteca-busca { flex: 1; margin: 0; }
+.dic-card { background: var(--branco-card); border: 3px solid var(--black); border-radius: 12px; padding: 14px 16px; box-shadow: 3px 3px 0 var(--black); margin-bottom: 10px; }
+.dic-card h3 { margin: 0 0 6px; color: var(--green); }
+.dic-card p { text-align: left; }
+.dic-links { font-size: .92rem; margin-top: 8px; text-align: left; }
+
+/* Estúdio de estudo */
+.estudo-acoes { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+.estudo-bloco { background: var(--branco-card); border: 2px solid var(--black); border-radius: 10px; padding: 10px 12px; margin: 8px 0; text-align: left; }
+.estudo-bloco ul { margin: 6px 0 0; padding-left: 20px; }
+.estudo-resultado h3 { color: var(--green-dark); margin: 0 0 6px; }
+.estudo-resultado ul { text-align: left; }
