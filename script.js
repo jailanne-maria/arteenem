@@ -6918,7 +6918,7 @@ function renderGlossario() {
   const itens = GLOSSARIO.filter((g) => {
     if (letraGlossario && letraDoTermo(g) !== letraGlossario) return false;
     if (!t) return true;
-    return (g.termo + " " + (g.en || "") + " " + g.def).toLowerCase().includes(t);
+    return (g.termo + " " + (g.en || "") + " " + (g.es || "") + " " + (g.fr || "") + " " + g.def).toLowerCase().includes(t);
   });
 
   if (!itens.length) {
@@ -6931,7 +6931,9 @@ function renderGlossario() {
       <summary>
         <span class="glossario-letra">${letraDoTermo(g)}</span>
         <span class="glossario-termo">${escaparHTML(g.termo)}</span>
-        ${g.en ? `<span class="glossario-en">${escaparHTML(g.en)}</span>` : ""}
+        ${g.en ? `<span class="glossario-en">🇬🇧 ${escaparHTML(g.en)}</span>` : ""}
+        ${g.es ? `<span class="glossario-en">🇪🇸 ${escaparHTML(g.es)}</span>` : ""}
+        ${g.fr ? `<span class="glossario-en">🇫🇷 ${escaparHTML(g.fr)}</span>` : ""}
       </summary>
       <p>${escaparHTML(g.def)}</p>
     </details>
