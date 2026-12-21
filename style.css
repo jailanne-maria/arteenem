@@ -6713,3 +6713,5 @@ body.modo-jogo #aviso-orientacao {
   border: 2px solid var(--black); background: var(--branco-card); color: var(--black); cursor: pointer;
 }
 .dic-palavra:hover { background: var(--green); color: #fff; }
+
+.dic-traducoes { font-size: .95rem; margin: 4px 0 8px; color: var(--green-dark); }
