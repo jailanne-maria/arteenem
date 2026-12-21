@@ -1082,6 +1082,32 @@ const CURRICULO = {
         ]
       }
     ]
+  },
+  "digital": {
+    "nome": "Computação e Cultura Digital (BNCC Digital)",
+    "nota": "Síntese das competências e habilidades do Complemento à BNCC de Computação (2022): pensamento computacional, mundo digital e cultura digital.",
+    "competencias": [
+      "Compreender e aplicar o pensamento computacional (decomposição, abstração, algoritmos e reconhecimento de padrões) na resolução de problemas.",
+      "Compreender como os dados e as informações são organizados, processados, armazenados e transmitidos em sistemas computacionais, com ética e segurança.",
+      "Usar tecnologias digitais de forma crítica, criativa e responsável para aprender, produzir e se comunicar, avaliando impactos sociais, culturais, ambientais e econômicos.",
+      "Compreender a cultura digital e suas implicações na identidade, na privacidade, na desinformação e na cidadania."
+    ],
+    "temasAcre": [
+      "Cultura digital e identidade amazônica",
+      "Inclusão digital nas escolas do Acre",
+      "Inteligência artificial e soberania de dados na Amazônia",
+      "Jogos digitais e patrimônio cultural acreano"
+    ],
+    "habilidades": [
+      { "codigo": "CD01", "descricao": "Decompor problemas complexos em partes menores e representá-los por algoritmos, fluxogramas ou linguagem de programação.", "competencia": 1, "series": ["1\u00aa", "2\u00aa", "3\u00aa"] },
+      { "codigo": "CD02", "descricao": "Reconhecer padrões, generalizar soluções, testar hipóteses e depurar erros em processos de criação digital.", "competencia": 1, "series": ["1\u00aa", "2\u00aa", "3\u00aa"] },
+      { "codigo": "CD03", "descricao": "Representar e organizar dados (tabelas, planilhas, gráficos) e compreender como algoritmos tratam essas informações.", "competencia": 2, "series": ["1\u00aa", "2\u00aa", "3\u00aa"] },
+      { "codigo": "CD04", "descricao": "Explicar como funcionam as redes, a internet e os sistemas computacionais, identificando riscos à segurança e à privacidade.", "competencia": 2, "series": ["1\u00aa", "2\u00aa", "3\u00aa"] },
+      { "codigo": "CD05", "descricao": "Criar produções digitais (textos, imagens, áudios, vídeos, jogos) de forma autoral, crítica e responsável.", "competencia": 3, "series": ["1\u00aa", "2\u00aa", "3\u00aa"] },
+      { "codigo": "CD06", "descricao": "Usar ferramentas de inteligência artificial como apoio ao estudo e à criação, conferindo resultados e citando fontes.", "competencia": 3, "series": ["1\u00aa", "2\u00aa", "3\u00aa"] },
+      { "codigo": "CD07", "descricao": "Analisar o impacto da cultura digital na sociedade, no trabalho e no meio ambiente, incluindo a desinformação e o discurso de ódio.", "competencia": 4, "series": ["1\u00aa", "2\u00aa", "3\u00aa"] },
+      { "codigo": "CD08", "descricao": "Agir de forma ética e segura no ambiente digital, respeitando direitos autorais, dados pessoais (LGPD) e o conteúdo próprio e alheio.", "competencia": 4, "series": ["1\u00aa", "2\u00aa", "3\u00aa"] }
+    ]
   }
 };
 
