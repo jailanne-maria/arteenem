@@ -6264,6 +6264,7 @@ const ESTANTES = [
     cor: "#0b5394",
     unidade: "texto",
     itens: [
+      { titulo: "Ctrl ★ 4rt3 — arte, educação e tecnologia", autor: "Jailanne Maria", genero: "Projeto", url: "https://jailanne-maria.github.io/arteenem/" },
       { titulo: "Inteligência artificial", autor: "Wikipédia", genero: "IA", wiki: "Inteligência artificial" },
       { titulo: "Aprendizado de máquina", autor: "Wikipédia", genero: "IA", wiki: "Aprendizado de máquina" },
       { titulo: "Inteligência artificial generativa", autor: "Wikipédia", genero: "IA", wiki: "Inteligência artificial generativa" },
