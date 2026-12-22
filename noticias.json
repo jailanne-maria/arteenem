@@ -1,10 +1,28 @@
 {
-  "atualizadoEm": "2026-12-21T20:02:46.160Z",
+  "atualizadoEm": "2026-12-22T03:40:14.835Z",
   "fontes": [
     "MEC",
     "Agência Brasil"
   ],
   "noticias": [
+    {
+      "titulo": "MEC empossa reitor do IFSULDEMINAS para novo mandato",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-empossa-reitor-do-ifsuldeminas-para-novo-mandato",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Conhecendo o MEC aborda Mulheres Mil, Partiu IF e Ensino Médio Mais",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/conhecendo-o-mec-aborda-mulheres-mil-partiu-if-e-ensino-medio-mais",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Esporte fortalece formação e permanência de estudantes nas universidades e institutos federais",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/esporte-fortalece-formacao-e-permanencia-de-estudantes-nas-universidades-e-institutos-federais",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
     {
       "titulo": "Primeira mestra surdocega congênita total da América Latina é brasileira",
       "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/primeira-mestra-surdocega-congenita-total-da-america-latina-e-brasileira",
@@ -104,24 +122,6 @@
     {
       "titulo": "MEC Livros é tema de debate no novo episódio do PodMEC",
       "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-livros-e-tema-de-debate-no-novo-episodio-do-podmec",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC lança caderno de diretrizes para escolas em tempo integral",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-lanca-caderno-de-diretrizes-para-escolas-em-tempo-integral",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC capacita profissionais para inclusão e acessibilidade na EPT",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-capacita-profissionais-para-inclusao-e-acessibilidade-na-ept",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Brasil e Nova Zelândia se reúnem para fortalecer educação indígena",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/brasil-e-nova-zelandia-se-reunem-para-fortalecer-educacao-indigena",
       "fonte": "MEC",
       "data": "dezembro/2026"
     },
