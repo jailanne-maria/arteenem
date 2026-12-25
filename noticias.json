@@ -1,130 +1,10 @@
 {
-  "atualizadoEm": "2026-12-25T02:53:03.649Z",
+  "atualizadoEm": "2026-12-25T17:29:00.632Z",
   "fontes": [
     "MEC",
     "Agência Brasil"
   ],
   "noticias": [
-    {
-      "titulo": "Da bolsa do Prouni à direção de um campus do IFMG",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/da-bolsa-do-prouni-a-direcao-de-um-campus-do-ifmg",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Uma promessa e um propósito: contribuir para a educação",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/uma-promessa-e-um-proposito-contribuir-para-a-educacao",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC distribui 261 cargos e funções para novos campi de institutos federais",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-distribui-261-cargos-e-funcoes-para-novos-campi-de-institutos-federais",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC reprograma eleição dos colegiados do PET para fevereiro de 2027",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-reprograma-eleicao-dos-colegiados-do-pet-para-fevereiro-de-2027",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Futuro em Construção vai ao sertão de Alagoas e ao Sul do país",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/futuro-em-construcao-vai-ao-sertao-de-alagoas-e-ao-sul-do-pais",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC divulga resultado preliminar para comitê nacional da H2E",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-divulga-resultado-preliminar-para-comite-nacional-da-h2e",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Websérie Pergunta de Mãe defende a Escola em tempo integral",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/webserie-pergunta-de-mae-defende-a-escola-em-tempo-integral",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Educação popular: equidade e financiamento em debate",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/educacao-popular-equidade-e-financiamento-em-debate",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC publica resultados finais do Censo Escolar 2026 para repasses do Fundeb",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-publica-resultados-finais-do-censo-escolar-2026-para-repasses-do-fundeb",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Do Neném ao Enem: os avanços que marcam a jornada dos estudantes brasileiros",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/do-nenem-ao-enem-os-avancos-que-marcam-a-jornada-dos-estudantes-brasileiros",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC disponibiliza coleção gratuita sobre letramentos na EJA",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-disponibiliza-colecao-gratuita-sobre-letramentos-na-eja",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC autoriza novo curso de medicina na UFU, em Minas Gerais",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-autoriza-novo-curso-de-medicina-na-ufu-em-minas-gerais",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Paraibano é primeiro indígena aprovado no vestibular do ITA",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/paraibano-e-primeiro-indigena-aprovado-no-vestibular-do-ita",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC publica matrizes de referência para avaliação de competências digitais e midiáticas",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-publica-matrizes-de-referencia-para-avaliacao-de-competencias-digitais-e-midiaticas",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "O aluno que voltou como mestre à instituição que estudou",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/o-aluno-que-voltou-como-mestre-a-instituicao-que-estudou",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Do assentamento ao doutorado na Ufal",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/do-assentamento-ao-doutorado-na-ufal",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC debate participação social na construção de políticas educacionais",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-debate-participacao-social-na-construcao-de-politicas-educacionais",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Saiba como navegar pelo Painel de Editais da PND",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/saiba-como-navegar-pelo-painel-de-editais-da-pnd",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Websérie do MEC mostra importância da educação integral para famílias",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/webserie-do-mec-mostra-importancia-da-educacao-integral-para-familias",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC apresenta avanços e investimentos históricos na educação profissional e tecnológica",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-apresenta-avancos-e-investimentos-historicos-na-educacao-profissional-e-tecnologica",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
     {
       "titulo": "Brasileira se torna primeira mestra surdocega da América Latina",
       "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/brasileira-se-torna-primeira-mestra-surdocega-da-america-latina",
@@ -148,6 +28,102 @@
       "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/uso-do-termo-tia-cresce-apesar-de-lei-que-reconhece-professores",
       "fonte": "Agência Brasil",
       "data": "20/12"
+    },
+    {
+      "titulo": "Caminhos da Reportagem mostra educação bilíngue na fronteira",
+      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/caminhos-da-reportagem-mostra-educacao-bilingue-na-fronteira",
+      "fonte": "Agência Brasil",
+      "data": "19/12"
+    },
+    {
+      "titulo": "Inscrições para o Sisu 2027 estarão abertas de 19 a 23 de janeiro",
+      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/inscricoes-para-o-sisu-2027-estarao-abertas-de-19-23-de-janeiro",
+      "fonte": "Agência Brasil",
+      "data": "18/12"
+    },
+    {
+      "titulo": "Bolsistas do ProUni e cotistas lideram desempenho no Enamed 2026",
+      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/bolsistas-do-prouni-e-cotistas-lideram-desempenho-no-enamed-2026",
+      "fonte": "Agência Brasil",
+      "data": "16/12"
+    },
+    {
+      "titulo": "Um em cada 6 cursos de medicina tem conceito insatisfatório",
+      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/enamed-1-em-cada-6-cursos-de-medicina-tem-conceito-insatisfatorio",
+      "fonte": "Agência Brasil",
+      "data": "16/12"
+    },
+    {
+      "titulo": "Enamed: 49 cursos de medicina ficam com nota máxima no exame",
+      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/enamed-49-cursos-de-medicina-ficam-com-nota-maxima-no-exame",
+      "fonte": "Agência Brasil",
+      "data": "16/12"
+    },
+    {
+      "titulo": "Resultado individual de exame para docentes será publicado nesta terça",
+      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/resultado-individual-de-exame-para-docentes-sera-publicado-nesta-terca",
+      "fonte": "Agência Brasil",
+      "data": "15/12"
+    },
+    {
+      "titulo": "Voos cancelados causam impacto no Aeroporto Internacional de Guarulhos",
+      "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/voos-cancelados-causam-impacto-no-aeroporto-internacional-de-guarulhos",
+      "fonte": "Agência Brasil",
+      "data": "24/12"
+    },
+    {
+      "titulo": "Justiça decreta prisão de responsável por obra ao lado de desabamento",
+      "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/justica-decreta-prisao-de-responsavel-por-obra-ao-lado-de-desabamento",
+      "fonte": "Agência Brasil",
+      "data": "24/12"
+    },
+    {
+      "titulo": "PRF intensifica fiscalização nas rodovias que cortam o Rio",
+      "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/prf-intensifica-fiscalizacao-nas-rodovias-que-cortam-o-rio",
+      "fonte": "Agência Brasil",
+      "data": "24/12"
+    },
+    {
+      "titulo": "Bombeiros encontram terceiro corpo em desabamento na Grande SP",
+      "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/bombeiros-encontram-terceiro-corpo-em-desabamento-na-grande-sp",
+      "fonte": "Agência Brasil",
+      "data": "24/12"
+    },
+    {
+      "titulo": "Suspeito de planejar ataques em Brasília é preso com fuzil e explosivo",
+      "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/suspeito-de-planejar-ataques-em-brasilia-e-preso-com-fuzil-e-explosivo",
+      "fonte": "Agência Brasil",
+      "data": "23/12"
+    },
+    {
+      "titulo": "Sobe para dois número de mortos em desabamento na Grande SP",
+      "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/sobe-para-dois-numero-de-mortos-em-desabamento-na-grande-sp",
+      "fonte": "Agência Brasil",
+      "data": "23/12"
+    },
+    {
+      "titulo": "Inmetro: um em cada 5 produtos de Natal fiscalizados estão irregulares",
+      "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/inmetro-um-em-cada-5-produtos-de-natal-fiscalizados-estao-irregulares",
+      "fonte": "Agência Brasil",
+      "data": "23/12"
+    },
+    {
+      "titulo": "Bombeiros confirmam morte em imóvel que desabou na Grande SP",
+      "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/bombeiros-confirmam-morte-em-imovel-que-desabou-na-grande-sp",
+      "fonte": "Agência Brasil",
+      "data": "23/12"
+    },
+    {
+      "titulo": "Polícia Rodoviária Federal inicia Operação Natal nesta quinta-feira",
+      "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/policia-rodoviaria-federal-inicia-operacao-natal-nesta-quinta-feira",
+      "fonte": "Agência Brasil",
+      "data": "23/12"
+    },
+    {
+      "titulo": "Operação busca 15 suspeitos de planejar ataques em Brasília",
+      "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/operacao-busca-15-suspeitos-de-planejar-ataques-em-brasilia",
+      "fonte": "Agência Brasil",
+      "data": "23/12"
     }
   ],
   "temasRedacao": [
