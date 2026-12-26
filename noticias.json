@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-25T17:29:00.632Z",
+  "atualizadoEm": "2026-12-26T02:44:47.276Z",
   "fontes": [
     "MEC",
     "Agência Brasil"
@@ -66,6 +66,12 @@
       "data": "15/12"
     },
     {
+      "titulo": "Banco do Brasil passa a vender eSIM dos Correios por aplicativo",
+      "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/banco-do-brasil-passa-vender-esim-dos-correios-por-aplicativo",
+      "fonte": "Agência Brasil",
+      "data": "25/12"
+    },
+    {
       "titulo": "Voos cancelados causam impacto no Aeroporto Internacional de Guarulhos",
       "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/voos-cancelados-causam-impacto-no-aeroporto-internacional-de-guarulhos",
       "fonte": "Agência Brasil",
@@ -116,12 +122,6 @@
     {
       "titulo": "Polícia Rodoviária Federal inicia Operação Natal nesta quinta-feira",
       "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/policia-rodoviaria-federal-inicia-operacao-natal-nesta-quinta-feira",
-      "fonte": "Agência Brasil",
-      "data": "23/12"
-    },
-    {
-      "titulo": "Operação busca 15 suspeitos de planejar ataques em Brasília",
-      "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/operacao-busca-15-suspeitos-de-planejar-ataques-em-brasilia",
       "fonte": "Agência Brasil",
       "data": "23/12"
     }
