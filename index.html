@@ -63,7 +63,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="NINA">
   <meta name="mobile-web-app-capable" content="yes">
-  <link rel="stylesheet" href="style.css?v=159">
+  <link rel="stylesheet" href="style.css?v=160">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
@@ -84,32 +84,64 @@
         <button id="btn-tema" class="btn-ghost btn-tema" title="Modo claro / escuro">🌙</button>
         <button id="btn-acesso" class="btn-ghost btn-tema" title="Acessibilidade" aria-label="Acessibilidade">♿</button>
         <button id="btn-menu" class="btn-ghost escondido">☰ Menu</button>
-        <div id="menu-extra" class="menu-extra escondido">
-          <button id="btn-biblioteca" class="btn-ghost escondido">📚 Biblioteca</button>
-        <button id="btn-acreanes" class="btn-ghost escondido">🌿 Dicionário Acreanês</button>
-        <button id="btn-dicionario" class="btn-ghost escondido">📖 Dicionário</button>
-        <button id="btn-estudo" class="btn-ghost escondido">🔬 Estúdio de estudo</button>
-          <button id="btn-simulado" class="btn-ghost escondido">📝 Simulado</button>
-          <button id="btn-atividades" class="btn-ghost escondido">📋 Atividades</button>
-          <button id="btn-sintese" class="btn-ghost escondido">⏱️ Síntese</button>
-          <button id="btn-curriculo" class="btn-ghost escondido">📚 Currículo</button>
-          <button id="btn-revisoes" class="btn-ghost escondido">📖 Revisões</button>
-          <button id="btn-jogo" class="btn-ghost escondido">🎡 Jogo</button>
-          <button id="btn-bingo" class="btn-ghost escondido">🎲 Bingo étnico-racial</button>
-          <a id="btn-museu" class="btn-ghost" href="https://jailanne-maria.github.io/estrelas-do-norte/" target="_blank" rel="noopener noreferrer">🏛️ Museu Virtual</a>
-          <a id="btn-seringa" class="btn-ghost" href="https://jailanne-maria.github.io/justica-climatica/jogo.html" target="_blank" rel="noopener noreferrer">🌿 Caminhos da Seringa</a>
-
-          <button id="btn-escrita" class="btn-ghost">✍️ Desafios de Escrita</button>
-          <button id="btn-explorar" class="btn-ghost escondido">🎮 Explorar</button>
-          <button id="btn-eca" class="btn-ghost escondido">📜 ECA</button>
-          <button id="btn-arquivo" class="btn-ghost escondido">🗄️ Arquivo</button>
-          <button id="btn-perfil" class="btn-ghost escondido">👤 Perfil</button>
-          <button id="btn-mural" class="btn-ghost escondido">💬 Mural</button>
-          <button id="btn-chat" class="btn-ghost escondido">💬 Chat da escola</button>
-          <button id="btn-chat-turma" class="btn-ghost escondido">👥 Chat da turma</button>
-          <button id="btn-suporte" class="btn-ghost escondido">💬 Falar com a professora</button>
-          <button id="btn-admin" class="btn-ghost escondido">🛡️ Admin</button>
-          <button id="btn-sair" class="btn-ghost escondido">Sair</button>
+        <div id="menu-overlay" class="menu-overlay escondido" aria-hidden="true"></div>
+        <div id="menu-extra" class="win95 escondido" role="dialog" aria-modal="true" aria-labelledby="win95-titulo">
+          <div class="win95-barra">
+            <span class="win95-icone" aria-hidden="true">🎨</span>
+            <span id="win95-titulo" class="win95-titulo">NINA — Menu</span>
+            <button type="button" id="win95-fechar" class="win95-x" aria-label="Fechar menu">✕</button>
+          </div>
+          <div class="win95-corpo">
+            <nav class="win95-lateral" aria-label="Seções do NINA">
+              <p class="win95-grupo">Principal</p>
+              <button id="btn-perfil" class="btn-ghost escondido">👤 Perfil</button>
+              <p class="win95-grupo">Estudar</p>
+              <button id="btn-simulado" class="btn-ghost escondido">📝 Simulado</button>
+              <button id="btn-atividades" class="btn-ghost escondido">📋 Atividades</button>
+              <button id="btn-revisoes" class="btn-ghost escondido">📖 Revisões</button>
+              <button id="btn-curriculo" class="btn-ghost escondido">📚 Currículo</button>
+              <button id="btn-sintese" class="btn-ghost escondido">⏱️ Síntese</button>
+              <button id="btn-estudo" class="btn-ghost escondido">🔬 Estúdio de estudo</button>
+              <button id="btn-arquivo" class="btn-ghost escondido">🗄️ Arquivo</button>
+              <p class="win95-grupo">Biblioteca</p>
+              <button id="btn-biblioteca" class="btn-ghost escondido">📚 Biblioteca</button>
+              <button id="btn-acreanes" class="btn-ghost escondido">🌿 Dicionário Acreanês</button>
+              <button id="btn-dicionario" class="btn-ghost escondido">📖 Dicionário</button>
+              <button id="btn-escrita" class="btn-ghost">✍️ Desafios de Escrita</button>
+              <p class="win95-grupo">Jogos</p>
+              <button id="btn-jogo" class="btn-ghost escondido">🎡 Jogo</button>
+              <button id="btn-bingo" class="btn-ghost escondido">🎲 Bingo étnico-racial</button>
+              <button id="btn-explorar" class="btn-ghost escondido">🎮 Explorar</button>
+              <p class="win95-grupo">Turma e apoio</p>
+              <button id="btn-mural" class="btn-ghost escondido">💬 Mural</button>
+              <button id="btn-chat-turma" class="btn-ghost escondido">👥 Chat da turma</button>
+              <button id="btn-chat" class="btn-ghost escondido">💬 Chat da escola</button>
+              <button id="btn-suporte" class="btn-ghost escondido">💬 Falar com a professora</button>
+              <button id="btn-admin" class="btn-ghost escondido">🛡️ Admin</button>
+              <p class="win95-grupo">Extras</p>
+              <a id="btn-museu" class="btn-ghost" href="https://jailanne-maria.github.io/estrelas-do-norte/" target="_blank" rel="noopener noreferrer">🏛️ Museu Virtual</a>
+              <a id="btn-seringa" class="btn-ghost" href="https://jailanne-maria.github.io/justica-climatica/jogo.html" target="_blank" rel="noopener noreferrer">🌿 Caminhos da Seringa</a>
+              <button id="btn-eca" class="btn-ghost escondido">📜 ECA</button>
+              <p class="win95-grupo">Conta</p>
+              <button id="btn-sair" class="btn-ghost escondido">🚪 Sair</button>
+            </nav>
+            <div class="win95-painel">
+              <p class="win95-ola">Oi! Eu sou o <strong>NINA</strong>. 🎨</p>
+              <p>Escolha no menu ao lado por onde quer ir. Tudo funciona no celular e — depois do primeiro acesso — <strong>offline</strong>.</p>
+              <ul class="win95-lista">
+                <li>📚 <strong>Biblioteca</strong>: livro, clássicos, gibi e tecnologia</li>
+                <li>🔬 <strong>Estúdio de estudo</strong>: resumo, mapa mental e estudo dirigido</li>
+                <li>🎮 <strong>Jogos</strong>: Explorar, Bingo e Desafios de Escrita</li>
+                <li>👥 <strong>Turma</strong>: mural, chat e acompanhamento</li>
+              </ul>
+              <p class="win95-dica">💡 Dica de acessibilidade: use <kbd>Tab</kbd> para andar pelos botões, <kbd>Enter</kbd> para abrir e <kbd>Esc</kbd> para fechar o menu.</p>
+            </div>
+          </div>
+          <div class="win95-status" aria-hidden="true">
+            <span>Grátis</span>
+            <span>Sem anúncios</span>
+            <span>Funciona offline</span>
+          </div>
         </div>
       </div>
     </div>
@@ -129,7 +161,7 @@
           Entrar com Google
         </button>
         <p class="dica">Use a conta Google da escola ou pessoal.</p>
-        <p class="login-versao">versão 159</p>
+        <p class="login-versao">versão 160</p>
         <div class="login-selos">
           <span class="selo-idade" title="Autoavaliação de conteúdo feita pelo projeto">12</span>
           <span class="selo-txt">Classificação indicativa (autoavaliação) · sem anúncios · sem cobrança</span>
@@ -1968,23 +2000,23 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
 
-  <script src="questoes.js?v=159"></script>
-  <script src="questoes-arte.js?v=159"></script>
-  <script src="plano.js?v=159"></script>
-  <script src="explorar.js?v=159"></script>
-  <script src="figurinhas.js?v=159"></script>
-  <script src="curriculo.js?v=159"></script>
-  <script src="cursos.js?v=159"></script>
-  <script src="mascote.js?v=159"></script>
-  <script src="glossario.js?v=159"></script>
-  <script src="glossario-acreanes.js?v=159"></script>
-  <script src="encenacao.js?v=159"></script>
-    <script src="plataforma.js?v=159"></script>
-  <script src="firebase-config.js?v=159"></script>
-<script src="bingo-conceitos.js?v=159"></script>
-<script src="bingo.js?v=159"></script>
-<script src="teatro-oprimido.js?v=159"></script>
-<script src="desafios-escrita.js?v=159"></script>
-  <script src="script.js?v=159"></script>
+  <script src="questoes.js?v=160"></script>
+  <script src="questoes-arte.js?v=160"></script>
+  <script src="plano.js?v=160"></script>
+  <script src="explorar.js?v=160"></script>
+  <script src="figurinhas.js?v=160"></script>
+  <script src="curriculo.js?v=160"></script>
+  <script src="cursos.js?v=160"></script>
+  <script src="mascote.js?v=160"></script>
+  <script src="glossario.js?v=160"></script>
+  <script src="glossario-acreanes.js?v=160"></script>
+  <script src="encenacao.js?v=160"></script>
+    <script src="plataforma.js?v=160"></script>
+  <script src="firebase-config.js?v=160"></script>
+<script src="bingo-conceitos.js?v=160"></script>
+<script src="bingo.js?v=160"></script>
+<script src="teatro-oprimido.js?v=160"></script>
+<script src="desafios-escrita.js?v=160"></script>
+  <script src="script.js?v=160"></script>
 </body>
 </html>

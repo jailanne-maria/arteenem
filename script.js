@@ -5166,15 +5166,39 @@ document.getElementById("revisoes-lista").addEventListener("click", async (e) =>
 // ============================================================
 // MENU (mostra/esconde os botões) + INÍCIO
 // ============================================================
+// ===== Menu janela estilo Windows 95 =====
+function abrirMenuWin() {
+  const m = document.getElementById("menu-extra");
+  const ov = document.getElementById("menu-overlay");
+  if (ov) exibir(ov);
+  exibir(m);
+  const primeiro = m.querySelector("button:not(.escondido), a");
+  if (primeiro) setTimeout(() => { try { primeiro.focus(); } catch (e) {} }, 40);
+}
+function fecharMenuWin() {
+  esconder(document.getElementById("menu-extra"));
+  esconder(document.getElementById("menu-overlay"));
+  const b = document.getElementById("btn-menu");
+  if (b) { try { b.focus(); } catch (e) {} }
+}
 document.getElementById("btn-menu").addEventListener("click", () => {
   const m = document.getElementById("menu-extra");
-  if (m.classList.contains("escondido")) exibir(m);
-  else esconder(m);
+  if (m.classList.contains("escondido")) abrirMenuWin();
+  else fecharMenuWin();
+});
+document.getElementById("win95-fechar").addEventListener("click", fecharMenuWin);
+const menuOverlay = document.getElementById("menu-overlay");
+if (menuOverlay) menuOverlay.addEventListener("click", fecharMenuWin);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    const m = document.getElementById("menu-extra");
+    if (m && !m.classList.contains("escondido")) fecharMenuWin();
+  }
 });
 
 // Fecha o menu ao clicar em qualquer botão de dentro
 document.getElementById("menu-extra").addEventListener("click", (e) => {
-  if (e.target.closest("button, a")) esconder(document.getElementById("menu-extra"));
+  if (e.target.closest(".win95-lateral button, .win95-lateral a, #win95-fechar")) fecharMenuWin();
 });
 
 document.getElementById("btn-inicio").addEventListener("click", () => {
