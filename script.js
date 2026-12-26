@@ -241,7 +241,7 @@ const btnAcreanes = document.getElementById("btn-acreanes");
     if (!usuario.area || !usuario.disciplina) abrirEscolhaArea();
     else abrirPainelProfessor();
   } else if (usuario.papel === "independente") {
-    abrirEstudo();
+    abrirInicioEstudante();
   } else {
     abrirInicioEstudante();
   }
@@ -296,7 +296,7 @@ document.querySelectorAll(".papel-card").forEach((card) => {
     if (papel === "professor") {
       if (usuario.area && usuario.disciplina) abrirPainelProfessor();
       else abrirEscolhaArea();
-    } else if (papel === "independente") abrirEstudo();
+    } else if (papel === "independente") abrirInicioEstudante();
     else abrirInicioEstudante();
   });
 });
@@ -850,7 +850,7 @@ const btnArquivoMenu = document.getElementById("btn-arquivo");
 if (btnArquivoMenu) btnArquivoMenu.addEventListener("click", abrirArquivo);
 document.getElementById("btn-voltar-arquivo").addEventListener("click", () => {
   if (usuario && usuario.papel === "professor") abrirPainelProfessor();
-  else if (usuario && usuario.papel === "independente") abrirEstudo();
+  else if (usuario && usuario.papel === "independente") abrirInicioEstudante();
   else abrirInicioEstudante();
 });
 
@@ -2137,7 +2137,7 @@ function trocarPapel() {
 document.getElementById("btn-voltar-papel") && document.getElementById("btn-voltar-papel").addEventListener("click", () => {
   if (!usuario || !usuario.papel) return;
   if (usuario.papel === "professor") abrirPainelProfessor();
-  else if (usuario.papel === "independente") abrirEstudo();
+  else if (usuario.papel === "independente") abrirInicioEstudante();
   else abrirInicioEstudante();
 });
 
@@ -7209,7 +7209,7 @@ async function buscarDicionario() {
 document.getElementById("btn-dicionario").addEventListener("click", abrirDicionario);
 document.getElementById("btn-voltar-dicionario").addEventListener("click", () => {
   if (usuario && usuario.papel === "professor") abrirPainelProfessor();
-  else if (usuario && usuario.papel === "independente") abrirEstudo();
+  else if (usuario && usuario.papel === "independente") abrirInicioEstudante();
   else abrirInicioEstudante();
 });
 document.getElementById("btn-dic-buscar").addEventListener("click", buscarDicionario);
@@ -7294,7 +7294,7 @@ function renderEstudo(modo, dados) {
 document.getElementById("btn-estudo") && document.getElementById("btn-estudo").addEventListener("click", abrirEstudo);
 document.getElementById("btn-voltar-estudo").addEventListener("click", () => {
   if (usuario && usuario.papel === "professor") abrirPainelProfessor();
-  else if (usuario && usuario.papel === "independente") mostrarTela("tela-estudo");
+  else if (usuario && usuario.papel === "independente") abrirInicioEstudante();
   else abrirInicioEstudante();
 });
 document.querySelectorAll("#tela-estudo [data-modo]").forEach((b) => {
