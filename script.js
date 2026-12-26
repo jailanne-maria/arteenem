@@ -60,6 +60,15 @@ function bancoDePerguntas() {
 
 // ---------- Navegação ----------
 function mostrarTela(id) {
+  // Primeiro login: nao deixa sair da escolha de perfil sem definir o papel.
+  if (usuario && id !== "tela-login") {
+    if (!usuario.papel && id !== "tela-papel") {
+      id = "tela-papel";
+    } else if (usuario.papel === "professor" && (!usuario.area || !usuario.disciplina) && id !== "tela-area-professor" && id !== "tela-papel") {
+      abrirEscolhaArea();
+      return;
+    }
+  }
   document.querySelectorAll(".tela").forEach((t) => t.classList.remove("ativa"));
   const el = document.getElementById(id);
   if (el) el.classList.add("ativa");
@@ -235,19 +244,11 @@ const btnAcreanes = document.getElementById("btn-acreanes");
   // Registra o token de push se a permissão já foi concedida antes
   registrarPushSilencioso();
 
-  if (!usuario.papel) {
-    mostrarTela("tela-papel");
-  } else if (usuario.papel === "professor") {
-    if (!usuario.area || !usuario.disciplina) abrirEscolhaArea();
-    else abrirPainelProfessor();
-  } else if (usuario.papel === "independente") {
-    abrirInicioEstudante();
-  } else {
-    abrirInicioEstudante();
-  }
+  irParaInicioDoPerfil();
 
-  // Tour de primeiro acesso (só na primeira vez)
-  if (!usuario.tourVisto && usuario.papel) {
+  // Tour de primeiro acesso (só na primeira vez), depois do perfil completo
+  const perfilCompleto = usuario.papel && (usuario.papel !== "professor" || (usuario.area && usuario.disciplina));
+  if (!usuario.tourVisto && perfilCompleto) {
     setTimeout(() => {
       iniciarTour(usuario.papel === "professor" ? TOUR_PROFESSOR : TOUR_ESTUDANTE);
     }, 1400);
@@ -287,6 +288,20 @@ document.getElementById("btn-google").addEventListener("click", async () => {
 
 document.getElementById("btn-sair").addEventListener("click", () => logout());
 
+// Para onde ir depois do login (ou da escolha de perfil):
+// sem papel -> definir perfil; professor sem area/disciplina -> escolher area e disciplina; demais -> pagina inicial
+function irParaInicioDoPerfil() {
+  if (!usuario) return;
+  if (!usuario.papel) {
+    mostrarTela("tela-papel");
+  } else if (usuario.papel === "professor") {
+    if (!usuario.area || !usuario.disciplina) abrirEscolhaArea();
+    else abrirPainelProfessor();
+  } else {
+    abrirInicioEstudante();
+  }
+}
+
 // Escolha de papel
 document.querySelectorAll(".papel-card").forEach((card) => {
   card.addEventListener("click", async () => {
@@ -294,10 +309,11 @@ document.querySelectorAll(".papel-card").forEach((card) => {
     usuario.papel = papel;
     await salvarUsuario(usuario.uid, { papel }).catch(() => {});
     if (papel === "professor") {
-      if (usuario.area && usuario.disciplina) abrirPainelProfessor();
-      else abrirEscolhaArea();
-    } else if (papel === "independente") abrirInicioEstudante();
-    else abrirInicioEstudante();
+      // Sempre passa pela escolha da area e da disciplina ministrada
+      abrirEscolhaArea();
+    } else {
+      abrirInicioEstudante();
+    }
   });
 });
 
@@ -305,6 +321,10 @@ document.querySelectorAll(".papel-card").forEach((card) => {
 // PROFESSOR
 // ============================================================
 async function abrirPainelProfessor() {
+  if (usuario && usuario.papel === "professor" && (!usuario.area || !usuario.disciplina)) {
+    abrirEscolhaArea();
+    return;
+  }
   const areaInfo = usuario.area && AREAS[usuario.area]
     ? `Área: ${AREAS[usuario.area].curto}${usuario.disciplina ? " · " + usuario.disciplina : ""}`
     : "Escolha sua área e disciplina.";
@@ -2136,9 +2156,12 @@ function trocarPapel() {
 
 document.getElementById("btn-voltar-papel") && document.getElementById("btn-voltar-papel").addEventListener("click", () => {
   if (!usuario || !usuario.papel) return;
-  if (usuario.papel === "professor") abrirPainelProfessor();
-  else if (usuario.papel === "independente") abrirInicioEstudante();
-  else abrirInicioEstudante();
+  if (usuario.papel === "professor") {
+    if (usuario.area && usuario.disciplina) abrirPainelProfessor();
+    else abrirEscolhaArea();
+  } else {
+    abrirInicioEstudante();
+  }
 });
 
 document.getElementById("btn-trocar-papel").addEventListener("click", trocarPapel);

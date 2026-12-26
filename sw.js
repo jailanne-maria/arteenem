@@ -3,7 +3,7 @@
    - Também cuida das notificações push (Firebase Cloud Messaging)
    Precisa ficar na RAIZ do site (junto do index.html). */
 
-const VERSAO = "nina-v67";
+const VERSAO = "nina-v68";
 
 // Arquivos do próprio app (essenciais para abrir offline)
 const SHELL = [
