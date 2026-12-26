@@ -6787,6 +6787,14 @@ body.modo-jogo #aviso-orientacao {
   margin: 18px 0 12px;
 }
 
+/* ===== Dica dentro de cartões claros (legível no tema claro e escuro) ===== */
+.painel-bloco .dica,
+.login-card .dica {
+  color: var(--on-surface-2);
+  text-shadow: none;
+}
+.painel-bloco .dica { text-align: left; margin: 10px 0 0; font-size: 1.05rem; }
+
 /* ===== Menu janela estilo Windows 95 com a estética do NINA ===== */
 .menu-overlay {
   position: fixed; inset: 0; background: rgba(20, 20, 43, .62); z-index: 9000;
