@@ -2143,12 +2143,22 @@ document.getElementById("btn-voltar-papel") && document.getElementById("btn-volt
 
 document.getElementById("btn-trocar-papel").addEventListener("click", trocarPapel);
 
-// Tela do apoiador (professor)
+// Tela do apoiador (professor e menu)
+let telaAntesApoiador = null;
 document.getElementById("btn-apoiador").addEventListener("click", () => {
+  telaAntesApoiador = "tela-perfil";
+  mostrarTela("tela-apoiador");
+});
+const btnApoiadorMenu = document.getElementById("btn-apoiador-menu");
+if (btnApoiadorMenu) btnApoiadorMenu.addEventListener("click", () => {
+  const ativa = document.querySelector(".tela.ativa");
+  telaAntesApoiador = ativa ? ativa.id : null;
   mostrarTela("tela-apoiador");
 });
 document.getElementById("btn-voltar-apoiador").addEventListener("click", () => {
-  mostrarTela("tela-perfil");
+  const destino = telaAntesApoiador && document.getElementById(telaAntesApoiador) ? telaAntesApoiador : "tela-perfil";
+  telaAntesApoiador = null;
+  mostrarTela(destino);
 });
 
 // Exclusão da própria conta (exigência das lojas e direito da LGPD)
