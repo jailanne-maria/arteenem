@@ -270,6 +270,44 @@ h1, h2, h3, h4, .marca-nome, .btn-principal, .btn-secundario, .btn-google, .btn-
   font-size: clamp(0.8rem, 3vw, 1.1rem);
 }
 
+/* ===== Tarja de leitura para textos soltos (hero e parágrafos diretos da tela) ===== */
+.hero p,
+.tela > p.dica,
+.tela > p.texto-ajuda,
+.tela > p.mario-legenda,
+.tela > p.album-resumo,
+.tela > p.noticias-dica,
+.tela > p.sintese-dica,
+.tela > p.teatro-resumo,
+.tela > p.credito-questoes {
+  display: block;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+  background: var(--surface-2);
+  color: var(--on-surface);
+  border: 3px solid var(--black);
+  border-left: 8px solid var(--yellow);
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 var(--black);
+  padding: 10px 16px;
+  text-align: left;
+  text-shadow: none;
+  font-family: var(--texto);
+  font-size: 1.15rem;
+  line-height: 1.45;
+}
+.tela > p.dica { margin-top: 14px; }
+.tela > p.mario-legenda { margin-bottom: 20px; }
+.tela > p.album-resumo { margin-bottom: 16px; font-size: 1.15rem; }
+.tela > p.noticias-dica { margin-bottom: 16px; font-size: 1.15rem; }
+.tela > p.sintese-dica { margin-top: 14px; font-size: 1.15rem; }
+.tela > p.teatro-resumo { margin: 6px auto 14px; font-size: 1.05rem; }
+.tela > p.credito-questoes { margin-top: 10px; font-size: 0.95rem; color: var(--on-surface-2); }
+.tela > p.credito-questoes:empty,
+.tela > p.album-resumo:empty,
+.tela > p.dica:empty { display: none; }
+
 /* ===== ÁREAS ===== */
 .areas {
   display: grid;
