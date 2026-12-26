@@ -293,8 +293,10 @@ document.querySelectorAll(".papel-card").forEach((card) => {
     const papel = card.dataset.papel;
     usuario.papel = papel;
     await salvarUsuario(usuario.uid, { papel }).catch(() => {});
-    if (papel === "professor") abrirEscolhaArea();
-    else if (papel === "independente") abrirEstudo();
+    if (papel === "professor") {
+      if (usuario.area && usuario.disciplina) abrirPainelProfessor();
+      else abrirEscolhaArea();
+    } else if (papel === "independente") abrirEstudo();
     else abrirInicioEstudante();
   });
 });
@@ -2071,7 +2073,7 @@ function modoPerfil(editando) {
     exibir(document.getElementById("perfil-view"));
     exibir(document.getElementById("btn-editar-perfil"));
     document.getElementById("btn-editar-perfil").textContent = "✏️ Editar perfil";
-    if (btnPapel) { if (perfilEhMeu && podeTrocarPapel()) exibir(btnPapel); else esconder(btnPapel); }
+    if (btnPapel) { if (perfilEhMeu) exibir(btnPapel); else esconder(btnPapel); }
     if (btnApoiador) { if (perfilEhMeu && ehProf) exibir(btnApoiador); else esconder(btnApoiador); }
     const btnGloss = document.getElementById("btn-glossario-perfil");
     if (btnGloss) { if (perfilEhMeu && ehProf) exibir(btnGloss); else esconder(btnGloss); }
@@ -2086,8 +2088,7 @@ function abrirMeuPerfil() {
   exibir(document.getElementById("btn-editar-perfil"));
   atualizarBotaoPapel();
   // Só mostra o botão de troca se puder trocar (professor/admin)
-  if (podeTrocarPapel()) exibir(document.getElementById("btn-trocar-papel"));
-  else esconder(document.getElementById("btn-trocar-papel"));
+  exibir(document.getElementById("btn-trocar-papel"));
   if (usuario.papel === "professor") exibir(document.getElementById("btn-apoiador"));
   else esconder(document.getElementById("btn-apoiador"));
   // Glossários: só para professores
@@ -2122,45 +2123,23 @@ function podeTrocarPapel() {
 function atualizarBotaoPapel() {
   const btn = document.getElementById("btn-trocar-papel");
   if (!btn || !usuario) return;
-  btn.textContent = usuario.papel === "professor"
-    ? "🎒 Trocar para estudante do ensino médio"
-    : usuario.papel === "independente"
-      ? "🧑🏽‍🏫 Trocar para docente"
-      : "🔬 Trocar para independente / cientista";
+  btn.textContent = "🔄 Trocar de perfil";
 }
 
-// Alterna entre professor e estudante mantendo os dados do perfil
-async function trocarPapel() {
+// Abre a tela de perfis para escolher direto entre Docente, Estudante e Independente/cientista
+function trocarPapel() {
   if (!usuario) return;
-  // Trava: estudante puro NÃO pode virar professor
-  if (!podeTrocarPapel()) {
-    const btn = document.getElementById("btn-trocar-papel");
-    if (btn) esconder(btn);
-    mostrarToast("Sua conta é de estudante. Fale com a professora para mais informações.", "erro");
-    return;
-  }
-  const novo = usuario.papel === "professor" ? "estudante" : usuario.papel === "estudante" ? "independente" : "professor";
-  const msg = novo === "estudante"
-    ? "Trocar para estudante do ensino médio?\n\nSuas turmas continuam salvas. Para aparecer no ranking, entre numa turma com o código do docente."
-    : novo === "independente"
-      ? "Trocar para Independente / cientista?\n\nVocê terá o Estúdio de estudo (resumo, mapa mental, mapa conceitual e estudo dirigido)."
-      : "Trocar para docente?\n\nVocê poderá criar turmas e acompanhar o percurso da turma.";
-  if (!confirm(msg)) return;
-  usuario.papel = novo;
-  await salvarUsuario(usuario.uid, { papel: novo }).catch(() => {});
-  atualizarBotaoPapel();
-  if (novo === "professor") {
-    if (!usuario.area || !usuario.disciplina) abrirEscolhaArea();
-    else abrirPainelProfessor();
-    mostrarToast("Agora você está como docente.");
-  } else if (novo === "independente") {
-    abrirEstudo();
-    mostrarToast("Agora você está como independente / cientista.");
-  } else {
-    abrirInicioEstudante();
-    mostrarToast("Agora você está como estudante do ensino médio. Entre numa turma com o código do docente para ver o ranking.");
-  }
+  const voltar = document.getElementById("btn-voltar-papel");
+  if (voltar) exibir(voltar);
+  mostrarTela("tela-papel");
 }
+
+document.getElementById("btn-voltar-papel") && document.getElementById("btn-voltar-papel").addEventListener("click", () => {
+  if (!usuario || !usuario.papel) return;
+  if (usuario.papel === "professor") abrirPainelProfessor();
+  else if (usuario.papel === "independente") abrirEstudo();
+  else abrirInicioEstudante();
+});
 
 document.getElementById("btn-trocar-papel").addEventListener("click", trocarPapel);
 
@@ -4506,6 +4485,44 @@ function abrirRevisao() {
 document.getElementById("btn-ir-revisao").addEventListener("click", abrirRevisao);
 document.getElementById("btn-voltar-revisao").addEventListener("click", abrirPainelProfessor);
 
+// ===== OCR para PDF escaneado (Tesseract.js, roda no navegador) =====
+let _tesseractPromise = null;
+function carregarTesseract() {
+  if (window.Tesseract) return Promise.resolve(window.Tesseract);
+  if (_tesseractPromise) return _tesseractPromise;
+  _tesseractPromise = new Promise((resolve, reject) => {
+    const sc = document.createElement("script");
+    sc.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+    sc.onload = () => resolve(window.Tesseract);
+    sc.onerror = () => { _tesseractPromise = null; reject(new Error("Não foi possível carregar o OCR (precisa de internet na primeira vez).")); };
+    document.head.appendChild(sc);
+  });
+  return _tesseractPromise;
+}
+
+async function ocrPdf(file) {
+  const T = await carregarTesseract();
+  const buf = await file.arrayBuffer();
+  const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+  const worker = await T.createWorker("por");
+  let texto = "";
+  const max = Math.min(pdf.numPages, 12);
+  try {
+    for (let i = 1; i <= max; i++) {
+      const page = await pdf.getPage(i);
+      const vp = page.getViewport({ scale: 2 });
+      const cv = document.createElement("canvas");
+      cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+      await page.render({ canvasContext: cv.getContext("2d"), viewport: vp }).promise;
+      const r = await worker.recognize(cv);
+      texto += ((r && r.data && r.data.text) || "") + "\n";
+    }
+  } finally {
+    try { await worker.terminate(); } catch (e) {}
+  }
+  return texto;
+}
+
 async function extrairTextoArquivo(file) {
   const nome = file.name.toLowerCase();
   if (nome.endsWith(".txt") || nome.endsWith(".md")) return await file.text();
@@ -4518,6 +4535,15 @@ async function extrairTextoArquivo(file) {
       const page = await pdf.getPage(i);
       const content = await page.getTextContent();
       texto += content.items.map((it) => it.str).join(" ") + "\n";
+    }
+    // PDF escaneado (sem texto embutido): tenta OCR no próprio aparelho
+    if (texto.replace(/\s/g, "").length < 40) {
+      try {
+        const aviso = document.getElementById("estudo-aviso") || document.getElementById("revisao-aviso");
+        if (aviso) { aviso.className = "aviso ok"; aviso.textContent = "🔎 PDF escaneado: reconhecendo o texto (OCR)... pode levar alguns segundos."; }
+        const ocr = await ocrPdf(file);
+        if (ocr.replace(/\s/g, "").length > texto.replace(/\s/g, "").length) return ocr;
+      } catch (e) { /* segue sem OCR */ }
     }
     return texto;
   }
@@ -7173,9 +7199,42 @@ function abrirEstudo() {
   if (av) esconder(av);
 }
 
+let ultimoEstudo = null;
+
+function estudoParaMd(modo, dados) {
+  const L = [];
+  const tit = dados.titulo || "Estudo";
+  L.push("# " + tit, "");
+  if (modo === "resumo") {
+    (dados.itens || []).forEach((i) => L.push("- " + i));
+  } else if (modo === "mapaMental") {
+    (dados.ramos || []).forEach((r) => { L.push("## " + (r.tema || "")); (r.subtemas || []).forEach((x) => L.push("- " + x)); L.push(""); });
+  } else if (modo === "mapaConceitual") {
+    L.push("| De | Relação | Para |", "|---|---|---|");
+    (dados.relacoes || []).forEach((r) => L.push("| " + (r.de || "") + " | " + (r.verbo || "") + " | " + (r.para || "") + " |"));
+  } else if (modo === "estudoDirigido") {
+    L.push("## Objetivos"); (dados.objetivos || []).forEach((o) => L.push("- " + o)); L.push("");
+    (dados.blocos || []).forEach((b) => { L.push("## " + (b.etapa || "Etapa")); (b.perguntas || []).forEach((q) => L.push("- " + q)); if ((b.fontes || []).length) L.push("", "_Fontes:_ " + b.fontes.join("; ")); L.push(""); });
+    if ((dados.criterios || []).length) { L.push("## Critérios de verificação"); dados.criterios.forEach((c) => L.push("- " + c)); }
+  }
+  L.push("", "---", "_Gerado no Estúdio de estudo do NINA (Ctrl ★ 4rt3). Confira as informações._");
+  return L.join("\n");
+}
+function baixarEstudoMd() {
+  if (!ultimoEstudo) return;
+  const md = estudoParaMd(ultimoEstudo.modo, ultimoEstudo.dados);
+  const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = (ultimoEstudo.dados.titulo || "estudo").replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "-").toLowerCase() + ".md";
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+
 function renderEstudo(modo, dados) {
   const res = document.getElementById("estudo-resultado");
   if (!res) return;
+  ultimoEstudo = { modo, dados };
   if (!dados || typeof dados !== "object") { res.innerHTML = `<p class="vazio">Não consegui interpretar a resposta. Tente de novo.</p>`; return; }
   const tit = dados.titulo ? `<h3>${escaparHTML(dados.titulo)}</h3>` : "";
   let corpo = "";
@@ -7193,7 +7252,9 @@ function renderEstudo(modo, dados) {
       (dados.blocos || []).map((b) => `<div class="estudo-bloco"><strong>${escaparHTML(String(b.etapa || "Etapa"))}</strong><ul>${(b.perguntas || []).map((q) => `<li>${escaparHTML(String(q))}</li>`).join("")}</ul>${(b.fontes || []).length ? `<p class="admin-sub">Fontes para investigar: ${(b.fontes || []).map((f) => escaparHTML(String(f))).join(" · ")}</p>` : ""}</div>`).join("") +
       ((dados.criterios || []).length ? `<div class="estudo-bloco"><strong>Critérios de verificação</strong><ul>${dados.criterios.map((c) => `<li>${escaparHTML(String(c))}</li>`).join("")}</ul></div>` : "");
   }
-  res.innerHTML = `${tit}${corpo}`;
+  res.innerHTML = `${tit}${corpo}<p style="margin-top:10px"><button type="button" class="btn-secundario compacto" id="btn-baixar-estudo">⬇️ Baixar .md</button></p>`;
+  const bmd = document.getElementById("btn-baixar-estudo");
+  if (bmd) bmd.addEventListener("click", baixarEstudoMd);
 }
 
 document.getElementById("btn-estudo") && document.getElementById("btn-estudo").addEventListener("click", abrirEstudo);
