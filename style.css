@@ -6891,8 +6891,15 @@ body.modo-jogo #aviso-orientacao {
 [data-tema="escuro"] .win95-ola { color: var(--yellow); }
 @media (max-width: 560px) {
   .win95-corpo { flex-direction: column; padding: 10px; gap: 8px; }
-  .win95-lateral { flex: 0 0 auto; max-width: none; max-height: 42vh; }
-  .win95-painel { display: none; }
+  .win95-lateral { flex: 0 0 auto; max-width: none; max-height: 36vh; }
+  .win95-painel {
+    display: block; flex: 0 1 auto; order: -1; max-height: 28vh;
+    padding: 10px 12px; font-size: 1rem;
+  }
+  .win95-ola { font-size: .58rem; margin-bottom: 6px; }
+  .win95-lista { margin-bottom: 8px; padding-left: 18px; }
+  .win95-lista li { margin-bottom: 3px; }
+  .win95-dica { font-size: .9rem; padding: 6px 8px; }
   .win95-status { padding: 0 10px 10px; gap: 6px; }
   .win95-status span { font-size: .9rem; padding: 4px 4px; }
 }
