@@ -6755,72 +6755,112 @@ body.modo-jogo #aviso-orientacao {
 .dic-traducoes { font-size: .95rem; margin: 4px 0 8px; color: var(--green-dark); }
 
 
-/* ===== Menu janela estilo Windows 95 ===== */
+/* ===== Menu janela estilo Windows 95 com a estética do NINA ===== */
 .menu-overlay {
-  position: fixed; inset: 0; background: rgba(0, 0, 0, .55); z-index: 9000;
+  position: fixed; inset: 0; background: rgba(20, 20, 43, .62); z-index: 9000;
 }
 .win95 {
   position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  width: min(94vw, 760px); max-height: 88vh; z-index: 9002;
+  width: min(94vw, 780px); max-height: 88vh; z-index: 9002;
   display: flex; flex-direction: column;
-  background: #c0c0c0; color: #000;
-  font: 15px/1.4 Tahoma, "MS Sans Serif", Arial, sans-serif;
-  border: 3px solid #ffffff; border-right-color: #404040; border-bottom-color: #404040;
-  box-shadow: 5px 5px 0 rgba(0, 0, 0, .45);
-  padding: 4px;
+  background: var(--cream); color: var(--on-surface);
+  font-family: var(--texto); font-size: 1.15rem; line-height: 1.45;
+  border: 4px solid var(--black); border-radius: 14px;
+  box-shadow: 8px 8px 0 var(--black);
+  padding: 0; overflow: hidden;
 }
 .win95-barra {
-  display: flex; align-items: center; gap: 8px;
-  background: linear-gradient(90deg, #000080, #1084d0); color: #fff;
-  padding: 6px 8px; font-weight: 700;
+  display: flex; align-items: center; gap: 10px;
+  background: var(--red); color: var(--white);
+  border-bottom: 4px solid var(--black);
+  padding: 10px 12px;
+  font-family: var(--pixel); font-weight: 700;
 }
 .win95-icone { font-size: 1.1rem; }
-.win95-titulo { flex: 1; font-size: .95rem; letter-spacing: .3px; }
+.win95-titulo { flex: 1; font-size: .72rem; letter-spacing: .5px; }
 .win95-x {
-  width: 32px; height: 28px; background: #c0c0c0; color: #000;
-  border: 2px solid #fff; border-right-color: #404040; border-bottom-color: #404040;
-  font-weight: 700; cursor: pointer;
+  width: 36px; height: 32px;
+  background: var(--yellow); color: #14142b;
+  border: 3px solid var(--black); border-radius: 8px;
+  box-shadow: 2px 2px 0 var(--black);
+  font-family: var(--pixel); font-size: .65rem; font-weight: 700; cursor: pointer;
 }
-.win95-x:active { border-color: #404040 #fff #fff #404040; }
-.win95-corpo { display: flex; gap: 4px; flex: 1; min-height: 0; padding: 4px 0; }
+.win95-x:hover { background: var(--white); }
+.win95-x:active { transform: translate(2px, 2px); box-shadow: none; }
+.win95-x:focus-visible { outline: 3px dashed var(--white); outline-offset: 2px; }
+.win95-corpo { display: flex; gap: 10px; flex: 1; min-height: 0; padding: 12px; }
 .win95-lateral {
-  flex: 0 0 46%; max-width: 300px; overflow: auto; background: #000080;
-  padding: 6px; display: flex; flex-direction: column; gap: 4px;
+  flex: 0 0 46%; max-width: 310px; overflow: auto;
+  background: var(--surface-2);
+  border: 3px solid var(--black); border-radius: 10px;
+  box-shadow: 3px 3px 0 var(--black);
+  padding: 8px; display: flex; flex-direction: column; gap: 6px;
 }
 .win95-grupo {
-  color: #c0c0c0; font-size: .72rem; text-transform: uppercase; letter-spacing: .6px;
-  margin: 6px 4px 2px; font-weight: 700;
+  color: var(--red); font-family: var(--pixel);
+  font-size: .55rem; text-transform: uppercase; letter-spacing: .6px;
+  margin: 8px 2px 2px; font-weight: 700; line-height: 1.4;
 }
 .win95-lateral .btn-ghost,
 .win95-lateral a.btn-ghost {
   display: block; width: 100%; text-align: left; box-sizing: border-box;
-  background: #c0c0c0; color: #000;
-  border: 2px solid #fff; border-right-color: #404040; border-bottom-color: #404040;
-  border-radius: 0; box-shadow: none; padding: 10px 8px; min-height: 44px;
-  font-family: inherit; font-weight: 600; font-size: .95rem; text-decoration: none; cursor: pointer;
+  background: var(--branco-card); color: var(--on-surface);
+  border: 3px solid var(--black); border-radius: 8px;
+  box-shadow: 2px 2px 0 var(--black);
+  padding: 8px 10px; min-height: 44px;
+  font-family: var(--texto); font-weight: 600; font-size: 1.15rem;
+  text-decoration: none; cursor: pointer;
 }
 .win95-lateral .btn-ghost:hover,
-.win95-lateral a.btn-ghost:hover { background: #000080; color: #fff; }
+.win95-lateral a.btn-ghost:hover {
+  background: var(--yellow); color: #14142b;
+}
 .win95-lateral .btn-ghost:focus-visible,
-.win95-lateral a.btn-ghost:focus-visible { outline: 2px dotted #fbd000; outline-offset: -4px; }
-.win95-lateral .btn-ghost:active { border-color: #404040 #fff #fff #404040; }
+.win95-lateral a.btn-ghost:focus-visible {
+  outline: 3px dashed var(--yellow); outline-offset: 2px;
+  background: var(--yellow); color: #14142b;
+}
+.win95-lateral .btn-ghost:active,
+.win95-lateral a.btn-ghost:active {
+  transform: translate(2px, 2px); box-shadow: none;
+}
 .win95-painel {
-  flex: 1; overflow: auto; background: #fff; border: 2px solid #808080;
-  border-right-color: #fff; border-bottom-color: #fff; padding: 12px; font-size: .95rem;
+  flex: 1; overflow: auto;
+  background: var(--surface-2); color: var(--on-surface);
+  border: 3px solid var(--black); border-radius: 10px;
+  box-shadow: 3px 3px 0 var(--black);
+  padding: 14px; font-size: 1.15rem;
 }
 .win95-painel p { margin: 0 0 10px; }
-.win95-ola { font-size: 1.05rem; }
-.win95-lista { margin: 0 0 10px; padding-left: 18px; }
+.win95-ola { font-family: var(--pixel); font-size: .7rem; color: var(--red); line-height: 1.6; }
+.win95-lista { margin: 0 0 10px; padding-left: 20px; }
 .win95-lista li { margin-bottom: 6px; }
-.win95-dica { background: #ffffe1; border: 1px solid #808080; padding: 8px; font-size: .85rem; }
-.win95-dica kbd { background: #c0c0c0; border: 1px solid #808080; border-radius: 3px; padding: 0 4px; font-family: inherit; }
-.win95-status { display: flex; gap: 4px; padding-top: 4px; }
-.win95-status span {
-  flex: 1; background: #c0c0c0; border: 2px solid #808080; border-right-color: #fff; border-bottom-color: #fff;
-  padding: 4px 8px; font-size: .8rem;
+.win95-dica {
+  background: var(--surface-3); color: var(--on-surface);
+  border: 2px solid var(--black); border-radius: 8px;
+  padding: 8px 10px; font-size: 1rem;
 }
+.win95-dica kbd {
+  background: var(--cream); color: var(--on-surface);
+  border: 2px solid var(--black); border-radius: 4px;
+  padding: 0 5px; font-family: inherit;
+}
+.win95-status { display: flex; gap: 8px; padding: 0 12px 12px; }
+.win95-status span {
+  flex: 1; text-align: center;
+  background: var(--surface-2); color: var(--on-surface);
+  border: 3px solid var(--black); border-radius: 8px;
+  box-shadow: 2px 2px 0 var(--black);
+  padding: 5px 8px; font-size: 1rem;
+}
+.win95-status span:nth-child(1) { background: var(--yellow); color: #14142b; }
+.win95-status span:nth-child(3) { background: var(--green); color: #fff; }
+[data-tema="escuro"] .win95-grupo { color: var(--yellow); }
+[data-tema="escuro"] .win95-ola { color: var(--yellow); }
 @media (max-width: 560px) {
-  .win95-corpo { flex-direction: column; }
+  .win95-corpo { flex-direction: column; padding: 10px; gap: 8px; }
   .win95-lateral { flex: 0 0 auto; max-width: none; max-height: 42vh; }
   .win95-painel { display: none; }
+  .win95-status { padding: 0 10px 10px; gap: 6px; }
+  .win95-status span { font-size: .9rem; padding: 4px 4px; }
 }
