@@ -1,10 +1,52 @@
 {
-  "atualizadoEm": "2026-12-28T02:38:37.290Z",
+  "atualizadoEm": "2026-12-28T21:20:44.241Z",
   "fontes": [
     "MEC",
     "Agência Brasil"
   ],
   "noticias": [
+    {
+      "titulo": "Recorde de 10 milhões de estudantes marca avanço da educação superior",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/recorde-de-10-milhoes-de-estudantes-marca-avanco-da-educacao-superior",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Divulgados gabaritos e cadernos de questões da reaplicação e do Enem PPL",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/divulgados-gabaritos-e-cadernos-de-questoes-da-reaplicacao-e-do-enem-ppl",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "MEC lança documento de referência para integrar cultura oceânica à educação",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-lanca-documento-de-referencia-para-integrar-cultura-oceanica-a-educacao",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Abandono escolar no ensino médio público cai 61% no Brasil em três anos",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/abandono-escolar-no-ensino-medio-publico-cai-61-no-brasil-em-tres-anos",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Conhecendo o MEC abordará alfabetização e primeira infância",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/conhecendo-o-mec-abordara-alfabetizacao-e-primeira-infancia",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Brasil alcança 80% das escolas públicas com conectividade adequada",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/brasil-alcanca-80-das-escolas-publicas-com-conectividade-adequada",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "De paciente a médica do hospital universitário",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/de-paciente-a-medica-do-hospital-universitario",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
     {
       "titulo": "Da bolsa do Prouni à direção de um campus do IFMG",
       "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/da-bolsa-do-prouni-a-direcao-de-um-campus-do-ifmg",
@@ -80,48 +122,6 @@
     {
       "titulo": "Paraibano é primeiro indígena aprovado no vestibular do ITA",
       "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/paraibano-e-primeiro-indigena-aprovado-no-vestibular-do-ita",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC publica matrizes de referência para avaliação de competências digitais e midiáticas",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-publica-matrizes-de-referencia-para-avaliacao-de-competencias-digitais-e-midiaticas",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "O aluno que voltou como mestre à instituição que estudou",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/o-aluno-que-voltou-como-mestre-a-instituicao-que-estudou",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Do assentamento ao doutorado na Ufal",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/do-assentamento-ao-doutorado-na-ufal",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC debate participação social na construção de políticas educacionais",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-debate-participacao-social-na-construcao-de-politicas-educacionais",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Saiba como navegar pelo Painel de Editais da PND",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/saiba-como-navegar-pelo-painel-de-editais-da-pnd",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Websérie do MEC mostra importância da educação integral para famílias",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/webserie-do-mec-mostra-importancia-da-educacao-integral-para-familias",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC apresenta avanços e investimentos históricos na educação profissional e tecnológica",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-apresenta-avancos-e-investimentos-historicos-na-educacao-profissional-e-tecnologica",
       "fonte": "MEC",
       "data": "dezembro/2026"
     },
