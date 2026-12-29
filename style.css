@@ -6755,6 +6755,38 @@ body.modo-jogo #aviso-orientacao {
 .dic-traducoes { font-size: .95rem; margin: 4px 0 8px; color: var(--green-dark); }
 
 
+/* ===== Currículo: competências e códigos da BNCC (Ensino Fundamental) ===== */
+.comp-detalhe {
+  background: var(--surface);
+  border: 3px solid var(--black);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+}
+.comp-detalhe summary {
+  cursor: pointer;
+  font-family: var(--pixel);
+  font-size: 0.56rem;
+  line-height: 1.7;
+  color: var(--on-surface);
+}
+.comp-lista-num {
+  margin: 10px 0 4px;
+  padding-left: 24px;
+  color: var(--on-surface-2);
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+.comp-lista-num li { margin-bottom: 8px; }
+.curriculo-sub-inner {
+  font-family: var(--pixel);
+  font-size: 0.55rem;
+  color: var(--on-surface);
+  margin: 12px 0 8px;
+  line-height: 1.7;
+}
+.hab-item .hab-codigo { margin-bottom: 2px; }
+
 /* ===== Explorar: trilhas por etapa de ensino ===== */
 .explorar-niveis {
   display: flex;

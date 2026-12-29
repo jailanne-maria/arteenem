@@ -4524,6 +4524,8 @@ function renderCurriculo() {
   if (!dados) return;
   const div = document.getElementById("curriculo-conteudo");
   const nivel = nivelCurriculoAtual();
+  const ehFundamental = curriculoNivel !== "medio";
+  const rotuloSerie = `${curriculoSerie} ${nivel.sufixo}`;
 
   const habilidades = dados.habilidades.filter((h) => h.series.includes(curriculoSerie));
 
@@ -4543,14 +4545,44 @@ function renderCurriculo() {
     return 0;
   });
 
+  // Competências (Fundamental): gerais, específicas da área/componente e da BNCC Computação
+  function listaCompetencias(lista) {
+    return `<ol class="comp-lista-num">${lista.map((c) =>
+      `<li><strong>Competência ${c.numero}</strong> — ${escaparHTML(c.texto)}</li>`
+    ).join("")}</ol>`;
+  }
+  let compTopo = "";
+  if (ehFundamental) {
+    const gerais = typeof COMPETENCIAS_GERAIS !== "undefined" ? COMPETENCIAS_GERAIS : [];
+    compTopo += `<details class="comp-detalhe comp-gerais">
+      <summary>📘 Competências gerais da Educação Básica (${gerais.length})</summary>
+      <ol class="comp-lista-num">${gerais.map((t, i) => `<li><strong>Competência ${i + 1}</strong> — ${escaparHTML(t)}</li>`).join("")}</ol>
+    </details>`;
+    const compsArea = (typeof COMPETENCIAS_EF !== "undefined" && COMPETENCIAS_EF.area && COMPETENCIAS_EF.area[curriculoArea]) || [];
+    if (compsArea.length) {
+      compTopo += `<details class="comp-detalhe" open>
+        <summary>🎯 Competências específicas — ${escaparHTML(dados.nome)} (${compsArea.length})</summary>
+        ${listaCompetencias(compsArea)}
+      </details>`;
+    }
+    if (curriculoArea === "digital" && typeof COMPETENCIAS_COMPUTACAO !== "undefined") {
+      const todas = (COMPETENCIAS_COMPUTACAO.gerais || []).concat(COMPETENCIAS_COMPUTACAO.especificas || []);
+      compTopo += `<details class="comp-detalhe">
+        <summary>💻 Competências da BNCC Computação (${todas.length})</summary>
+        ${listaCompetencias(todas)}
+      </details>`;
+    }
+  }
+
   const gruposHtml = chaves.map((chave) => {
     const habs = grupos[chave].map((h) => `
       <div class="hab-item">
-        <span class="hab-codigo">${h.codigo}</span>
+        <span class="hab-codigo" title="Código BNCC">${h.codigo}</span>
         <p class="hab-desc">${escaparHTML(h.descricao)}</p>
       </div>
     `).join("");
-    if (chave.startsWith("c:")) {
+
+    if (!ehFundamental && chave.startsWith("c:")) {
       const n = Number(chave.slice(2));
       return `
       <div class="comp-bloco">
@@ -4561,27 +4593,38 @@ function renderCurriculo() {
         <div class="hab-lista">${habs}</div>
       </div>`;
     }
+
+    // Ensino Fundamental: componente/eixo + competências específicas + habilidades com código BNCC
+    const nomeGrupo = chave.slice(2);
+    const compsComp = (!ehFundamental ? [] : ((typeof COMPETENCIAS_EF !== "undefined" && COMPETENCIAS_EF.componente && COMPETENCIAS_EF.componente[nomeGrupo]) || []));
+    const compHtml = compsComp.length ? `<details class="comp-detalhe" open>
+        <summary>🎯 Competências específicas de ${escaparHTML(nomeGrupo)} (${compsComp.length})</summary>
+        ${listaCompetencias(compsComp)}
+      </details>` : "";
     return `
       <div class="comp-bloco">
         <div class="comp-cabeca">
-          <span class="comp-num">${escaparHTML(chave.slice(2))}</span>
+          <span class="comp-num">${escaparHTML(nomeGrupo)}</span>
+          ${compHtml}
         </div>
+        <h4 class="curriculo-sub-inner">📌 Habilidades e códigos BNCC — ${escaparHTML(rotuloSerie)} (${grupos[chave].length})</h4>
         <div class="hab-lista">${habs}</div>
       </div>`;
   }).join("");
 
   const temasHtml = (dados.temasAcre || []).map((t) => `<li>${escaparHTML(t)}</li>`).join("");
-  const rotuloSerie = `${curriculoSerie} ${nivel.sufixo}`;
-  const info = curriculoNivel === "medio"
-    ? `${habilidades.length} habilidade(s) nesta série. Os códigos EM13 valem para as três séries do Ensino Médio; a distribuição por série é uma sugestão.`
-    : `${habilidades.length} habilidade(s) neste ano (${nivel.nome}). Habilidades da BNCC; alguns códigos valem para mais de um ano e aparecem em cada ano indicado.`;
+  const info = ehFundamental
+    ? `${habilidades.length} habilidade(s) neste ano (${nivel.nome}). Habilidades da BNCC identificadas pelo código alfanumérico; alguns códigos valem para mais de um ano e aparecem em cada ano indicado.`
+    : `${habilidades.length} habilidade(s) nesta série. Os códigos EM13 valem para as três séries do Ensino Médio; a distribuição por série é uma sugestão.`;
 
   div.innerHTML = `
     <h3 class="secao-titulo">${escaparHTML(dados.nome)} · ${rotuloSerie} · ${nivel.nome}</h3>
 
     <p class="curriculo-info">${info}</p>
 
-    <h4 class="curriculo-sub">🔖 Códigos ${curriculoNivel === "medio" ? "desta série" : "deste ano"}</h4>
+    ${compTopo}
+
+    <h4 class="curriculo-sub">🔖 Códigos ${ehFundamental ? "deste ano" : "desta série"}</h4>
     <div class="hab-chips">${chips || "<p class='vazio'>—</p>"}</div>
 
     <h4 class="curriculo-sub">🎯 Competências e habilidades</h4>
