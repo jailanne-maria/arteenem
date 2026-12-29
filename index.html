@@ -63,7 +63,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="NINA">
   <meta name="mobile-web-app-capable" content="yes">
-  <link rel="stylesheet" href="style.css?v=168">
+  <link rel="stylesheet" href="style.css?v=169">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
@@ -162,7 +162,7 @@
           Entrar com Google
         </button>
         <p class="dica">Use a conta Google da escola ou pessoal.</p>
-        <p class="login-versao">versão 168</p>
+        <p class="login-versao">versão 169</p>
         <div class="login-selos">
           <span class="selo-idade" title="Autoavaliação de conteúdo feita pelo projeto">12</span>
           <span class="selo-txt">Classificação indicativa (autoavaliação) · sem anúncios · sem cobrança</span>
@@ -751,8 +751,11 @@
     <section id="tela-explorar" class="tela">
       <div class="explorar-topo">
         <h1>🎮 Explorar</h1>
-        <p>Viaje da Pré-História aos dias atuais e derrote a <strong>Desinformação</strong>!</p>
+        <p>Escolha sua trilha e viaje pela história para derrotar a <strong>Desinformação</strong>!</p>
       </div>
+
+      <div class="explorar-niveis" id="explorar-niveis" role="tablist" aria-label="Etapa de ensino"></div>
+      <p class="explorar-nivel-desc" id="explorar-nivel-desc"></p>
 
       <div class="avatar-bloco">
         <div class="avatar-atual" id="avatar-atual">🧑🏽</div>
@@ -1087,22 +1090,25 @@
       <button id="btn-voltar-curriculo" class="btn-ghost voltar">← Voltar</button>
 
       <div class="hero">
-        <h1>📚 Currículo do <span class="destaque">Ensino Médio</span></h1>
-        <p>Competências e habilidades da <strong>BNCC</strong> e da <strong>BNCC Digital</strong> (Computação e Cultura Digital) por série, com temas regionais do <strong>Acre</strong>.</p>
+        <h1>📚 Currículo da <span class="destaque">Educação Básica</span></h1>
+        <p>Competências e habilidades da <strong>BNCC</strong>, da <strong>BNCC Computação</strong> e da <strong>BNCC Digital</strong> — Ensino Fundamental I, Ensino Fundamental II e Ensino Médio — com temas regionais do <strong>Acre</strong>.</p>
       </div>
 
-      <div class="curriculo-series">
-        <button class="serie-btn ativa" data-serie="1ª">1ª série</button>
-        <button class="serie-btn" data-serie="2ª">2ª série</button>
-        <button class="serie-btn" data-serie="3ª">3ª série</button>
+      <div class="curriculo-niveis" id="curriculo-niveis" role="tablist" aria-label="Etapa de ensino">
+        <button class="nivel-btn" data-nivel="fund1" role="tab" aria-selected="false">🧸 Fundamental I</button>
+        <button class="nivel-btn" data-nivel="fund2" role="tab" aria-selected="false">🔎 Fundamental II</button>
+        <button class="nivel-btn ativa" data-nivel="medio" role="tab" aria-selected="true">🎓 Ensino Médio</button>
       </div>
 
-      <div class="curriculo-areas">
+      <div class="curriculo-series" id="curriculo-series"></div>
+
+      <div class="curriculo-areas" id="curriculo-areas">
         <button class="area-btn ativa" data-area="linguagens">🎨 Linguagens</button>
         <button class="area-btn" data-area="humanas">🌍 Humanas</button>
         <button class="area-btn" data-area="natureza">🧪 Natureza</button>
         <button class="area-btn" data-area="matematica">📐 Matemática</button>
         <button class="area-btn" data-area="digital">💻 BNCC Digital</button>
+        <button class="area-btn escondido" data-area="religioso" id="area-btn-religioso">🕊️ Ensino Religioso</button>
       </div>
 
       <div id="curriculo-conteudo" class="curriculo-conteudo"></div>
@@ -2001,23 +2007,23 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
 
-  <script src="questoes.js?v=168"></script>
-  <script src="questoes-arte.js?v=168"></script>
-  <script src="plano.js?v=168"></script>
-  <script src="explorar.js?v=168"></script>
-  <script src="figurinhas.js?v=168"></script>
-  <script src="curriculo.js?v=168"></script>
-  <script src="cursos.js?v=168"></script>
-  <script src="mascote.js?v=168"></script>
-  <script src="glossario.js?v=168"></script>
-  <script src="glossario-acreanes.js?v=168"></script>
-  <script src="encenacao.js?v=168"></script>
-    <script src="plataforma.js?v=168"></script>
-  <script src="firebase-config.js?v=168"></script>
-<script src="bingo-conceitos.js?v=168"></script>
-<script src="bingo.js?v=168"></script>
-<script src="teatro-oprimido.js?v=168"></script>
-<script src="desafios-escrita.js?v=168"></script>
-  <script src="script.js?v=168"></script>
+  <script src="questoes.js?v=169"></script>
+  <script src="questoes-arte.js?v=169"></script>
+  <script src="plano.js?v=169"></script>
+  <script src="explorar.js?v=169"></script>
+  <script src="figurinhas.js?v=169"></script>
+  <script src="curriculo.js?v=169"></script>
+  <script src="cursos.js?v=169"></script>
+  <script src="mascote.js?v=169"></script>
+  <script src="glossario.js?v=169"></script>
+  <script src="glossario-acreanes.js?v=169"></script>
+  <script src="encenacao.js?v=169"></script>
+    <script src="plataforma.js?v=169"></script>
+  <script src="firebase-config.js?v=169"></script>
+<script src="bingo-conceitos.js?v=169"></script>
+<script src="bingo.js?v=169"></script>
+<script src="teatro-oprimido.js?v=169"></script>
+<script src="desafios-escrita.js?v=169"></script>
+  <script src="script.js?v=169"></script>
 </body>
 </html>

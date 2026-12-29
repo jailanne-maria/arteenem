@@ -2423,7 +2423,9 @@ function carregarEstadoExplorar() {
     melhores: (usuario && usuario.melhores) || {},
     sessao: (usuario && usuario.sessao) || null,
     introVista: !!(usuario && usuario.introVista),
+    nivel: (usuario && usuario.nivelExplorar) || "medio",
   };
+  if (typeof definirNivelExplorar === "function") definirNivelExplorar(explorarEstado.nivel);
 }
 
 function avatarPorId(id) {
@@ -2439,6 +2441,7 @@ function sincronizarExplorarUsuario() {
   usuario.melhores = explorarEstado.melhores || {};
   usuario.sessao = explorarEstado.sessao || null;
   usuario.introVista = !!explorarEstado.introVista;
+  usuario.nivelExplorar = explorarEstado.nivel || "medio";
 }
 
 function salvarExplorar() {
@@ -2450,6 +2453,7 @@ function salvarExplorar() {
     melhores: explorarEstado.melhores || {},
     sessao: explorarEstado.sessao || null,
     introVista: !!explorarEstado.introVista,
+    nivelExplorar: explorarEstado.nivel || "medio",
   }).catch(() => {});
 }
 
@@ -2459,7 +2463,7 @@ function salvarExplorar() {
 const FAISCA_CENAS = [
   "No coração de uma floresta atravessada por rios existe o Arquivo Vivo: um lugar que guarda registros de diferentes sociedades. Uma névoa começou a trocar legendas, esconder documentos e espalhar afirmações sem evidências. Cada região do arquivo perdeu uma parte da sua memória. “Uma história pode mudar quando alguém esconde uma parte dela.”",
   "“As pistas ainda estão por aqui. Precisamos encontrar as fontes e descobrir o que elas realmente mostram.”",
-  "“Oito destinos apareceram no mapa. Explore, compare e investigue. E quando faltar uma prova, você também pode dizer: ainda não dá para concluir.”",
+  "“Três trilhas apareceram no mapa — Ensino Fundamental I, Ensino Fundamental II e Ensino Médio — e cada uma tem oito destinos. Explore, compare e investigue. E quando faltar uma prova, você também pode dizer: ainda não dá para concluir.”",
 ];
 let faiscaCena = 0;
 
@@ -2504,8 +2508,30 @@ function abrirExplorar() {
     return;
   }
   renderAvatar();
+  renderNiveisExplorar();
   renderMapaFases();
   mostrarTela("tela-explorar");
+}
+
+function renderNiveisExplorar() {
+  const div = document.getElementById("explorar-niveis");
+  if (!div || typeof NIVEIS_EXPLORAR === "undefined") return;
+  const atualId = explorarEstado.nivel || "medio";
+  div.innerHTML = NIVEIS_EXPLORAR.map((n) =>
+    `<button class="nivel-exp-btn ${n.id === atualId ? "ativa" : ""}" data-nivel="${n.id}" role="tab" aria-selected="${n.id === atualId ? "true" : "false"}" type="button">${n.emoji} ${escaparHTML(n.nome)}</button>`
+  ).join("");
+  const desc = document.getElementById("explorar-nivel-desc");
+  const atual = NIVEIS_EXPLORAR.find((n) => n.id === atualId) || NIVEIS_EXPLORAR[NIVEIS_EXPLORAR.length - 1];
+  if (desc) desc.textContent = atual.desc;
+  div.querySelectorAll(".nivel-exp-btn").forEach((b) => {
+    b.addEventListener("click", async () => {
+      explorarEstado.nivel = b.dataset.nivel;
+      if (typeof definirNivelExplorar === "function") definirNivelExplorar(explorarEstado.nivel);
+      await salvarExplorar();
+      renderNiveisExplorar();
+      renderMapaFases();
+    });
+  });
 }
 
 function renderAvatar() {
@@ -4417,10 +4443,47 @@ document.getElementById("btn-voltar-sintese").addEventListener("click", () => {
 // ============================================================
 // CURRÍCULO (BNCC + ACRE) POR SÉRIE
 // ============================================================
+let curriculoNivel = "medio";
 let curriculoSerie = "1ª";
 let curriculoArea = "linguagens";
 
+function nivelCurriculoAtual() {
+  if (typeof NIVEIS_CURRICULO !== "undefined" && NIVEIS_CURRICULO[curriculoNivel]) return NIVEIS_CURRICULO[curriculoNivel];
+  return { nome: "Ensino Médio", series: ["1ª", "2ª", "3ª"], sufixo: "série" };
+}
+
+function aplicarNivelCurriculo() {
+  const nivel = nivelCurriculoAtual();
+  if (!nivel.series.includes(curriculoSerie)) curriculoSerie = nivel.series[0];
+
+  const divSeries = document.getElementById("curriculo-series");
+  if (divSeries) {
+    divSeries.innerHTML = nivel.series.map((serie) =>
+      `<button class="serie-btn ${serie === curriculoSerie ? "ativa" : ""}" data-serie="${serie}">${serie} ${nivel.sufixo}</button>`
+    ).join("");
+  }
+
+  // Ensino Religioso faz parte do Ensino Fundamental; no Médio fica oculto
+  const btnRel = document.getElementById("area-btn-religioso");
+  if (btnRel) {
+    if (curriculoNivel === "medio") {
+      btnRel.classList.add("escondido");
+      if (curriculoArea === "religioso") curriculoArea = "linguagens";
+    } else {
+      btnRel.classList.remove("escondido");
+    }
+  }
+
+  document.querySelectorAll(".area-btn").forEach((b) => b.classList.toggle("ativa", b.dataset.area === curriculoArea));
+  document.querySelectorAll(".nivel-btn").forEach((b) => {
+    const ativo = b.dataset.nivel === curriculoNivel;
+    b.classList.toggle("ativa", ativo);
+    b.setAttribute("aria-selected", ativo ? "true" : "false");
+  });
+}
+
 function abrirCurriculo() {
+  aplicarNivelCurriculo();
   renderCurriculo();
   mostrarTela("tela-curriculo");
 }
@@ -4431,12 +4494,21 @@ document.getElementById("btn-voltar-curriculo").addEventListener("click", () => 
   else abrirInicioEstudante();
 });
 
-document.querySelectorAll(".serie-btn").forEach((b) => {
-  b.addEventListener("click", () => {
-    curriculoSerie = b.dataset.serie;
-    document.querySelectorAll(".serie-btn").forEach((x) => x.classList.toggle("ativa", x === b));
-    renderCurriculo();
-  });
+document.getElementById("curriculo-niveis").addEventListener("click", (e) => {
+  const b = e.target.closest(".nivel-btn");
+  if (!b) return;
+  curriculoNivel = b.dataset.nivel;
+  curriculoSerie = nivelCurriculoAtual().series[0];
+  aplicarNivelCurriculo();
+  renderCurriculo();
+});
+
+document.getElementById("curriculo-series").addEventListener("click", (e) => {
+  const b = e.target.closest(".serie-btn");
+  if (!b) return;
+  curriculoSerie = b.dataset.serie;
+  document.querySelectorAll(".serie-btn").forEach((x) => x.classList.toggle("ativa", x === b));
+  renderCurriculo();
 });
 
 document.querySelectorAll(".area-btn").forEach((b) => {
@@ -4451,45 +4523,65 @@ function renderCurriculo() {
   const dados = CURRICULO[curriculoArea];
   if (!dados) return;
   const div = document.getElementById("curriculo-conteudo");
+  const nivel = nivelCurriculoAtual();
 
   const habilidades = dados.habilidades.filter((h) => h.series.includes(curriculoSerie));
 
   // Índice de códigos (chips separados)
   const chips = habilidades.map((h) => `<span class="hab-chip">${h.codigo}</span>`).join("");
 
-  // Agrupa por competência
+  // Agrupa: Ensino Médio por competência; Ensino Fundamental por componente/eixo
   const grupos = {};
+  const ordem = [];
   habilidades.forEach((h) => {
-    (grupos[h.competencia] = grupos[h.competencia] || []).push(h);
+    const chave = h.grupo ? "g:" + h.grupo : "c:" + h.competencia;
+    if (!grupos[chave]) { grupos[chave] = []; ordem.push(chave); }
+    grupos[chave].push(h);
   });
-  const comps = Object.keys(grupos).map(Number).sort((a, b) => a - b);
+  const chaves = ordem.slice().sort((a, b) => {
+    if (a.startsWith("c:") && b.startsWith("c:")) return Number(a.slice(2)) - Number(b.slice(2));
+    return 0;
+  });
 
-  const gruposHtml = comps.map((n) => {
-    const habs = grupos[n].map((h) => `
+  const gruposHtml = chaves.map((chave) => {
+    const habs = grupos[chave].map((h) => `
       <div class="hab-item">
         <span class="hab-codigo">${h.codigo}</span>
         <p class="hab-desc">${escaparHTML(h.descricao)}</p>
       </div>
     `).join("");
-    return `
+    if (chave.startsWith("c:")) {
+      const n = Number(chave.slice(2));
+      return `
       <div class="comp-bloco">
         <div class="comp-cabeca">
           <span class="comp-num">Competência ${n}</span>
-          <p class="comp-texto">${escaparHTML(dados.competencias[n - 1] || "")}</p>
+          <p class="comp-texto">${escaparHTML((dados.competencias || [])[n - 1] || "")}</p>
         </div>
         <div class="hab-lista">${habs}</div>
-      </div>
-    `;
+      </div>`;
+    }
+    return `
+      <div class="comp-bloco">
+        <div class="comp-cabeca">
+          <span class="comp-num">${escaparHTML(chave.slice(2))}</span>
+        </div>
+        <div class="hab-lista">${habs}</div>
+      </div>`;
   }).join("");
 
-  const temasHtml = dados.temasAcre.map((t) => `<li>${escaparHTML(t)}</li>`).join("");
+  const temasHtml = (dados.temasAcre || []).map((t) => `<li>${escaparHTML(t)}</li>`).join("");
+  const rotuloSerie = `${curriculoSerie} ${nivel.sufixo}`;
+  const info = curriculoNivel === "medio"
+    ? `${habilidades.length} habilidade(s) nesta série. Os códigos EM13 valem para as três séries do Ensino Médio; a distribuição por série é uma sugestão.`
+    : `${habilidades.length} habilidade(s) neste ano (${nivel.nome}). Habilidades da BNCC; alguns códigos valem para mais de um ano e aparecem em cada ano indicado.`;
 
   div.innerHTML = `
-    <h3 class="secao-titulo">${dados.nome} · ${curriculoSerie} série</h3>
+    <h3 class="secao-titulo">${escaparHTML(dados.nome)} · ${rotuloSerie} · ${nivel.nome}</h3>
 
-    <p class="curriculo-info">${habilidades.length} habilidade(s) nesta série. Os códigos EM13 valem para as três séries do Ensino Médio; a distribuição por série é uma sugestão.</p>
+    <p class="curriculo-info">${info}</p>
 
-    <h4 class="curriculo-sub">🔖 Códigos desta série</h4>
+    <h4 class="curriculo-sub">🔖 Códigos ${curriculoNivel === "medio" ? "desta série" : "deste ano"}</h4>
     <div class="hab-chips">${chips || "<p class='vazio'>—</p>"}</div>
 
     <h4 class="curriculo-sub">🎯 Competências e habilidades</h4>
