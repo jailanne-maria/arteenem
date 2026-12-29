@@ -1,10 +1,46 @@
 {
-  "atualizadoEm": "2026-12-29T04:32:31.261Z",
+  "atualizadoEm": "2026-12-29T18:29:29.627Z",
   "fontes": [
     "MEC",
     "Agência Brasil"
   ],
   "noticias": [
+    {
+      "titulo": "MEC fortalece Rede Nacional do Pé-de-Meia no combate à evasão escolar",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-fortalece-rede-nacional-do-pe-de-meia-no-combate-a-evasao-escolar",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Websérie do MEC orienta famílias sobre Escola em Tempo Integral",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/webserie-do-mec-orienta-familias-sobre-escola-em-tempo-integral",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Govinho reúne serviços e informações para a primeira infância",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/govinho-reune-servicos-e-informacoes-para-a-primeira-infancia",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Ex-aluno de cursinho popular volta como coordenador pedagógico",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/ex-aluno-de-cursinho-popular-volta-como-coordenador-pedagogico",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "A volta à escola e um conselho: minha filha, vá estudar!",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/a-volta-a-escola-e-um-conselho-minha-filha-va-estudar",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Do ensino público brasileiro à Polônia",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/do-ensino-publico-brasileiro-a-polonia",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
     {
       "titulo": "Recorde de 10 milhões de estudantes marca avanço da educação superior",
       "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/recorde-de-10-milhoes-de-estudantes-marca-avanco-da-educacao-superior",
@@ -90,40 +126,10 @@
       "data": "dezembro/2026"
     },
     {
-      "titulo": "Educação popular: equidade e financiamento em debate",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/educacao-popular-equidade-e-financiamento-em-debate",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC publica resultados finais do Censo Escolar 2026 para repasses do Fundeb",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-publica-resultados-finais-do-censo-escolar-2026-para-repasses-do-fundeb",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Do Neném ao Enem: os avanços que marcam a jornada dos estudantes brasileiros",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/do-nenem-ao-enem-os-avancos-que-marcam-a-jornada-dos-estudantes-brasileiros",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC disponibiliza coleção gratuita sobre letramentos na EJA",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-disponibiliza-colecao-gratuita-sobre-letramentos-na-eja",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC autoriza novo curso de medicina na UFU, em Minas Gerais",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-autoriza-novo-curso-de-medicina-na-ufu-em-minas-gerais",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Paraibano é primeiro indígena aprovado no vestibular do ITA",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/paraibano-e-primeiro-indigena-aprovado-no-vestibular-do-ita",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
+      "titulo": "Gabaritos da reaplicação do Enem estão disponíveis; veja como acessar",
+      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/gabaritos-da-reaplicacao-do-enem-estao-disponiveis-veja-como-acessar",
+      "fonte": "Agência Brasil",
+      "data": "29/12"
     },
     {
       "titulo": "Pesquisadores brasileiros propõem reconhecimento da ciência indígena",
@@ -142,12 +148,6 @@
       "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/brasileira-se-torna-primeira-mestra-surdocega-da-america-latina",
       "fonte": "Agência Brasil",
       "data": "22/12"
-    },
-    {
-      "titulo": "Inep divulga resultados individuais do Encceja 2026",
-      "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/inep-divulga-resultados-individuais-do-encceja-2026",
-      "fonte": "Agência Brasil",
-      "data": "21/12"
     }
   ],
   "temasRedacao": [
