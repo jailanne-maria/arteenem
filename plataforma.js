@@ -1080,8 +1080,12 @@ const PLATAFORMA = (() => {
   }
 
   function aoTecla(e, baixou) {
-    if (!rodando) return;
     const k = e.key;
+    if (!rodando) {
+      // mesmo fora do jogo, soltar a tecla limpa o estado (evita tecla "presa" na próxima fase)
+      if (!baixou) teclas[k] = false;
+      return;
+    }
     if (["ArrowLeft", "ArrowRight", "ArrowUp", " ", "ArrowDown"].indexOf(k) >= 0 && e.preventDefault) e.preventDefault();
     if (k === "Escape" || k === "p" || k === "P") {
       if (e.preventDefault) e.preventDefault();
@@ -1168,6 +1172,10 @@ const PLATAFORMA = (() => {
     respondidas = {}; perguntaPendente = null; acertos = 0; pausado = false; acumulado = 0;
     puloAntes = false; pulos = 0; justificativas = 0; acertosJust = 0; pedestalDentro = null;
     pausaManual = false; pad.esq = pad.dir = pad.pulo = false; pad.pausaAntes = true;
+    // limpa qualquer tecla/botão que tenha ficado preso na fase anterior
+    Object.keys(teclas).forEach((k) => { teclas[k] = false; });
+    input.esq = input.dir = input.pulo = input.baixo = false;
+    puloAntes = true;
     luzesPegas = 0; quedas = 0; pontesAtivas = false;
     jog = { x: 0, y: 0, vx: 0, vy: 0, w: 22, h: 28, noChao: false, puloBuffer: 0, coyote: 0, dir: 1 };
     cam = { x: 0 };
