@@ -1,10 +1,22 @@
 {
-  "atualizadoEm": "2026-12-29T18:29:29.627Z",
+  "atualizadoEm": "2026-12-30T03:14:25.012Z",
   "fontes": [
     "MEC",
     "Agência Brasil"
   ],
   "noticias": [
+    {
+      "titulo": "Institutos federais completam 18 anos em plena expansão",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/institutos-federais-completam-18-anos-em-plena-expansao",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Fundeb tem valores mínimos por aluno atualizados para 2026",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/fundeb-tem-valores-minimos-por-aluno-atualizados-para-2026",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
     {
       "titulo": "MEC fortalece Rede Nacional do Pé-de-Meia no combate à evasão escolar",
       "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-fortalece-rede-nacional-do-pe-de-meia-no-combate-a-evasao-escolar",
@@ -110,18 +122,6 @@
     {
       "titulo": "Futuro em Construção vai ao sertão de Alagoas e ao Sul do país",
       "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/futuro-em-construcao-vai-ao-sertao-de-alagoas-e-ao-sul-do-pais",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC divulga resultado preliminar para comitê nacional da H2E",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-divulga-resultado-preliminar-para-comite-nacional-da-h2e",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Websérie Pergunta de Mãe defende a Escola em tempo integral",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/webserie-pergunta-de-mae-defende-a-escola-em-tempo-integral",
       "fonte": "MEC",
       "data": "dezembro/2026"
     },
