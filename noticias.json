@@ -1,10 +1,28 @@
 {
-  "atualizadoEm": "2026-12-30T03:14:25.012Z",
+  "atualizadoEm": "2026-12-30T18:14:59.899Z",
   "fontes": [
     "MEC",
     "Agência Brasil"
   ],
   "noticias": [
+    {
+      "titulo": "Livro conta histórias de servidores e estudantes dos institutos federais",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/livro-conta-historias-de-servidores-e-estudantes-dos-institutos-federais",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Na floresta, curiosidade das crianças vira pesquisa em escola do RS",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/na-floresta-curiosidade-das-criancas-vira-pesquisa-em-escola-do-rs",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "Redes de ensino ampliam ações de prevenção à violência e participação estudantil",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/redes-de-ensino-ampliam-acoes-de-prevencao-a-violencia-e-participacao-estudantil",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
     {
       "titulo": "Institutos federais completam 18 anos em plena expansão",
       "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/institutos-federais-completam-18-anos-em-plena-expansao",
@@ -104,24 +122,6 @@
     {
       "titulo": "Uma promessa e um propósito: contribuir para a educação",
       "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/uma-promessa-e-um-proposito-contribuir-para-a-educacao",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC distribui 261 cargos e funções para novos campi de institutos federais",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-distribui-261-cargos-e-funcoes-para-novos-campi-de-institutos-federais",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "MEC reprograma eleição dos colegiados do PET para fevereiro de 2027",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-reprograma-eleicao-dos-colegiados-do-pet-para-fevereiro-de-2027",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Futuro em Construção vai ao sertão de Alagoas e ao Sul do país",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/futuro-em-construcao-vai-ao-sertao-de-alagoas-e-ao-sul-do-pais",
       "fonte": "MEC",
       "data": "dezembro/2026"
     },
