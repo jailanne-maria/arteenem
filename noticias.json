@@ -1,10 +1,22 @@
 {
-  "atualizadoEm": "2026-12-30T18:14:59.899Z",
+  "atualizadoEm": "2026-12-31T03:24:31.547Z",
   "fontes": [
     "MEC",
     "Agência Brasil"
   ],
   "noticias": [
+    {
+      "titulo": "Presidente Lula anuncia funcionamento de dez novos campi de IFs",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/presidente-lula-anuncia-funcionamento-de-dez-novos-campi-de-ifs",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
+    {
+      "titulo": "MEC destina 1.279 cargos e funções a universidades federais",
+      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-destina-1-279-cargos-e-funcoes-a-universidades-federais",
+      "fonte": "MEC",
+      "data": "dezembro/2026"
+    },
     {
       "titulo": "Livro conta histórias de servidores e estudantes dos institutos federais",
       "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/livro-conta-historias-de-servidores-e-estudantes-dos-institutos-federais",
@@ -110,18 +122,6 @@
     {
       "titulo": "De paciente a médica do hospital universitário",
       "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/de-paciente-a-medica-do-hospital-universitario",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Da bolsa do Prouni à direção de um campus do IFMG",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/da-bolsa-do-prouni-a-direcao-de-um-campus-do-ifmg",
-      "fonte": "MEC",
-      "data": "dezembro/2026"
-    },
-    {
-      "titulo": "Uma promessa e um propósito: contribuir para a educação",
-      "link": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/uma-promessa-e-um-proposito-contribuir-para-a-educacao",
       "fonte": "MEC",
       "data": "dezembro/2026"
     },
