@@ -20,7 +20,7 @@ Os **textos, roteiros, questões autorais, glossários e materiais didáticos de
 
 ## Citação sugerida
 
-> Jailanne Maria. **NINA — Diagnóstico e aprendizagem com Inteligência Artificial** (Ctrl Art), 2026. Licença do conteúdo: CC BY-SA 4.0. https://jailanne-maria.github.io/arteenem/
+> Jailanne Maria. **NINA — Diagnóstico e aprendizagem com Inteligência Artificial** (Ctrl Art), 2026. Licença do conteúdo: CC BY-SA 4.0. https://ctrl4rt3.com.br/
 
 ## O que NÃO está coberto por esta licença
 
@@ -44,6 +44,6 @@ As imagens e logos da marca **Ctrl Art / NINA** (incluindo o mascote **DONC** e 
 Inclua, de forma visível:
 
 1. o nome **NINA / Ctrl Art** e a autoria **Jailanne Maria**;
-2. o link do projeto: https://jailanne-maria.github.io/arteenem/ ;
+2. o link do projeto: https://ctrl4rt3.com.br/ ;
 3. a menção **"CC BY-SA 4.0"** com o link da licença;
 4. se você alterou o material, diga que houve alteração.

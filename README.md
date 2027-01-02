@@ -2,7 +2,7 @@
 
 Plataforma educacional **gratuita** que usa IA para apoiar professores e estudantes do Ensino Médio na preparação para o ENEM. Roda no navegador (celular e computador), **funciona offline** depois do primeiro acesso e **não tem anúncios nem cobrança**.
 
-- **App:** https://jailanne-maria.github.io/arteenem/
+- **App:** https://ctrl4rt3.com.br/
 - **Projeto:** Ctrl Art — Arte · Tecnologia · Educação · [@ctrl.4rt](https://instagram.com/ctrl.4rt)
 - **Autoria:** Jailanne Maria, artista educadora — licenciada em Artes Cênicas (Teatro) pela UFAC · [@maria.jai_](https://instagram.com/maria.jai_)
 
@@ -70,7 +70,7 @@ Hospedado no **GitHub Pages** (branch `main`, pasta raiz).
 
 Citação sugerida:
 
-> Jailanne Maria. **NINA — Diagnóstico e aprendizagem com Inteligência Artificial** (Ctrl Art), 2026. Conteúdo sob CC BY-SA 4.0. https://jailanne-maria.github.io/arteenem/
+> Jailanne Maria. **NINA — Diagnóstico e aprendizagem com Inteligência Artificial** (Ctrl Art), 2026. Conteúdo sob CC BY-SA 4.0. https://ctrl4rt3.com.br/
 
 ## Contato
 

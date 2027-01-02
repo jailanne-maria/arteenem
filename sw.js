@@ -3,7 +3,7 @@
    - Também cuida das notificações push (Firebase Cloud Messaging)
    Precisa ficar na RAIZ do site (junto do index.html). */
 
-const VERSAO = "nina-v71";
+const VERSAO = "nina-v72";
 
 // Arquivos do próprio app (essenciais para abrir offline)
 const SHELL = [
@@ -157,7 +157,7 @@ self.addEventListener("notificationclick", (event) => {
   event.waitUntil(
     clients.matchAll({ type: "window", includeUncontrolled: true }).then((lista) => {
       for (const c of lista) {
-        if (c.url.includes("/arteenem/") && "focus" in c) return c.focus();
+        if (c.url.startsWith(self.location.origin) && "focus" in c) return c.focus();
       }
       return clients.openWindow(url);
     })
