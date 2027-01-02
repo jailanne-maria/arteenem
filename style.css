@@ -6787,6 +6787,42 @@ body.modo-jogo #aviso-orientacao {
 }
 .hab-item .hab-codigo { margin-bottom: 2px; }
 
+/* ===== Legenda em pixel colorido com tarja (tela do Jogo) ===== */
+.legenda-pixada {
+  display: block;
+  max-width: 660px;
+  margin: 0 auto 16px;
+  padding: 12px 16px;
+  background: var(--surface-2);
+  border: 3px solid #14142b;
+  border-left: 8px solid #fbd000;
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 #14142b;
+  text-align: center;
+  font-family: var(--pixel);
+  font-size: clamp(0.56rem, 2.3vw, 0.82rem);
+  line-height: 1.9;
+  letter-spacing: 0.3px;
+  text-shadow: 2px 2px 0 #14142b;
+  -webkit-text-stroke: 1px #14142b;
+  paint-order: stroke fill;
+}
+.legenda-pixada span { display: inline-block; padding: 0 1px; }
+.legenda-pixada .lp-y { color: #fbd000; }
+.legenda-pixada .lp-m { color: #7fe0c4; }
+.legenda-pixada .lp-c { color: #8cb8ff; }
+.legenda-pixada .lp-r { color: #ff5a5f; }
+.legenda-pixada .lp-g { color: #6fe07a; }
+.legenda-pixada .lp-p { color: #ff8fc7; }
+[data-tema="escuro"] .legenda-pixada {
+  border-color: #f2f2fa;
+  border-left-color: #fbd000;
+  box-shadow: 3px 3px 0 #f2f2fa;
+}
+@media (max-width: 560px) {
+  .legenda-pixada { font-size: 0.52rem; padding: 10px 10px; line-height: 2; }
+}
+
 /* ===== Aviso ECA (login): compacto para caber sem rolagem ===== */
 .modal-eca { padding: 12px; }
 .modal-eca-caixa {
